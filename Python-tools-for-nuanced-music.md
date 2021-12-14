@@ -10,7 +10,7 @@ MNL consists of three modules:
 
 * [note.py](wiki/note.py): basic classes representing notes and sets of notes.
 * [notate.py](wiki/notate.py): a textual notation that facilitates entering existing scores.
-* [nuance.py](wiki/nuance.py): functions for applying nuance to a piece.
+* [nuance.py](wiki/Nuance.py): functions for applying nuance to a piece.
 
 Note: MNL could be implemented on top of Music21,
 and this might be worth doing at some point.
