@@ -20,6 +20,11 @@ The pitch of the node in the 0..127 MIDI scale
 
 The volume of the note, 0..1
 
+    note.tags
+
+A list of textual "tags";
+this is used by nuance primitives to select groups of notes.
+
 # class NoteSet
 
 Represents a set of notes.
