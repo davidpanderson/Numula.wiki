@@ -8,8 +8,8 @@ with a software synthesizer like Pianoteq.
 
 MNL consists of three modules:
 
-* [note.py](wiki/note.py): basic classes representing notes and sets of notes.
-* [notate.py](wiki/notate.py): a textual notation that facilitates entering existing scores.
+* [note.py](note.py): basic classes representing notes and sets of notes.
+* [notate.py](notate.py): a textual notation that facilitates entering existing scores.
 * [nuance.py](Nuance.py): functions for applying nuance to a piece.
 
 Note: MNL could be implemented on top of Music21,
