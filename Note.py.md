@@ -25,6 +25,10 @@ The volume of the note, 0..1
 A list of textual "tags";
 this is used by nuance primitives to select groups of notes.
 
+    Note(time, dur, pitch, vol, tags=null)
+
+Returns a Note object.
+
 # class NoteSet
 
 Represents a set of notes.
