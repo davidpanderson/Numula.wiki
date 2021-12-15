@@ -2,32 +2,19 @@
 
 Represents a note.
 
-    note.time
+    n = Note(time, dur, pitch, vol, tags=null)
 
-The onset time of the note in "score units"
+creates a Note object.
+
+ * **time**: The start time of the note in "score units"
 in which 1 is the duration of a 4/4 measure;
 i.e. a quarter note is 0.25.
-
-    note.dur
-
-The duration of the note in score units.
-
-    note.pitch
-
-The pitch of the node in the 0..127 MIDI scale
-
-    note.vol
-
-The volume of the note, 0..1
-
-    note.tags
-
-A list of textual "tags";
-this is used by nuance primitives to select groups of notes.
-
-    Note(time, dur, pitch, vol, tags=null)
-
-Returns a Note object.
+The default tempo is 60 quarters per second.
+ * **dur**: The duration of the note in score units.
+ * **pitch**: The pitch of the node in the 0..127 MIDI scale
+ * **vol**: The volume of the note, 0..1
+ * **tags**: An optional list of text "tags";
+these can be used used by [nuance primitives](wiki/nuance.py) to select groups of notes.
 
 # class NoteSet
 
@@ -42,7 +29,7 @@ Add the given note to the set.
 Insert a list of Notes at the given time;
 that offset is added to the onset time of each note.
 
-    noteset.write_midi(tempo, filename)
+    noteset.write_midi(filename)
 
 Generate a MIDI file for the set of notes.
 "tempo" is in beats per minute.
