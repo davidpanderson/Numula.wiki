@@ -17,11 +17,68 @@ then you make adjustments to them.
 
 ## Setting dynamic levels
 
+First, you define the overall dynamic level
+by calling a sequence of primitives,
+each of which defines the volume over an
+interval of score time.
+Currently there is only one primitive:
+
+    vol_linear(note_set, start_vol, end_vol, dt)
+
+This specifies a linear change from start_vol to end_vol
+over a time interval dt.
+For example:
+
+    def set_vol(ns):
+        vol(ns, ppp, mp, 18/8)
+        vol(ns, mp, pp, 12/8)
+
+defines a volume function that goes from ppp to mp
+over 9 beats, then down to pp over 6 beats.
+
+Volume constants:
+
+    ppp = .01
+    pp = .14
+    p = .28
+    mp = .42
+    mf = .56
+    f = .70
+    ff = .84
+    fff = .99
+
 ## Adjusting dynamic levels
 
-Chord voicing
+The general primitive is:
 
-Metric emphasis
+    vol_adjust(ns, factor, selector)
+
+where "factor" is the multiplicative adjustment factor (0..1)
+and "selector" is a function (typically a lambda function) saying
+what notes are affected.
+The following note attributes can be used:
+
+    note.time (score time)
+    note.nchord (how many notes are simultaneous with this one)
+    note.tags (tags)
+
+Besides the ones you assign yourself, two additional tags exist:
+"lowest" is true if the note is the lowest one sounding at its start time,
+and "highest" is true if it's the highest.
+
+### Chord voicing
+
+Suppose you want to voice chords so that in chords of 3 or more notes,
+the middle notes are adjusted by .7 and the bottom note by .9.
+
+    vol_adjust(ns, .7, lambda(n): n.nchord > 2 and 'highest' not in n.tags and 'lowest' not in n.tags)
+    vol_adjust(ns, .9, lambda(n): n.nchord > 2 and lowest in n.tags)
+
+### Random adjustment
+
+    vol_adjust(ns, 1-.1*random.random(), lambda(n): True)
+
+### Metric emphasis
 
 # Timing
 
