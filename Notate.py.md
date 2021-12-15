@@ -28,15 +28,15 @@ At the start of each string, the current pitch is middle C.
 
 Generates a rest of the current duration.
 
-    { ... }
+    [ ... ]
 
-Generate a chord; the notes specified within {} are generated
+Generate a chord; the notes specified within [] are generated
 with the same start time, and the current duration.
 You can specify a duration within a chord;
 the following notes have that duration.
 For example,
 
-    1/4 c {d f 1/2 a} g
+    1/4 c [d f 1/2 a] g
 
 produces a quarter-note C, a quarter-note D/F/A chord, and a quarter-note G.
 The A is held for 2 beats, i.e. over the G.
