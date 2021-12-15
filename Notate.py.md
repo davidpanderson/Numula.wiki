@@ -1,8 +1,9 @@
-Notate.py exports the function
+This provides a way to specify sequential notes and chords in a compact textual format.
+The function
 
     n(string)
 
-Return a list of Notes specified by the given string, in the following notation:
+returns a list of Notes specified by the given string, in the following notation:
 
     1/4, 3/16 etc.
 
@@ -45,3 +46,11 @@ The A is held for 2 beats, i.e. over the G.
 Subtract the current duration from the current time;
 i.e. back up by that amount.
 This is handy for cases where notes overlap.
+
+    (tag
+
+Add "tag" to the set of tags added to subsequent notes.
+
+    tag)
+
+Remove "tag" from this set.
