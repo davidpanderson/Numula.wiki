@@ -1,25 +1,27 @@
-This module contains functions for applying nuance to a NoteSet.
+This module contains functions that let you add nuance
+(variation in volume, timing, and articulation)
+to a piece of music represented as a [NoteSet](wiki/note.py).
 
-# Dynamics
+# Volume
 
-Dynamic levels are represented by floating point 0..1 (soft to loud).
+Volume levels are represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
 
-Adjustments to dynamic levels are represented by multiplicative factors;
+Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
 You can use adjustments >1 if you want;
 this can result in levels > 1; these are capped at 127 on conversion to MIDI.
 
-Setting dynamics is a two step process.
-First you assign a dynamic level to all notes,
-then you make adjustments to them.
+Setting volumes is a two step process.
+First you specify an "overall volume level", which may change over time.
+Then you make adjustments to individual notes or groups of notes.
 
-## Setting dynamic levels
+## Overall volume level
 
-First, you define the overall dynamic level
+You specify the overall volume level
 by calling a sequence of primitives,
-each of which defines the volume over an
+each of which specifies the volume over an
 interval of score time.
 Currently there is only one primitive:
 
@@ -33,10 +35,10 @@ For example:
         vol(ns, ppp, mp, 18/8)
         vol(ns, mp, pp, 12/8)
 
-defines a volume function that goes from ppp to mp
+specifies a volume level that goes from ppp to mp
 over 9 beats, then down to pp over 6 beats.
 
-Volume constants:
+You can use these constants:
 
     ppp = .01
     pp = .14
@@ -53,28 +55,29 @@ The general primitive is:
 
     vol_adjust(ns, factor, selector)
 
-where "factor" is the multiplicative adjustment factor (0..1)
-and "selector" is a function (typically a lambda function) saying
+where "factor" is a multiplicative adjustment factor (0..1)
+and "selector" is a function (typically a lambda function) indicating
 what notes are affected.
-The following note attributes can be used:
+The following note attributes can be used in the selector:
 
     note.time (score time)
     note.nchord (how many notes are simultaneous with this one)
     note.tags (tags)
 
-Besides the ones you assign yourself, two additional tags exist:
-"lowest" is true if the note is the lowest one sounding at its start time,
-and "highest" is true if it's the highest.
+Besides the ones you assign yourself, two additional tags are predefined:
+"lowest" is present if the note is the lowest one sounding at its start time,
+and "highest" is present if it's the highest.
 
-### Chord voicing
+### Voicing to the top and bottom
 
-Suppose you want to voice chords so that in chords of 3 or more notes,
-the middle notes are adjusted by .7 and the bottom note by .9.
+The following attenuates middle notes by .7 and bottom notes by .9.
 
-    vol_adjust(ns, .7, lambda(n): n.nchord > 2 and 'highest' not in n.tags and 'lowest' not in n.tags)
-    vol_adjust(ns, .9, lambda(n): n.nchord > 2 and lowest in n.tags)
+    vol_adjust(ns, .7, lambda(n): 'highest' not in n.tags and 'lowest' not in n.tags)
+    vol_adjust(ns, .9, lambda(n): 'lowest' in n.tags)
 
 ### Random adjustment
+
+The following adds a small random attenuation to all notes:
 
     vol_adjust(ns, 1-.1*random.random(), lambda(n): True)
 
@@ -82,8 +85,8 @@ the middle notes are adjusted by .7 and the bottom note by .9.
 
 # Timing
 
-"Score time" is the system in which note durations are originally specified.
-The unit is 4/4 measures.
+"Score time" is the coordinate system in which note durations are originally specified.
+The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
 
 "Performance time" is the system in which notes are actually performed.
 It's real time, i.e. the unit is seconds.
