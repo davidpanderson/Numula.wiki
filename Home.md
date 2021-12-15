@@ -1,4 +1,4 @@
-# Music Nuance Language (MNL)
+# Musical Nuance Language (MNL)
 
 MNL is a set of Python tools for generating music with "nuance":
 complex variations in dynamics, timing, and articulation.
@@ -8,11 +8,15 @@ with a software synthesizer like Pianoteq.
 
 MNL consists of three modules:
 
-* [note.py](note.py): basic classes representing notes and sets of notes.
+* [note.py](note.py): classes representing notes and sets of notes.
 * [notate.py](notate.py): a textual notation that facilitates entering existing scores.
-* [nuance.py](Nuance.py): functions for applying nuance to a piece.
+* [nuance.py](Nuance.py): functions for applying nuance to a set of notes.
 
-Note: MNL could be implemented on top of Music21,
+MNL is oriented towards piano music.
+It controls the timing and volume of notes,
+but not (for example) the attack type or variation within a note.
+
+MNL could be implemented on top of Music21,
 and this might be worth doing at some point.
 But Music21 is gigantic, and for our purposes only a small part of it is needed.
 MNL implements this part in a clean and simple way.
