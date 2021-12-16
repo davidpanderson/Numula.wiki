@@ -1,3 +1,6 @@
+This module defines classes Note and NoteSet,
+which wrap MIDIUtil and add a bit more functionality.
+
 # class Note
 
 Represents a note.
@@ -46,6 +49,8 @@ This plays 200 random notes randomly spaced over 40 seconds
 (10 4-beat measures at quarter=60),
 with random duration, pitch, and volume.
 
+Listen: https://github.com/davidpanderson/music/blob/main/random.mp3
+
 Other members of NoteSet:
 
     noteset.tempo = 144
@@ -70,5 +75,3 @@ prints the note list in human-readable form.
 removes notes that start while a note of the same pitch is active;
 some synthesizers don't handle this well.
 Useful for cleaning up algorithmic compositions.
-
-
