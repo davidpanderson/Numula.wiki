@@ -6,13 +6,13 @@ Represents a note.
 
 creates a Note object.
 
- * **time**: The start time of the note in "score units"
+ * **time**: The note's start time in "score units"
 in which 1 is the duration of a 4/4 measure;
 i.e. a quarter note is 0.25.
 The default tempo is 60 quarters per second.
- * **dur**: The duration of the note in score units.
- * **pitch**: The pitch of the node in the 0..127 MIDI scale
- * **vol**: The volume of the note, 0..1
+ * **dur**: The note's duration in score units.
+ * **pitch**: The note's pitch in the MIDI scale (0..127, 60 = middle C).
+ * **vol**: The note's volume, 0..1
  * **tags**: An optional list of text "tags";
 these can be used used by [nuance primitives](wiki/nuance.py) to select groups of notes.
 
@@ -22,29 +22,53 @@ Represents a set of notes.
 
     noteset.add(Note)
 
-Add the given note to the set.
-
-    noteset.add_list(time, list)
-
-Insert a list of Notes at the given time;
-that offset is added to the onset time of each note.
+adds the given note to the set.
 
     noteset.write_midi(filename)
 
-Generate a MIDI file for the set of notes.
-"tempo" is in beats per minute.
+generates a MIDI file for the set of notes.
+
+We can now create some music:
+
+    from note import *
+    import random
+
+    ns = NoteSet()
+    for i in range(200):
+        pitch = random.randrange(40, 80)
+        time = random.uniform(0, 10)
+        dur = random.uniform(.1, 1)
+        vol = random.uniform(.1, .8)
+        ns.add(Note(time, dur, pitch, vol))
+    ns.write_midi("random.midi")
+
+This plays 200 random notes randomly spaced over 40 seconds
+(10 4-beat measures at quarter=60),
+with random duration, pitch, and volume.
+
+Other members of NoteSet:
+
+    noteset.tempo = 144
+
+sets the tempo to 144 beats per minute.
+
+    noteset.add_list(time, list)
+
+inserts a list of Notes at the given time;
+i.e., that offset is added to the start time of each note.
 
     noteset.sort_time()
 
-Sort the note list by onset time.
+sorts the note list by start time.
 
     noteset.print()
 
-Print the note list in human-readable form.
+prints the note list in human-readable form.
 
     noteset.remove_overlap()
 
-Remove notes that start while a note of the same pitch is active.
+removes notes that start while a note of the same pitch is active;
+some synthesizers don't handle this well.
 Useful for cleaning up algorithmic compositions.
 
 
