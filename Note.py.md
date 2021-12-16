@@ -43,7 +43,7 @@ We can now create some music:
         dur = random.uniform(.1, 1)
         vol = random.uniform(.1, .8)
         ns.add(Note(time, dur, pitch, vol))
-    ns.write_midi("random.midi")
+    ns.write_midi("/random.midi")
 
 This plays 200 random notes randomly spaced over 40 seconds
 (10 4-beat measures at quarter=60),
