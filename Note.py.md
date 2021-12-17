@@ -6,7 +6,7 @@ It wraps the MIDIUtil module and adds a bit more functionality.
 
     n = Note(time, dur, pitch, vol, tags=null)
 
-creates a Note object, representing a note.
+Create a Note object, representing a note.  Parameters:
 
  * **time**: The note's start time in "score units"
 in which 1 is the duration of a 4/4 measure;
