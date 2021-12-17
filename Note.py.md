@@ -1,5 +1,5 @@
-This module defines classes Note and NoteSet, which provide
-a low-level interface for playing notes.
+This module defines the Note and NoteSet classes, which let you
+create notes and write them to MIDI files.
 They wrap the MIDIUtil module and add a bit more functionality.
 
 # class Note
@@ -22,11 +22,19 @@ these can be used used by [nuance functions](wiki/nuance.py) to select groups of
 
 # class NoteSet
 
-Represents a set of notes, and optionally measure boundaries.
+Represents a set of notes and optionally measure boundaries.
 
     noteset.add(Note)
 
 adds the given note to the set.
+
+    noteset.add_measure(t)
+
+Add a measure boundary at the given time.
+
+    noteset.done()
+
+Call this when you're done adding notes and measures.
 
     noteset.write_midi(filename)
 
@@ -44,6 +52,7 @@ We can now create some music:
         dur = random.uniform(.1, 1)
         vol = random.uniform(.1, .8)
         ns.add(Note(time, dur, pitch, vol))
+    ns.done()
     ns.write_midi("/random.midi")
 
 This plays 200 random notes randomly spaced over 40 seconds
@@ -83,4 +92,4 @@ prints the note list in human-readable form.
 
 removes notes that start while a note of the same pitch is active;
 some synthesizers don't handle this well.
-Useful for cleaning up algorithmic compositions.
+This can be used to clean up algorithmic compositions.
