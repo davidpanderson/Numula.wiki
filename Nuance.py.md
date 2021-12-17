@@ -2,6 +2,35 @@ This module contains functions that let you add nuance
 (variation in volume, timing, and articulation)
 to a piece of music represented as a [NoteSet](wiki/note.py).
 
+# Note selection
+
+Some of the nuance functions let you select a set of notes using "predicate" function:
+a boolean-valued function taking a Note argument.
+These functions can refer to any of the Note attributes, including:
+
+ * note.time, note.dur: the note's start time and duration in score units.
+ * note.pitch: the note's pitch
+ * note.tags: the list of tags associated with the note.
+   Two tags are computed for you:
+   "top" means the note has the highest pitch of the notes
+   sounding at its start time,
+   and "bottom" means it has the lowest pitch.
+ * note.measure_offset: the offset (in score units) from the last measure boundary to the note's start time.
+
+For example:
+
+    def top_eighths(note):
+        return note.dur == 1/8 and 'top' in note.tags
+
+selects eighth notes that are the highest when they start.
+You could change the performed duration of these notes to .3 seconds by calling
+
+    dur_abs(ns, .3, top_eighths)
+
+You could define the selector as a lambda function:
+
+    dur_abs(ns, .3 lambda n: n.dur == 1/8 and 'top' in n.tags)
+
 # Volume
 
 Volume levels are represented by floating point 0..1 (soft to loud).
@@ -89,7 +118,7 @@ The following adds a small random attenuation to all notes:
 The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
 
 "Performance time" is the system in which notes are actually performed.
-It's real time, i.e. the unit is seconds.
+The unit is seconds; ie. it's real time.
 
 Assigning note timing is a two step process.
 First you convert score time to performance time,
@@ -103,5 +132,18 @@ then you make adjustments in performance time.
 
 By default, a note's duration (its sounding time) is the same
 as the time until the "next" note.
-You can changes this using these functions:
+You can change this using these functions:
 
+    score_dur_abs(ns, dur, pred)
+    score_dur_rel(ns, factor, pred)
+
+These affect the duration in score units;
+they must be done before the tempo-setting process.
+**score_dur_abs()** sets the duration of the selected notes to the given value;
+**score_dur_rel()** multiplies the duration by the given factor.
+
+    perf_dur_abs(ns, dur, pred)
+    pref_dur_rel(ns, factor, pred)
+
+These are similar except that they affect the "performed duration",
+and must be done after the tempo-setting process.
