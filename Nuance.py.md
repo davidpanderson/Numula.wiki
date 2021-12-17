@@ -4,20 +4,22 @@ to a piece of music represented as a [NoteSet](wiki/note.py).
 
 # Note selection
 
-Some of the nuance functions let you select a set of notes using "predicate" function:
+Some of the nuance functions let you select a set of notes using a "predicate" function:
 a boolean-valued function taking a Note argument.
 These functions can refer to any of the Note attributes, including:
 
  * n.time, n.dur: the note's start time and duration in score units.
  * n.pitch: the note's pitch
  * n.tags: the list of tags associated with the note.
-   Two tags are computed for you:
+   Two tags are automatically assigned:
    "top" means the note has the highest pitch of the notes
    sounding at its start time,
    and "bottom" means it has the lowest pitch.
  * n.measure_offset: the offset (in score units) from the last measure boundary to the note's start time.
+ * n.nchord: the number of notes with the same start time as this one.
+ * n.chord_pos: of these notes, this one's pitch order (0 = lowest).
 
-For example:
+For example, the function
 
     def top_eighths(note):
         return note.dur == 1/8 and 'top' in note.tags
@@ -27,7 +29,7 @@ You could change the performed duration of these notes to .3 seconds by calling
 
     dur_abs(ns, .3, top_eighths)
 
-You could define the selector as a lambda function:
+For brevity, you could define the selector as a lambda function:
 
     dur_abs(ns, .3 lambda n: n.dur == 1/8 and 'top' in n.tags)
 
@@ -80,37 +82,39 @@ You can use these constants:
 
 ## Adjusting dynamic levels
 
-The general primitive is:
+To scale the volume of a set of notes:
 
-    vol_adjust(ns, factor, selector)
+    vol_adjust(ns, factor, pred)
 
 where "factor" is a multiplicative adjustment factor (0..1)
-and "selector" is a function (typically a lambda function) indicating
-what notes are affected.
-The following note attributes can be used in the selector:
+and "pred" is a note selector function.
 
-    note.time (score time)
-    note.nchord (how many notes are simultaneous with this one)
-    note.tags (tags)
+For example, the following voices to the top and bottom:
+it attenuates middle notes by .7 and bottom notes by .9.
 
-Besides the ones you assign yourself, two additional tags are predefined:
-"lowest" is present if the note is the lowest one sounding at its start time,
-and "highest" is present if it's the highest.
+    vol_adjust(ns, .7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
+    vol_adjust(ns, .9, lambda(n): 'bottom' in n.tags)
 
-### Voicing to the top and bottom
+In some cases you might want the attenuation to depend on the note.
 
-The following attenuates middle notes by .7 and bottom notes by .9.
+    vol_adjust_func(ns, func, pred)
 
-    vol_adjust(ns, .7, lambda(n): 'highest' not in n.tags and 'lowest' not in n.tags)
-    vol_adjust(ns, .9, lambda(n): 'lowest' in n.tags)
+In this case **func** is a function (possibly a lambda function) that
+takes a Note argument and returns an attenuation factor.
 
 ### Random adjustment
 
 The following adds a small random attenuation to all notes:
 
-    vol_adjust(ns, 1-.1*random.random(), lambda(n): True)
+    vol_adjust_func(ns, lambda n: 1-.1*random.random(), lambda n: True)
 
 ### Metric emphasis
+
+The following emphasizes the strong beats of 4/4 measures:
+
+    vol_adjust(ns, .9, lambda n: n.measure_offset == 2)
+    vol_adjust(ns, .8, lambda n: n.measure_offset in [1,3])
+    vol_adjust(ns, .7, lambda n: n.measure_offset not in [0,1,2,3])
 
 # Timing
 
@@ -120,9 +124,12 @@ The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
 "Performance time" is the system in which notes are actually performed.
 The unit is seconds; ie. it's real time.
 
-Assigning note timing is a two step process.
-First you convert score time to performance time,
-then you make adjustments in performance time.
+Assigning note timing is a three step process.
+
+ * Add articulation in score time.
+ * Specify a "tempo function" that converts score time to performance time,
+ * Adjust start times in performance time.
+ * Add articulation in performance time
 
 ## Setting performance time
 
