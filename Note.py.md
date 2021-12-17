@@ -1,5 +1,6 @@
-This module defines classes Note and NoteSet,
-which wrap MIDIUtil and add a bit more functionality.
+This module defines classes Note and NoteSet, which provide
+a low-level interface for playing notes.
+They wrap the MIDIUtil module and add a bit more functionality.
 
 # class Note
 
