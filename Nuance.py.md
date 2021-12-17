@@ -8,21 +8,21 @@ Some of the nuance functions let you select a set of notes using "predicate" fun
 a boolean-valued function taking a Note argument.
 These functions can refer to any of the Note attributes, including:
 
- * note.time, note.dur: the note's start time and duration in score units.
- * note.pitch: the note's pitch
- * note.tags: the list of tags associated with the note.
+ * n.time, n.dur: the note's start time and duration in score units.
+ * n.pitch: the note's pitch
+ * n.tags: the list of tags associated with the note.
    Two tags are computed for you:
    "top" means the note has the highest pitch of the notes
    sounding at its start time,
    and "bottom" means it has the lowest pitch.
- * note.measure_offset: the offset (in score units) from the last measure boundary to the note's start time.
+ * n.measure_offset: the offset (in score units) from the last measure boundary to the note's start time.
 
 For example:
 
     def top_eighths(note):
         return note.dur == 1/8 and 'top' in note.tags
 
-selects eighth notes that are the highest when they start.
+selects eighth notes that are top.
 You could change the performed duration of these notes to .3 seconds by calling
 
     dur_abs(ns, .3, top_eighths)
