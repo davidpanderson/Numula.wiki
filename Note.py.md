@@ -1,14 +1,12 @@
 This module defines the Note and NoteSet classes, which let you
 create notes and write them to MIDI files.
-They wrap the MIDIUtil module and add a bit more functionality.
+It wraps the MIDIUtil module and adds a bit more functionality.
 
 # class Note
 
-Represents a note.
-
     n = Note(time, dur, pitch, vol, tags=null)
 
-creates a Note object.
+creates a Note object, representing a note.
 
  * **time**: The note's start time in "score units"
 in which 1 is the duration of a 4/4 measure;
@@ -26,11 +24,7 @@ Represents a set of notes and optionally measure boundaries.
 
     noteset.add(Note)
 
-adds the given note to the set.
-
-    noteset.add_measure(t)
-
-Add a measure boundary at the given time.
+Add the given note to the set.
 
     noteset.done()
 
@@ -38,7 +32,7 @@ Call this when you're done adding notes and measures.
 
     noteset.write_midi(filename)
 
-generates a MIDI file for the set of notes.
+Generate a MIDI file for the set of notes.
 
 We can now create some music:
 
@@ -55,7 +49,7 @@ We can now create some music:
     ns.done()
     ns.write_midi("/random.midi")
 
-This plays 200 random notes randomly spaced over 40 seconds
+This plays 200 notes randomly spaced over 40 seconds
 (10 4-beat measures at quarter=60),
 with random duration, pitch, and volume.
 
@@ -79,10 +73,6 @@ Add a measure boundary at time t.
     noteset.add_measures(t, dt, n)
 
 Add n measure boundaries, starting at t and separated by dt.
-
-    noteset.sort_time()
-
-sorts the note list by start time.
 
     noteset.print()
 
