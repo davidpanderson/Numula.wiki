@@ -1,6 +1,6 @@
 This module contains functions that let you add nuance
 (variation in volume, timing, and articulation)
-to a piece of music represented as a [NoteSet](wiki/note.py).
+to a piece of music represented as a [NoteSet](https://github.com/davidpanderson/music/wiki/Note.py).
 
 # Note selection
 
@@ -15,7 +15,7 @@ These functions can refer to any of the Note attributes, including:
    "top" means the note has the highest pitch of the notes
    sounding at its start time,
    and "bottom" means it has the lowest pitch.
- * n.measure_offset: the offset (in score units) from the last measure boundary to the note's start time.
+ * n.measure_offset: the time (in score units) from the last measure boundary to the note's start time.
  * n.nchord: the number of notes with the same start time as this one.
  * n.chord_pos: of these notes, this one's pitch order (0 = lowest).
 
@@ -31,7 +31,7 @@ You could change the performed duration of these notes to .3 seconds by calling
 
 For brevity, you could define the selector as a lambda function:
 
-    dur_abs(ns, .3 lambda n: n.dur == 1/8 and 'top' in n.tags)
+    dur_abs(ns, .3, lambda n: n.dur == 1/8 and 'top' in n.tags)
 
 # Volume
 
@@ -154,6 +154,39 @@ See nuance.py for details.
 
 ## Adjusting performance time
 
+    pause(ns, t, dt, before)
+
+Adds a pause of dt seconds at score time t.
+If "before" is True, the pause happens before the notes that start at t;
+in that case, earlier notes that end at or after t are elongated.
+If "before" is False, the pause happens after the notes that start at t,
+and those notes are elongated.
+
+    roll(ns, t, offsets, is_up, is_delay)
+
+"offsets" is a list of time offsets (typically negative).
+These offsets are added to the notes that start at t.
+If "is_up" is true, they are applied from bottom pitch upwards;
+otherwise from top pitch downward.
+If "is_delay" is True, the time range of the offset is added to
+subsequent notes, so that the roll adds a delay.
+
+    t_adjust_list(ns, offsets, pred)
+
+"offsets" is a list of time offsets (seconds).
+They are added to the start times of notes satisfying the predicate, in time order.
+
+    t_adjust_notes(ns, offset, pred)
+
+The given time offset (seconds) is added to the start times of all notes
+satisfying the predicate.
+
+    t_adjust_func(ns, func, pred):
+
+For each note satisfying the predicate,
+the given function is called with that note,
+and the result is added to the note's start time.
+    
 # Articulation
 
 By default, a note's duration (its sounding time) is the same
