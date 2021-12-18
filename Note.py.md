@@ -16,7 +16,7 @@ The default tempo is 60 quarters per second.
  * **pitch**: The note's pitch in the MIDI scale (0..127, 60 = middle C).
  * **vol**: The note's volume, 0..1
  * **tags**: An optional list of text "tags";
-these can be used used by [nuance functions](../Nuance.py) to select groups of notes.
+these can be used used by [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) to select groups of notes.
 
 # class NoteSet
 
@@ -61,7 +61,7 @@ Other members of NoteSet:
 
 Set the tempo of the entire piece to 144 beats per minute.  Do this before calling done().
 If you want to vary the tempo within the piece, don't use this;
-use the [nuance functions](../nuance.py) instead.
+use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
 
     noteset.add_list(time, list)
 
