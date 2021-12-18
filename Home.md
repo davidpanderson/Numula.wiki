@@ -2,23 +2,24 @@
 
 MNL is a set of Python tools for generating music with "nuance":
 complex variations in dynamics, timing, and articulation.
-It can be used for algorithmic composition, or to render existing compositions.
+It can be used for algorithmic composition, or to render human compositions.
 The output of an MNL program is a MIDI file that you can play
 with a software synthesizer like [Pianoteq](https://www.modartt.com/).
 
 MNL consists of three modules:
 
 * [note.py](note.py): classes representing notes and sets of notes.
-* [notate.py](notate.py): a textual notation that facilitates entering existing scores.
-* [nuance.py](Nuance.py): functions for applying nuance to a set of notes.
+* [notate.py](notate.py): a textual notation that facilitates entering scores.
+* [nuance.py](Nuance.py): functions for applying nuance to a piece.
 
 MNL requires MIDIUtils, which you can install with
 
     pip install midiutils
 
-MNL is oriented towards piano music.
+MNL is oriented towards keyboard music.
 It controls the timing and volume of notes,
 but not (for example) the attack type or variation within a note.
+It doesn't currently handle multiple instruments or MIDI channels.
 
 MNL could be implemented on top of [Music21](https://web.mit.edu/music21/),
 and this might be worth doing at some point.
