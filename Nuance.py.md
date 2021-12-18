@@ -131,7 +131,26 @@ Assigning note timing is a three step process.
  * Adjust start times in performance time.
  * Add articulation in performance time
 
-## Setting performance time
+## Defining the tempo function
+
+The "tempo function" defines the tempo (in beats per minute) as a function of score time.
+Example:
+
+    tempo_seg(ns, 8/4, linear, [60, 80])
+    tempo_seg(ns, 12/4, linear, [80, 60])
+
+This defines a tempo that starts at 60 BPM,
+increases linearly to 80 BPM over 8 beats,
+then returns linearly to 60 BPM over 12 beats.
+
+Each call to **tempo_seg()** defines the tempo over a time interval.
+The next call covers the next time interval.
+You must make sufficient calls to cover the score time of the piece.
+
+Currently only linear tempo change is supported,
+but the framework makes it easy to define other tempo primitives,
+e.g. logarithmic or quadratic change.
+See nuance.py for details.
 
 ## Adjusting performance time
 
@@ -143,11 +162,14 @@ You can change this using these functions:
 
     score_dur_abs(ns, dur, pred)
     score_dur_rel(ns, factor, pred)
+    score_dur_func(ns, func, pred)
 
 These affect the duration in score units;
 they must be done before the tempo-setting process.
 **score_dur_abs()** sets the duration of the selected notes to the given value;
 **score_dur_rel()** multiplies the duration by the given factor.
+**score_dur_func()** calls the given function to compute
+the duration based on note attributes.
 
     perf_dur_abs(ns, dur, pred)
     pref_dur_rel(ns, factor, pred)
