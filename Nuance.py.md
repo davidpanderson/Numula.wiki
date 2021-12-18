@@ -63,8 +63,8 @@ over a time interval dt.
 For example:
 
     def set_vol(ns):
-        vol(ns, ppp, mp, 18/8)
-        vol(ns, mp, pp, 12/8)
+        vol_linear(ns, ppp, mp, 18/8)
+        vol_linear(ns, mp, pp, 12/8)
 
 specifies a volume level that goes from ppp to mp
 over 9 beats, then down to pp over 6 beats.
@@ -89,7 +89,7 @@ To scale the volume of a set of notes:
 where "factor" is a multiplicative adjustment factor (0..1)
 and "pred" is a note selector function.
 
-For example, the following voices to the top and bottom:
+For example, the following "voices" to the top and bottom:
 it attenuates middle notes by .7 and bottom notes by .9.
 
     vol_adjust(ns, .7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
