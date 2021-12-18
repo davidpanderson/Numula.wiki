@@ -12,7 +12,7 @@ Create a Note object, representing a note.  Parameters:
 in which 1 is the duration of a 4/4 measure;
 i.e. a quarter note is 0.25.
 The default tempo is 60 quarters per second.
- * **dur**: The note's duration in score units.
+ * **dur**: The note's duration (i.e. the time it sounds) in score units.
  * **pitch**: The note's pitch in the MIDI scale (0..127, 60 = middle C).
  * **vol**: The note's volume, 0..1
  * **tags**: An optional list of text "tags";
@@ -57,9 +57,11 @@ with random duration, pitch, and volume.
 
 Other members of NoteSet:
 
-    noteset.tempo = 144
+    noteset.set_tempo(144)
 
-sets the tempo to 144 beats per minute.
+Set the tempo of the entire piece to 144 beats per minute.  Do this before calling done().
+If you want to vary the tempo within the piece, don't use this;
+use the [nuance functions](wiki/nuance.py) instead.
 
     noteset.add_list(time, list)
 
@@ -76,7 +78,7 @@ Add n measure boundaries, starting at t and separated by dt.
 
     noteset.print()
 
-prints the note list in human-readable form.
+prints the notes and measure boundaries in human-readable form.
 
     noteset.remove_overlap()
 
