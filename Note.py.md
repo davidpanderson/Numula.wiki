@@ -18,6 +18,19 @@ The default tempo is 60 quarters per second.
  * **tags**: An optional list of text "tags";
 these can be used used by [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) to select groups of notes.
 
+# class Pedal
+
+   p = Pedal(time, dur, level=1, sostenuto=False)
+
+Represents an application of sustain or sostenuto pedal.
+Parameters:
+
+ * **time**, **dur**: as above.
+ * **level**: the level of sustain (0 to 1).  Simulates half-pedaling.
+ * **sostenuto**: if set, simulate the sostenuto (middle) pedal.
+  Notes that are sounding when the pedal is applied
+  continue to sound until the pedal is released.
+
 # class NoteSet
 
 Represents a set of notes and optionally measure boundaries.
@@ -56,6 +69,10 @@ with random duration, pitch, and volume.
 [Listen](https://github.com/davidpanderson/music/blob/main/random.mp3?raw=true)
 
 Other members of NoteSet:
+
+    noteset.add_pedal(pedal)
+
+Add a pedal application.
 
     noteset.set_tempo(144)
 
