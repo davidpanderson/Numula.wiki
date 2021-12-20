@@ -9,8 +9,8 @@ with a software synthesizer like [Pianoteq](https://www.modartt.com/).
 MNL consists of three modules:
 
 * [note.py](note.py): classes representing notes and sets of notes.
-* [notate.py](notate.py): a textual notation that facilitates entering scores.
-* [nuance.py](Nuance.py): functions for applying nuance to a piece.
+* [notate.py](notate.py): a textual notation for entering scores.
+* [nuance.py](Nuance.py): functions that apply nuance to a piece.
 
 MNL requires MIDIUtils, which you can install with
 
