@@ -33,7 +33,7 @@ Parameters:
 
 # class NoteSet
 
-Represents a set of notes and optionally measure boundaries.
+Represents a set of notes, pedal applications, and measure boundaries.
 
     noteset.add(Note)
 
@@ -41,7 +41,7 @@ Add the given note to the set.
 
     noteset.done()
 
-Call this when you're done adding notes and measures.
+Call this when you're done adding things.
 
     noteset.write_midi(filename)
 
