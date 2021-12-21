@@ -2,7 +2,7 @@
 
 MNL is a set of Python tools for generating music with "nuance":
 complex variations in dynamics, timing, and articulation.
-It can be used for algorithmic composition, or to render human compositions.
+It can be used for algorithmic composition or to render human compositions.
 The output of an MNL program is a MIDI file that you can play
 with a software synthesizer like [Pianoteq](https://www.modartt.com/).
 
@@ -26,3 +26,6 @@ and this might be worth doing at some point.
 But Music21 is gigantic, and for our purposes only a small part of it is needed.
 MNL implements this part in a clean and simple way.
 
+MNL should work with Python 2 or 3.
+
+If you find a bug in MNL, or want a feature, please create an issue in this repo.
