@@ -1,15 +1,16 @@
 This module lets you specify sequential notes and chords in a compact textual format.
 The function
 
-    n(string)
+    n('1/4 C D E')
 
-returns a list of Notes specified by the given string, in the following notation:
+returns a list of Note objects specified by the given string: quarter-note C, D and E in this exmaple.
+The notation is as follows:
 
     1/4, 3/16 etc.
 
-Sets the current duration to the given fraction of a 4/4 measure.
+Sets the "current duration" to the given fraction of a 4/4 measure.
 I.e. 1/4 is a quarter note.
-In this context, "duration" is both the start time of the note
+In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using articulation functions.
 
