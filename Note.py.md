@@ -1,4 +1,4 @@
-This module defines the Note and NoteSet classes, which let you
+This module defines the Note, Pedal, and NoteSet classes, which let you
 create notes and write them to MIDI files.
 It wraps the MIDIUtil module and adds a bit more functionality.
 
@@ -22,13 +22,14 @@ these can be used used by [nuance functions](https://github.com/davidpanderson/m
 
    p = Pedal(time, dur, level=1, sostenuto=False)
 
-Represents an application of sustain or sostenuto pedal.
+Represents an application of the sustain or sostenuto pedal.
 Parameters:
 
- * **time**, **dur**: as above.
- * **level**: the level of sustain (0 to 1).  Simulates half-pedaling.
+ * **time**: the time the pedal is depressed.
+ * **dur**: the time the pedal remains depressed.
+ * **level**: the level of sustain (0 to 1).  Specifies half-pedaling.
  * **sostenuto**: if set, simulate the sostenuto (middle) pedal.
-  Notes that are sounding when the pedal is applied
+  Notes that are sounding when the pedal is depressed
   continue to sound until the pedal is released.
 
 # class NoteSet
@@ -76,7 +77,9 @@ Add a pedal application.
 
     noteset.set_tempo(144)
 
-Set the tempo of the entire piece to 144 beats per minute.  Do this before calling done().
+Set the tempo of the entire piece to 144 beats per minute.
+Do this before calling done().
+This specifies a single tempo for the entire piece.
 If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
 
