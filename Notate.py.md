@@ -1,7 +1,7 @@
 This module lets you specify sequential notes and chords in a compact textual format.
 The function
 
-    n('1/4 C D E')
+    n('1/4 c d e')
 
 returns a list of Note objects specified by the given string: quarter-note C, D and E in this exmaple.
 The notation is as follows:
@@ -14,9 +14,9 @@ In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using articulation functions.
 
-    C, C-, C+, -C, ++C
+    c, c-, c+, -c, ++c
 
-Generates a note of the given pitch class (A to G).
+Generates a note of the given pitch class (A to G, but the notation uses lower case).
 If the pitch name is followed by one or more -'s or +'s, it is flatted or sharped accordingly.
 The octave is chosen to be closest to the previous pitch
 (in the case of a tritone, the higher pitch is used).
