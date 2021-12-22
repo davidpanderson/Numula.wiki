@@ -4,6 +4,8 @@ It wraps the MIDIUtil module and adds a bit more functionality.
 
 # class Note
 
+Represents a note, with a specified start time, duration, pitch, and volume.
+
     n = Note(time, dur, pitch, vol, tags=null)
 
 Create a Note object, representing a note.  Parameters:
@@ -20,14 +22,15 @@ these can be used used by [nuance functions](https://github.com/davidpanderson/m
 
 # class Pedal
 
+Represents an application of the sustain or sostenuto pedal.
+
    p = Pedal(time, dur, level=1, sostenuto=False)
 
-Represents an application of the sustain or sostenuto pedal.
 Parameters:
 
- * **time**: the time the pedal is depressed.
- * **dur**: the time the pedal remains depressed.
- * **level**: the level of sustain (0 to 1).  Specifies half-pedaling.
+ * **time**: when the pedal is depressed.
+ * **dur**: how long the pedal remains depressed.
+ * **level**: the level of sustain (0 to 1).  Specifies half-pedaling of different levels.
  * **sostenuto**: if set, simulate the sostenuto (middle) pedal.
   Notes that are sounding when the pedal is depressed
   continue to sound until the pedal is released.
@@ -36,7 +39,7 @@ Parameters:
 
 Represents a set of notes, pedal applications, and measure boundaries.
 
-    noteset.add(Note)
+    noteset.insert_note(Note)
 
 Add the given note to the set.
 
@@ -71,7 +74,31 @@ with random duration, pitch, and volume.
 
 Other members of NoteSet:
 
-    noteset.add_pedal(pedal)
+    noteset.append_note(note)
+
+A NoteSet has a "current time", initially zero.
+append_note() adds a note starting at that time.
+It doesn't change the current time.
+
+    noteset.advance_time(dt)
+
+Adds dt to the current time.
+dt may be positive or negative.
+
+    noteset.insert_ns(t, noteset)
+
+Merge another NoteSet into this one, starting at time t.
+The notes, pedals, and measure boundaries are added to this NoteSet,
+with t added to their start times.
+
+    noteset.append_ns(notesets)
+
+"notesets" is a list of NoteSet objects.
+Insert all them into this Noteset,
+starting at the current time.
+The advance the current time by the duration of the longest one.
+
+    noteset.insert_pedal(pedal)
 
 Add a pedal application.
 
@@ -83,18 +110,9 @@ This specifies a single tempo for the entire piece.
 If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
 
-    noteset.add_list(time, list)
-
-inserts a list of Notes at the given time;
-i.e., that offset is added to the start time of each note.
-
-    noteset.add_measure(t)
+    noteset.insert_measure(t)
 
 Add a measure boundary at time t.
-
-    noteset.add_measures(t, dt, n)
-
-Add n measure boundaries, starting at t and separated by dt.
 
     noteset.print()
 
