@@ -3,7 +3,7 @@ The function
 
     n('1/4 c d e')
 
-returns a list of Note objects specified by the given string: quarter-note C, D and E in this exmaple.
+returns a NoteSet object specified by the given string: quarter-note C, D and E in this exmaple.
 The notation is as follows:
 
     1/4, 3/16 etc.
@@ -55,3 +55,8 @@ Add "tag" to the set of tags added to subsequent notes.
     tag)
 
 Remove "tag" from this set.
+
+## Combining NoteSets
+
+The textual notation is designed for sequential music.
+Most music has multiple sequential parts that happen in parallel.
