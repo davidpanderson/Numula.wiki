@@ -117,9 +117,3 @@ Add a measure boundary at time t.
     noteset.print()
 
 prints the notes and measure boundaries in human-readable form.
-
-    noteset.remove_overlap()
-
-removes notes that start while a note of the same pitch is active;
-some synthesizers don't handle this well.
-This can be used to clean up algorithmic compositions.
