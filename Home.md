@@ -1,6 +1,6 @@
 # Numula: a Python library for nuanced computer music
 
-Numula is a set of Python tools for generating music with "nuance":
+Numula (NOOMyooluh) is a set of Python tools for generating music with "nuance":
 variations in dynamics, timing, and articulation
 that are typical of human performance.
 It can be used for algorithmic composition or to render human compositions.
