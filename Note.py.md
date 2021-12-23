@@ -35,6 +35,23 @@ Parameters:
   Notes that are sounding when the pedal is depressed
   continue to sound until the pedal is released.
 
+# class Measure
+
+Represents a measure (i.e. a metric unit).
+
+    m = Measure(t, type)
+
+ * **t**: start time of the measure
+ * **type**: a string of your choosing describing the metric structure of the measure.
+
+For example:
+
+    Measure(0, '2+2+3/8')
+
+could represent a measure 2+2+3 either notes, starting at time 0.
+
+Thus, for example,
+
 # class NoteSet
 
 Represents a set of notes, pedal applications, and measure boundaries.
