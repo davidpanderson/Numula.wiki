@@ -50,8 +50,6 @@ For example:
 
 could represent a measure 2+2+3 either notes, starting at time 0.
 
-Thus, for example,
-
 # class NoteSet
 
 Represents a set of notes, pedal applications, and measure boundaries.
