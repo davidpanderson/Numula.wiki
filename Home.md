@@ -1,7 +1,7 @@
 # Numula: a Python library for nuanced computer music
 
 Numula (NOOMyooluh) is a set of Python tools for generating music with "nuance":
-variations in dynamics, timing, and articulation as are typical of human performance.
+variations in dynamics, timing, and articulation of the sort are typical of human performance.
 It can be used for algorithmic composition or to render human compositions.
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer, e.g. [Pianoteq](https://www.modartt.com/).
@@ -12,8 +12,8 @@ Numula consists of three modules:
 * [notate.py](notate.py): a textual notation for entering scores.
 * [nuance.py](Nuance.py): functions that apply nuance to a score.
 
-Numula is oriented towards keyboard music.
-It controls the timing and volume of notes,
+Numula is oriented towards keyboard music:
+it controls the timing and volume of notes,
 but not (for example) the attack type or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels.
 
@@ -27,7 +27,6 @@ Numula implements this part in a clean and simple way.
 Numula should work with Python 2 or 3.
 
 Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
-This has a bug (it doesn't handle overlapping notes correctly) so
-I included a fixed version with Numula.
+For simplicity this file is included with Numula.
 
 If you find a bug in Numula, or want a feature, please create an issue in this repo.
