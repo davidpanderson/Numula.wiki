@@ -8,7 +8,7 @@ Represents a note, with a specified start time, duration, pitch, and volume.
 
     n = Note(time, dur, pitch, vol, tags=null)
 
-Create a Note object, representing a note.  Parameters:
+Creates a Note object.  Parameters:
 
  * **time**: The note's start time in "score units"
 in which 1 is the duration of a 4/4 measure;
@@ -19,6 +19,10 @@ The default tempo is 60 quarters per second.
  * **vol**: The note's volume, 0..1
  * **tags**: An optional list of text "tags";
 these can be used used by [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) to select groups of notes.
+
+If you're entering a score, you typically don't create Note objects yourself.
+Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notation.py) that
+creates them for you.
 
 # class Pedal
 
@@ -50,9 +54,22 @@ For example:
 
 could represent a measure 2+2+3 either notes, starting at time 0.
 
+Measures are optional.
+They provide a framework for nuance based on position in the measure.
+For example:
+
+    v_adjust_measure(ns,'4/4', [0, 1/4, 2/4, 3/4], [0, .7, .8, .7], .65)
+
+attenuates the volume of notes in 4/4 measures based on their position:
+
+ * The downbeat is not attenuated
+ * the 3rd beat is attenuated by .8
+ * The 2nd and 4th beats are attenuated by .7
+ * Other notes are attenuated by .65
+
 # class NoteSet
 
-Represents a set of notes, pedal applications, and measure boundaries.
+Represents a set of notes, pedal applications, and measures.
 
     noteset.insert_note(Note)
 
@@ -125,9 +142,9 @@ This specifies a single tempo for the entire piece.
 If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
 
-    noteset.insert_measure(t)
+    noteset.insert_measure(m)
 
-Add a measure boundary at time t.
+Add a Measure object.
 
     noteset.print()
 
