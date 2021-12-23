@@ -1,6 +1,5 @@
-This module defines the Note, Pedal, and NoteSet classes, which let you
-create notes and write them to MIDI files.
-It wraps the MIDIUtil module and adds a bit more functionality.
+This module defines the Note, Pedal, Measure, and NoteSet classes,
+which let you create notes and write them to MIDI files.
 
 # class Note
 
@@ -43,9 +42,10 @@ Parameters:
 
 Represents a measure (i.e. a metric unit).
 
-    m = Measure(t, type)
+    m = Measure(t, dur, type)
 
  * **t**: start time of the measure
+ * **dur**: duration of the measure
  * **type**: a string of your choosing describing the metric structure of the measure.
 
 For example:
