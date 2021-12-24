@@ -11,7 +11,8 @@ Numula lets you:
 * Shift notes forward or backwards in time
 * Vary dynamics continuously
 * Emphasize or de-emphasize notes as a function
-of their position in a chord or their time within a measure.
+of their position in a chord or their time within a measure
+* Change the articulation of notes
 
 ... and so on. These adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
@@ -21,7 +22,7 @@ as a particular fugue voice.
 These adjustments are specified:
 
 * in Python code: the full power of a programming language is available;
-* separately from the score.
+* separately from the score (analogous to CSS and HTML)
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer, e.g. [Pianoteq](https://www.modartt.com/).
@@ -36,7 +37,6 @@ Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
 but not (for example) the attack type or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels.
-
 
 Numula could be implemented on top of [Music21](https://web.mit.edu/music21/),
 and this might be worth doing at some point.
