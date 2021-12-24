@@ -1,5 +1,5 @@
-This module defines the Note, Pedal, Measure, and NoteSet classes,
-which let you create notes and write them to MIDI files.
+This module lets you create data structures representing musical scores,
+and write them to MIDI files.
 
 # class Note
 
