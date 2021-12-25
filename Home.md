@@ -14,10 +14,9 @@ Numula lets you:
 of their position in a chord or their time within a measure
 * Change the articulation of notes
 
-... and so on. These adjustment can affect all notes
+... and so on. Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
-or "tags" that you can associate with notes - e.g. to mark them
-as a particular fugue voice.
+or "tags" that you can associate with notes - e.g. to mark a particular fugue voice.
 
 These adjustments are specified:
 
@@ -39,8 +38,9 @@ but not (for example) the attack type or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels.
 
 Numula could be implemented on top of [Music21](https://web.mit.edu/music21/),
-and this might be worth doing at some point.
-But Music21 is gigantic, and for our purposes only a small part of it is needed.
+and this might be worth doing at some point,
+since Music21 provides many ways of importing scores.
+However, Music21 is gigantic, and for our purposes only a small part of it is needed.
 Numula implements this part in a clean and simple way.
 
 Numula should work with Python 2 or 3.
