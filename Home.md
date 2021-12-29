@@ -4,7 +4,7 @@ Numula* is a set of Python tools for making computer-rendered music with "nuance
 variations in dynamics, timing, and articulation as are typical of human performance.
 Numula can be used for algorithmic composition or to render human compositions.
 
-Here's [an example](example) of a piece ("wasserklavier" by Luciano Berio)
+Here's [an example](wasserklavier) of a piece ("wasserklavier" by Luciano Berio)
 rendered with Numula.
 
 Numula lets you:
