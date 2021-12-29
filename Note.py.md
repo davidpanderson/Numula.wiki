@@ -20,7 +20,7 @@ The default tempo is 60 quarters per second.
 these can be used used by [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) to select groups of notes.
 
 If you're entering a score, you typically don't create Note objects directly.
-Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notation.py) that
+Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notate.py) that
 creates them for you.
 
 # class NoteSet
