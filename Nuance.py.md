@@ -162,14 +162,22 @@ in that case, earlier notes that end at or after t are elongated.
 If "before" is False, the pause happens after the notes that start at t,
 and those notes are elongated.
 
-    roll(ns, t, offsets, is_up, is_delay)
+    roll(ns, t, offsets, is_up=True, is_delay=False)
 
 "offsets" is a list of time offsets (typically negative).
 These offsets are added to the notes that start at t.
 If "is_up" is true, they are applied from bottom pitch upwards;
 otherwise from top pitch downward.
-If "is_delay" is True, the time range of the offset is added to
+If "is_delay" is True, the range of the offsets is added to
 subsequent notes, so that the roll adds a delay.
+
+You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
+
+    import numpy as np
+    roll(ns, t, np.linspace(-.5, .1, 6))
+
+will do a roll with 6 offsets ranging from -.5 to .1.
+    
 
     t_adjust_list(ns, offsets, pred)
 
