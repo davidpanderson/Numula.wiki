@@ -19,7 +19,7 @@ The default tempo is 60 quarters per second.
  * **tags**: An optional list of text "tags";
 these can be used used by [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) to select groups of notes.
 
-If you're entering a score, you typically don't create Note objects yourself.
+If you're entering a score, you typically don't create Note objects directly.
 Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notation.py) that
 creates them for you.
 
@@ -123,12 +123,13 @@ Merge another NoteSet into this one, starting at time t.
 The notes, pedals, and measure boundaries are added to this NoteSet,
 with t added to their start times.
 
-    noteset.append_ns(notesets)
+    noteset.append_ns(notesets, tag=None)
 
 "notesets" is a list of NoteSet objects.
 Insert all them into this Noteset,
 starting at the current time.
 The advance the current time by the duration of the longest one.
+If "tag" is specified, that tag is added to the added notes.
 
     noteset.insert_pedal(pedal)
 
