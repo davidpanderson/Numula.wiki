@@ -52,20 +52,20 @@ For example:
 
     Measure(0, '2+2+3/8')
 
-could represent a measure 2+2+3 either notes, starting at time 0.
+could represent a measure of 2+2+3 eighth notes, starting at time 0.
 
 Measures are optional.
 They provide a framework for nuance based on position in the measure.
 For example:
 
-    v_adjust_measure(ns,'4/4', [0, 1/4, 2/4, 3/4], [0, .7, .8, .7], .65)
+    vol_adjust(ns, 0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
+    vol_adjust(ns, 0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
 
 attenuates the volume of notes in 4/4 measures based on their position:
 
  * The downbeat is not attenuated
- * the 3rd beat is attenuated by .8
- * The 2nd and 4th beats are attenuated by .7
- * Other notes are attenuated by .65
+ * The 2nd, 3rd, and 4th beats are attenuated by .9
+ * Other notes are attenuated by .8
 
 # class NoteSet
 
@@ -146,6 +146,10 @@ use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.p
     noteset.insert_measure(m)
 
 Add a Measure object.
+
+    noteset.append_measure(duration, type)
+
+Append a measure of the given duration and type.
 
     noteset.print()
 
