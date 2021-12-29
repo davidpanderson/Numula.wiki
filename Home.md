@@ -1,8 +1,11 @@
 # Numula: a Python library for nuanced computer music
 
-Numula* is a set of Python tools for generating music with "nuance":
+Numula* is a set of Python tools for making computer-rendered music with "nuance":
 variations in dynamics, timing, and articulation as are typical of human performance.
-It can be used for algorithmic composition or to render human compositions.
+Numula can be used for algorithmic composition or to render human compositions.
+
+Here's [an example](example) of a piece ("wasserklavier" by Luciano Berio)
+rendered with Numula.
 
 Numula lets you:
 
@@ -20,7 +23,7 @@ or "tags" that you can associate with notes - e.g. to mark a particular fugue vo
 
 These adjustments are specified:
 
-* in Python code: the full power of a programming language is available;
+* in Python code: the power of a programming language (functions, iteration, etc.) is available;
 * separately from the score (analogous to CSS and HTML)
 
 The output of a Numula program is a MIDI file that you can play
@@ -43,13 +46,11 @@ since Music21 provides many ways of importing scores.
 However, Music21 is gigantic, and for our purposes only a small part of it is needed.
 Numula implements this part in a clean and simple way.
 
-Numula should work with Python 2 or 3.
-
 Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
 For simplicity this file is included with Numula.
 
 If you find a bug in Numula, or want a feature, please create an issue in this repo.
 
 ---
-* NOOMyooluh.  The name refers to FORMULA, a Forth-based music language,
-from which it borrows some ideas.
+* NOOM-yoo-luh.  The name refers to FORMULA, a Forth-based music language
+from which Numula borrows some ideas.
