@@ -22,3 +22,6 @@ My synthesizer (Pianoteq) seems to play lower notes louder.
 
 * For the octave grace notes (lines 3/4/5) I back up the time by 1/32,
 and play them as 64ths.
+
+* I added a normally-distributed time offset with stddev .02 sec
+to give it a human feel.
