@@ -3,9 +3,9 @@ Here's [the score](http://continuum-hypothesis.com/berio_six_encores-pages-6-7.p
 
 Here's [a Numula program that renders it](https://raw.githubusercontent.com/davidpanderson/music/main/wasserklavier.py).
 
-The rendition [without nuance](x)
+The rendition [without nuance](http://continuum-hypothesis.com/numula/wasserklavier_plain.mp3)
 
-The rendition [with nuance](x)
+The rendition [with nuance](http://continuum-hypothesis.com/numula/wasserklavier.mp3)
 
 Notes on the program:
 
