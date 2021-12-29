@@ -23,50 +23,6 @@ If you're entering a score, you typically don't create Note objects directly.
 Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notation.py) that
 creates them for you.
 
-# class Pedal
-
-Represents an application of the sustain or sostenuto pedal.
-
-   p = Pedal(time, dur, level=1, sostenuto=False)
-
-Parameters:
-
- * **time**: when the pedal is depressed.
- * **dur**: how long the pedal remains depressed.
- * **level**: the level of sustain (0 to 1).  Specifies half-pedaling of different levels.
- * **sostenuto**: if set, simulate the sostenuto (middle) pedal.
-  Notes that are sounding when the pedal is depressed
-  continue to sound until the pedal is released.
-
-# class Measure
-
-Represents a measure (i.e. a metric unit).
-
-    m = Measure(t, dur, type)
-
- * **t**: start time of the measure
- * **dur**: duration of the measure
- * **type**: a string of your choosing describing the metric structure of the measure.
-
-For example:
-
-    Measure(0, '2+2+3/8')
-
-could represent a measure of 2+2+3 eighth notes, starting at time 0.
-
-Measures are optional.
-They provide a framework for nuance based on position in the measure.
-For example:
-
-    vol_adjust(ns, 0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
-    vol_adjust(ns, 0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
-
-attenuates the volume of notes in 4/4 measures based on their position:
-
- * The downbeat is not attenuated
- * The 2nd, 3rd, and 4th beats are attenuated by .9
- * Other notes are attenuated by .8
-
 # class NoteSet
 
 Represents a set of notes, pedal applications, and measures.
@@ -94,7 +50,7 @@ We can now create some music:
         time = random.uniform(0, 10)
         dur = random.uniform(.1, 1)
         vol = random.uniform(.1, .8)
-        ns.add(Note(time, dur, pitch, vol))
+        ns.insert_note(Note(time, dur, pitch, vol))
     ns.done()
     ns.write_midi("/random.midi")
 
@@ -128,29 +84,74 @@ with t added to their start times.
 "notesets" is a list of NoteSet objects.
 Insert all them into this Noteset,
 starting at the current time.
-The advance the current time by the duration of the longest one.
-If "tag" is specified, that tag is added to the added notes.
-
-    noteset.insert_pedal(pedal)
-
-Add a pedal application.
+The advance the current time by the duration of the longest NoteSet.
+If "tag" is specified, tag the added notes.
 
     noteset.set_tempo(144)
 
-Set the tempo of the entire piece to 144 beats per minute.
+Set the tempo to 144 beats per minute.
 Do this before calling done().
 This specifies a single tempo for the entire piece.
 If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
 
-    noteset.insert_measure(m)
-
-Add a Measure object.
-
-    noteset.append_measure(duration, type)
-
-Append a measure of the given duration and type.
-
     noteset.print()
 
 prints the notes and measure boundaries in human-readable form.
+
+
+# class Measure
+
+Represents a measure (i.e. a metric unit).
+
+    m = Measure(t, dur, type)
+
+ * **t**: start time of the measure
+ * **dur**: duration of the measure
+ * **type**: a string of your choosing describing the metric structure of the measure.
+
+For example:
+
+    Measure(0, '2+2+3/8')
+
+could represent a measure of 2+2+3 eighth notes, starting at time 0.
+
+Measures are optional.
+They provide a framework for nuance based on position in the measure.
+For example:
+
+    vol_adjust(ns, 0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
+    vol_adjust(ns, 0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
+
+attenuates the volume of notes in 4/4 measures based on their position:
+
+ * The downbeat is not attenuated
+ * The 2nd, 3rd, and 4th beats are attenuated by .9
+ * Other notes are attenuated by .8
+
+    noteset.insert_measure(m)
+
+Add a Measure object to a NoteSet.
+
+    noteset.append_measure(duration, type)
+
+Append a measure of the given duration and type to a NoteSet.
+
+# class Pedal
+
+Represents an application of the sustain or sostenuto pedal.
+
+   p = Pedal(time, dur, level=1, sostenuto=False)
+
+Parameters:
+
+ * **time**: when the pedal is depressed.
+ * **dur**: how long the pedal remains depressed.
+ * **level**: the level of sustain (0 to 1).  Specifies half-pedaling of different levels.
+ * **sostenuto**: if set, simulate the sostenuto (middle) pedal.
+  Notes that are sounding when the pedal is depressed
+  continue to sound until the pedal is released.
+
+To add a pedal application to a NoteSet:
+
+    noteset.insert_pedal(pedal)
