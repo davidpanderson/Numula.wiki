@@ -154,13 +154,15 @@ See nuance.py for details.
 
 ## Adjusting performance time
 
-    pause(ns, t, dt, before)
+    pause_before(ns, t, dt)
 
-Adds a pause of dt seconds at score time t.
-If "before" is True, the pause happens before the notes that start at t;
-in that case, earlier notes that end at or after t are elongated.
-If "before" is False, the pause happens after the notes that start at t,
-and those notes are elongated.
+Add a pause of dt seconds before score time t.
+Earlier notes that end at or after t are elongated.
+
+    pause_after(ns, t, dt)
+
+Add a pause of dt seconds after score time t.
+Notes that start at t are elongated.
 
     roll(ns, t, offsets, is_up=True, is_delay=False)
 
