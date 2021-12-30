@@ -1,9 +1,10 @@
 This module lets you specify sequential notes and chords in a compact textual format.
-The function
+For example,
 
     n('1/4 c d e')
 
-returns a NoteSet object specified by the given string: quarter-note C, D and E in this exmaple.
+returns a NoteSet object specified by the given string: quarter-note C, D and E.
+
 The notation is as follows:
 
     1/4, 3/16 etc.
@@ -20,7 +21,7 @@ Generates a note of the given pitch class (A to G, but the notation uses lower c
 If the pitch name is followed by one or more -'s or +'s, it is flatted or sharped accordingly.
 The octave is chosen to be closest to the previous pitch
 (in the case of a tritone, the higher pitch is used).
-This can be overridden by putting -'s or +'s before the pitch name.
+This can be overridden by adding -'s or +'s before the pitch name.
 - means the next instance below the previous pitch,
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
@@ -31,8 +32,8 @@ Generates a rest of the current duration.
 
     [ ... ]
 
-Generate a chord; the notes specified within [] are generated
-with the same start time, and the current duration.
+Generate a chord; the notes specified within [] have
+the same start time, and the current duration.
 You can specify a duration within a chord;
 the following notes have that duration.
 For example,
@@ -55,8 +56,3 @@ Add "tag" to the set of tags added to subsequent notes.
     tag)
 
 Remove "tag" from this set.
-
-## Combining NoteSets
-
-The textual notation is designed for sequential music.
-Most music has multiple sequential parts that happen in parallel.
