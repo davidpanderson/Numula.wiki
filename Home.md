@@ -9,10 +9,9 @@ rendered with Numula.
 
 Numula lets you:
 
-* Vary tempo continuously
+* Vary tempo and dynamics continuously
 * Insert delays
 * Shift notes forward or backwards in time
-* Vary dynamics continuously
 * Emphasize or de-emphasize notes as a function
 of their position in a chord or their time within a measure
 * Change the articulation of notes
