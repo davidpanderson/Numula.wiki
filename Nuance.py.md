@@ -206,10 +206,9 @@ You can change this using these functions:
 
 
 These affect the duration in score units;
-they must be done before the tempo-setting process.
+they must be used before calling NoteSet.done().
 **score_dur_abs()** sets the duration of the selected notes to the given value;
 **score_dur_rel()** multiplies the duration by the given factor.
-
 
     score_dur_func(ns, func, pred)
 
@@ -217,7 +216,7 @@ This calls the given function to compute
 the duration based on note attributes.
 For example:
 
-    score_dur_func(ns, lambda n: n.dur-1/16, lambda n: n.dir>1/8)
+    score_dur_func(ns, lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
