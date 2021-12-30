@@ -21,8 +21,7 @@ Generates a note of the given pitch class (A to G, but the notation uses lower c
 If the pitch name is followed by one or more -'s or +'s, it is flatted or sharped accordingly.
 The octave is chosen to be closest to the previous pitch
 (in the case of a tritone, the higher pitch is used).
-This can be overridden by adding -'s or +'s before the pitch name.
-- means the next instance below the previous pitch,
+This can be overridden by adding -'s or +'s before the pitch name: - means the next instance below the previous pitch,
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
 
