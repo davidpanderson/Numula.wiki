@@ -20,8 +20,9 @@ I tagged the RH notes with "rh", using the "(rh" notation,
 so that I could roll RH and LH notes separately.
 * I emphasize top notes (those tagged "top") fairly strongly: 1.2.
 The synthesizer I'm using (Pianoteq) seems to play lower notes louder.
-* I tagged some notes with "more" and "less",
+* I tagged a few notes with "more" and "less",
 and changed their volume accordingly.
 * I added a normally-distributed time offset with stddev .015 sec
 to give it a human feel.
 This makes a surprisingly big difference.
+* I didn't use pedal, either sustain or soft, but I probably should.
