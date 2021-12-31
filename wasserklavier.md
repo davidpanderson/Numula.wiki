@@ -10,7 +10,6 @@ For reference, a couple of human performances:
 * [By me](http://continuum-hypothesis.com/piano/berio_wasser.mp3)
 * [By Hélène Grimaud](https://www.youtube.com/watch?v=rm7K-8eai1Y)
 
-
 Program notes:
 
 * The score has 6 lines, so for clarity I divided things into functions accordingly.
@@ -20,7 +19,7 @@ each of which is mostly sequential (i.e. has no overlapping notes).
 I tagged the RH notes with "rh", using the "(rh" notation,
 so that I could roll RH and LH notes separately.
 * I emphasize top notes (those tagged "top") fairly strongly: 1.2.
-My synthesizer (Pianoteq) seems to play lower notes louder.
+The synthesizer I'm using (Pianoteq) seems to play lower notes louder.
 * I tagged some notes with "more" and "less",
 and changed their volume accordingly.
 * I added a normally-distributed time offset with stddev .015 sec
