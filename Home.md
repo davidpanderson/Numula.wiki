@@ -1,15 +1,17 @@
 # Numula: a Python library for nuanced computer music
 
-Numula* is a set of Python tools for making computer-rendered music with "nuance":
+Numula* is a set of Python tools for making computer-rendered music with
+[nuance](http://continuum-hypothesis.com/mnl.php):
 variations in dynamics, timing, and articulation as are typical of human performance.
-Numula can be used for algorithmic composition or to render human compositions.
+Numula can be used for algorithmic composition or to render human compositions
+(what I call [prepared performance](http://continuum-hypothesis.com/prep_perf.php)).
 
 Here's [an example](wasserklavier) of a piece ("wasserklavier" by Luciano Berio)
 rendered with Numula.
 
 Numula lets you:
 
-* Vary tempo and dynamics continuously
+* Vary tempo and dynamics piecewise linearly
 * Insert delays
 * Shift notes forward or backwards in time
 * Emphasize or de-emphasize notes as a function
