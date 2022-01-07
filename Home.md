@@ -17,6 +17,7 @@ Numula lets you:
 * Emphasize or de-emphasize notes as a function
 of their position in a chord or their time within a measure
 * Change the articulation of notes
+* Add random "jitter" to the timing or volume of notes.
 
 ... and so on. Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
