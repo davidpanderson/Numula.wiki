@@ -4,7 +4,7 @@ to a piece of music represented as a [NoteSet](https://github.com/davidpanderson
 
 # Note selection
 
-Some of the nuance functions let you select a set of notes using a "predicate" function:
+Some of the nuance functions let you select a set of notes using a "selector" function:
 a boolean-valued function taking a Note argument.
 These functions can refer to any of the Note attributes, including:
 
@@ -24,7 +24,8 @@ For example, the function
     def top_eighths(note):
         return note.dur == 1/8 and 'top' in note.tags
 
-selects eighth notes that are top.
+selects eighth notes that are topmost
+(i.e. the highest sounding note at their start time).
 You could change the performed duration of these notes to .3 seconds by calling
 
     dur_abs(ns, .3, top_eighths)
@@ -41,12 +42,13 @@ This is mapped linearly to MIDI 2..127
 
 Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
-You can use adjustments >1 if you want;
-this can result in levels > 1; these are capped at 127 on conversion to MIDI.
+You can use factors >1 if you want.
+This can result in levels > 1; these are capped at 127 on conversion to MIDI.
 
-Setting volumes is a two step process.
-First you specify an "overall volume level", which may change over time.
-Then you make adjustments to individual notes or groups of notes.
+Initially, the volume of all notes it 0.5.
+You can specify an "overall volume level", a function of time
+that sets the volumes of all notes.
+Then you can make adjustments to individual notes or groups of notes.
 
 ## Overall volume level
 
@@ -69,7 +71,7 @@ For example:
 specifies a volume level that goes from ppp to mp
 over 9 beats, then down to pp over 6 beats.
 
-You can use these constants:
+These constants are defined; you can change them if you like.
 
     ppp = .01
     pp = .14
@@ -82,12 +84,12 @@ You can use these constants:
 
 ## Adjusting dynamic levels
 
-To scale the volume of a set of notes:
+To adjust the volume of a set of notes:
 
-    vol_adjust(ns, factor, pred)
+    vol_adjust(ns, factor, selector)
 
 where "factor" is a multiplicative adjustment factor (0..1)
-and "pred" is a note selector function.
+and "selector" is a note selector function.
 
 For example, the following "voices" to the top and bottom:
 it attenuates middle notes by .7 and bottom notes by .9.
@@ -97,7 +99,7 @@ it attenuates middle notes by .7 and bottom notes by .9.
 
 In some cases you might want the attenuation to depend on the note.
 
-    vol_adjust_func(ns, func, pred)
+    vol_adjust_func(ns, func, selector)
 
 In this case **func** is a function (possibly a lambda function) that
 takes a Note argument and returns an attenuation factor.
@@ -107,6 +109,8 @@ takes a Note argument and returns an attenuation factor.
 The following adds a small random attenuation to all notes:
 
     vol_adjust_func(ns, lambda n: 1-.1*random.random(), lambda n: True)
+
+The random number generator is called separately for each note.
 
 ### Metric emphasis
 
@@ -122,18 +126,38 @@ The following emphasizes the strong beats of 4/4 measures:
 The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
 
 "Performance time" is the system in which notes are actually performed.
-The unit is seconds; ie. it's real time.
+The unit is seconds; i.e. real time.
 
-Assigning note timing is a three step process.
+For example, when you roll a chord,
+the duration of the roll could be one beat (a score time adjustment)
+or one second (a performance time adjustment).
 
- * Add articulation in score time.
- * Specify a "tempo function" that converts score time to performance time,
- * Adjust start times in performance time.
- * Add articulation in performance time
+Each note has a start time and duration (sounding time) in each system:
+
+    n.start            # score time
+    n.dur
+    n.perf_start       # performance time
+    n.perf_dur
+
+The computation of note timing involves these steps:
+
+ * Make adjustments in score time
+ * Call NoteSet.done()
+ * Call a "tempo function" that maps score time to performance time
+ * Make adjustments in performance time.
+
+## Articulation
+
+If you use [Notate.py](notate.py) to specify a score,
+each note's duration is the time until the next note.
+In other words, the default is perfect legato.
+You can add articulation - staccato, portamento, etc. -
+by adjusting note durations, in either score or performance time.
 
 ## Defining the tempo function
 
 The "tempo function" defines the tempo (in beats per minute) as a function of score time.
+You specify the function by calling a sequence of primitives.
 Example:
 
     tempo_seg(ns, 8/4, linear, [60, 80])
@@ -147,12 +171,15 @@ Each call to **tempo_seg()** defines the tempo over a time interval.
 The next call covers the next time interval.
 You must make sufficient calls to cover the score time of the piece.
 
-Currently only linear tempo change is supported,
+Currently the only primitive is linear tempo change,
 but the framework makes it easy to define other tempo primitives,
 e.g. logarithmic or quadratic change.
 See nuance.py for details.
 
 ## Adjusting performance time
+
+Numula offers a number of timing adjustment function.
+These modify the start times and/or durations of groups of notes.
 
     pause_before(ns, t, dt)
 
@@ -167,7 +194,7 @@ Notes that start at t are elongated.
     roll(ns, t, offsets, is_up=True, is_delay=False)
 
 "offsets" is a list of time offsets (typically negative).
-These offsets are added to the notes that start at t.
+These offsets are added to the performance start times of notes that start at score time t.
 If "is_up" is true, they are applied from bottom pitch upwards;
 otherwise from top pitch downward.
 If "is_delay" is True, the range of the offsets is added to
@@ -178,41 +205,49 @@ You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
     import numpy as np
     roll(ns, t, np.linspace(-.5, .1, 6))
 
-will do a roll with 6 offsets ranging from -.5 to .1.
-    
+does a roll with 6 offsets ranging from -.5 to .1.
 
-    t_adjust_list(ns, offsets, pred)
+    t_adjust_list(ns, offsets, selector)
 
 "offsets" is a list of time offsets (seconds).
-They are added to the start times of notes satisfying the predicate, in time order.
+They are added to the start times of notes satisfying the selector, in time order.
 
-    t_adjust_notes(ns, offset, pred)
+    t_adjust_notes(ns, offset, selector)
 
 The given time offset (seconds) is added to the start times of all notes
-satisfying the predicate.
+satisfying the selector.
 
-    t_adjust_func(ns, func, pred):
+    t_adjust_func(ns, func, selector):
 
-For each note satisfying the predicate,
+For each note satisfying the selector,
 the given function is called with that note,
 and the result is added to the note's start time.
-    
-# Articulation
 
-By default, a note's duration (its sounding time) is the same
-as the time until the "next" note.
-You can change this using these functions:
+The following functions let you change note durations, e.g. articulation:
 
-    score_dur_abs(ns, dur, pred)
-    score_dur_rel(ns, factor, pred)
+    perf_dur_abs(ns, dur, selector)
+    pref_dur_rel(ns, factor, selector)
+
+**perf_dur_abs()** sets the duration of the selected notes to the given value;
+**pref_dur_rel()** multiplies the duration by the given factor.
+
+    perf_dur_func(ns, func, selector)
+
+This calls the given function to compute
+the duration based on note attributes.
 
 
-These affect the duration in score units;
-they must be used before calling NoteSet.done().
+# Adjusting score time
+
+You can adjust note durations in score time using:
+
+    score_dur_abs(ns, dur, selector)
+    score_dur_rel(ns, factor, selector)
+
 **score_dur_abs()** sets the duration of the selected notes to the given value;
 **score_dur_rel()** multiplies the duration by the given factor.
 
-    score_dur_func(ns, func, pred)
+    score_dur_func(ns, func, selector)
 
 This calls the given function to compute
 the duration based on note attributes.
@@ -222,10 +257,3 @@ For example:
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
-
-    perf_dur_abs(ns, dur, pred)
-    pref_dur_rel(ns, factor, pred)
-    pref_dur_func(ns, func, pred)
-
-These are similar except that they affect the "performed duration",
-and must be done after the tempo-setting process.
