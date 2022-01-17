@@ -237,7 +237,7 @@ This calls the given function to compute
 the duration based on note attributes.
 
 
-# Adjusting score time
+## Adjusting score time
 
 You can adjust note durations in score time using:
 
