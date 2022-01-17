@@ -65,8 +65,8 @@ over a time interval dt.
 For example:
 
     def set_vol(ns):
-        vol_linear(ns, ppp, mp, 18/8)
-        vol_linear(ns, mp, pp, 12/8)
+        vol_linear(ns, ppp, mp, 9/4)
+        vol_linear(ns, mp, pp, 6/4)
 
 specifies a volume level that goes from ppp to mp
 over 9 beats, then down to pp over 6 beats.
@@ -88,7 +88,7 @@ To adjust the volume of a set of notes:
 
     vol_adjust(ns, factor, selector)
 
-where "factor" is a multiplicative adjustment factor (0..1)
+where "factor" is a multiplicative adjustment factor
 and "selector" is a note selector function.
 
 For example, the following "voices" to the top and bottom:
@@ -104,7 +104,7 @@ In some cases you might want the attenuation to depend on the note.
 In this case **func** is a function (possibly a lambda function) that
 takes a Note argument and returns an attenuation factor.
 
-### Random adjustment
+### Example: random adjustment
 
 The following adds a small random attenuation to all notes:
 
@@ -112,7 +112,7 @@ The following adds a small random attenuation to all notes:
 
 The random number generator is called separately for each note.
 
-### Metric emphasis
+### Example: metric emphasis
 
 The following emphasizes the strong beats of 4/4 measures:
 
