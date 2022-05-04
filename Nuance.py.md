@@ -128,6 +128,7 @@ To adjust the volume of a set of notes:
     ns.vol_adjust(factor, selector)
 
 where "factor" is a multiplicative adjustment factor
+(usually close to 1)
 and "selector" is a note selector function.
 
 For example, the following "voices" to the top and bottom:
@@ -164,25 +165,20 @@ The following emphasizes the strong beats of 4/4 measures:
 "Score time" is the coordinate system in which note durations are originally specified.
 The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
 
-"Performance time" is the system in which notes are actually performed.
+"Performance time" is the system in which notes are performed.
 The unit is seconds; i.e. real time.
-
-For example, when you roll a chord,
-the duration of the roll could be one beat (a score time adjustment)
-or one second (a performance time adjustment).
 
 Each note has a start time and duration (sounding time) in each system:
 
-    n.start            # score time
+    n.time             # score time
     n.dur
-    n.perf_start       # performance time
+    n.perf_time        # performance time
     n.perf_dur
 
 The computation of note timing involves these steps:
 
  * Make adjustments in score time
  * Call NoteSet.done()
- * Call a "tempo function" that maps score time to performance time
  * Make adjustments in performance time.
 
 ## Articulation
@@ -193,44 +189,60 @@ In other words, the default is perfect legato.
 You can add articulation - staccato, portamento, etc. -
 by adjusting note durations, in either score or performance time.
 
-## Defining the tempo function
+## Adjusting tempo
 
-The "tempo function" defines the tempo (in beats per minute) as a function of score time.
-You specify the function by calling a sequence of primitives.
+To adjust the tempo of a set of notes:
+
+    ns.tempo_adjust(pft, t0, pred=None, normalize=False)
+
+This applies the tempo adjustment defined by the given PFT,
+starting at score time t0,
+to the selected notes.
+If no selector is given, the adjustment is also applied to pedal events during
+the domain of the PFT.
+
+The value of the PDF is in units of beats per minute.
+
+This is typically used to set the overall (time-varying) tempo of a piece.
+Additional fluctuations can be layered on top of this.
+If "normalize" is True, the adjustment is scaled so that the adjusted notes
+synch up with other notes at the end of the period.
+This can be used, for example, to apply rubato to right hand notes
+without modifying the left hand.
+
+The same units (beats per minute) are used in specifying these
+additional fluctuations, but their meaning is different:
+120 means speed up by a factor of two, 30 means slow down by a factor of two.
+
 Example:
 
-    tempo_seg(ns, 8/4, linear, [60, 80])
-    tempo_seg(ns, 12/4, linear, [80, 60])
+    ns.tempo_adjust_pft(
+        [
+            linear(60, 120, 4/4),
+            linear(120, 60, 4/4)
+        ], normalize=True,
+        pred=lambda n: 'rh' in n.tags
+    )
 
-This defines a tempo that starts at 60 BPM,
-increases linearly to 80 BPM over 8 beats,
-then returns linearly to 60 BPM over 12 beats.
-
-Each call to **tempo_seg()** defines the tempo over a time interval.
-The next call covers the next time interval.
-You must make sufficient calls to cover the score time of the piece.
-
-Currently the only primitive is linear tempo change,
-but the framework makes it easy to define other tempo primitives,
-e.g. logarithmic or quadratic change.
-See nuance.py for details.
+causes the right hand notes (tagged with 'rh') to speed up and slow down over 2 measures,
+synching up with other notes at the end.
 
 ## Adjusting performance time
 
 Numula offers a number of timing adjustment function.
 These modify the start times and/or durations of groups of notes.
 
-    pause_before(ns, t, dt)
+    ns.pause_before(t, dt)
 
 Add a pause of dt seconds before score time t.
 Earlier notes that end at or after t are elongated.
 
-    pause_after(ns, t, dt)
+    ns.pause_after(t, dt)
 
 Add a pause of dt seconds after score time t.
 Notes that start at t are elongated.
 
-    roll(ns, t, offsets, is_up=True, is_delay=False)
+    ns.roll(t, offsets, is_up=True, is_delay=False)
 
 "offsets" is a list of time offsets (typically negative).
 These offsets are added to the performance start times of notes that start at score time t.
@@ -242,57 +254,64 @@ subsequent notes, so that the roll adds a delay.
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
 
     import numpy as np
-    roll(ns, t, np.linspace(-.5, .1, 6))
+    ns.roll(t, np.linspace(-.5, .1, 6))
 
 does a roll with 6 offsets ranging from -.5 to .1.
 
-    t_adjust_list(ns, offsets, selector)
+    ns.t_adjust_list(offsets, selector)
 
 "offsets" is a list of time offsets (seconds).
 They are added to the start times of notes satisfying the selector, in time order.
 
-    t_adjust_notes(ns, offset, selector)
+    ns.t_adjust_notes(offset, selector)
 
 The given time offset (seconds) is added to the start times of all notes
 satisfying the selector.
 
-    t_adjust_func(ns, func, selector):
+    ns.t_adjust_func(func, selector):
 
 For each note satisfying the selector,
 the given function is called with that note,
 and the result is added to the note's start time.
 
+## Articulation
+
 The following functions let you change note durations, e.g. articulation:
 
-    perf_dur_abs(ns, dur, selector)
-    pref_dur_rel(ns, factor, selector)
+    ns.perf_dur_abs(dur, selector)
+    ns.pref_dur_rel(factor, selector)
 
 **perf_dur_abs()** sets the duration of the selected notes to the given value;
 **pref_dur_rel()** multiplies the duration by the given factor.
 
-    perf_dur_func(ns, func, selector)
+    ns.perf_dur_func(func, selector)
 
 This calls the given function to compute
 the duration based on note attributes.
-
 
 ## Adjusting score time
 
 You can adjust note durations in score time using:
 
-    score_dur_abs(ns, dur, selector)
-    score_dur_rel(ns, factor, selector)
+    ns.score_dur_abs(dur, selector)
+    ns.score_dur_rel(factor, selector)
 
 **score_dur_abs()** sets the duration of the selected notes to the given value;
 **score_dur_rel()** multiplies the duration by the given factor.
 
-    score_dur_func(ns, func, selector)
+    ns.score_dur_func(func, selector)
 
 This calls the given function to compute
 the duration based on note attributes.
 For example:
 
-    score_dur_func(ns, lambda n: n.dur-1/16, lambda n: n.dur>1/8)
+    ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
+
+    ns.sustain(t0, t1, pred)
+
+Change the duration of selected notes starting between t0 and t1
+so that they end at t1.
+This is like a selective sustain pedal.
