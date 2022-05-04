@@ -1,9 +1,15 @@
 This module lets you specify sequential notes and chords in a compact textual format.
+
+    n(string, tags=[])
+
+returns a NoteSet specified by the given string,
+with all the notes optionally tagged.
+
 For example,
 
     n('1/4 c d e')
 
-returns a NoteSet object specified by the given string: quarter-note C, D and E.
+returns a NoteSet object consisting of quarter-note (middle) C, D and E.
 
 The notation is as follows:
 
