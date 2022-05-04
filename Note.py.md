@@ -5,7 +5,7 @@ and write them to MIDI files.
 
 Represents a note, with a specified start time, duration, pitch, and volume.
 
-    n = Note(time, dur, pitch, vol, tags=null)
+    n = Note(time, dur, pitch, vol, tags=[])
 
 Creates a Note object.  Parameters:
 
@@ -26,6 +26,10 @@ creates them for you.
 # class NoteSet
 
 Represents a set of notes, pedal applications, and measures.
+
+    noteset = NoteSet(notesets = [])
+
+Creates a NoteSet.  The given note sets are inserted into it, all starting at time 0.
 
     noteset.insert_note(Note)
 
@@ -84,7 +88,7 @@ with t added to their start times.
 "notesets" is a list of NoteSet objects.
 Insert all them into this Noteset,
 starting at the current time.
-The advance the current time by the duration of the longest NoteSet.
+Then advance the current time by the duration of the longest NoteSet.
 If "tag" is specified, tag the added notes.
 
     noteset.set_tempo(144)
@@ -98,7 +102,6 @@ use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.p
     noteset.print()
 
 prints the notes and measure boundaries in human-readable form.
-
 
 # class Measure
 
