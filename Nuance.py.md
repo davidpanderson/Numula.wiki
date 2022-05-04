@@ -26,67 +26,106 @@ For example, the function
 
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
-You could change the performed duration of these notes to .3 seconds by calling
+Given a NoteSet ns,
+you could change the performed duration of these notes to .3 seconds by calling
 
-    dur_abs(ns, .3, top_eighths)
+    ns.perf_dur_abs(.3, top_eighths)
 
 For brevity, you could define the selector as a lambda function:
 
-    dur_abs(ns, .3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+    ns.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+
+# Piecewise functions of time
+
+Fluctuations in volume and tempo can be expressed as
+"piecewise functions of time" (PFTs).
+These consist of a list of "primitives",
+each of which defines the function over a time interval.
+For example,
+
+    [
+        linear(1, 2, 4/4),
+        linear(2, 0, 4/4)
+    ]
+
+defines a function that increases linearly from 1 to 2 over a 4/4 measure,
+then decreases to 0 over a measure.
+
+Currently the only primitive is linear.
+In the future we may add other primitives,
+such as exponential, polynomial, and so on.
+
+When a PFT is used for tempo control, its value is integrated,
+so the value at segment boundaries doesn't matter.
+When a PFT is used for other purposes, these values do matter.
+Segments can be "closed" or "open" at their endpoints.
+By default a segment is closed at both ends;
+you can specify this with optinal "closed_start" and "closed_end" arguments.
+For example,
+
+    [
+        linear(1, 2, 4/4, closed_end=False)
+        linear(3, 4, 4/4)
+    ]
+
+specifies a function whose value at time 4/4 (the start of the 2nd measure) is 3.
+
+Numula will complain is a PFT used for volume control
+has missing or inconsistent values at segment boundaries
+(it's OK if adjacent segments are both closed at their boundary
+as long as they have the same value there).
 
 # Volume
 
 Volume levels are represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
+Initially, the volume of all notes it 0.5.
 
 Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
 You can use factors >1 if you want.
 This can result in levels > 1; these are capped at 127 on conversion to MIDI.
 
-Initially, the volume of all notes it 0.5.
-You can specify an "overall volume level", a function of time
-that sets the volumes of all notes.
-Then you can make adjustments to individual notes or groups of notes.
+## Adjusting volume level over time
 
-## Overall volume level
+You can adjust the volume of some or all notes using a PFT:
 
-You specify the overall volume level
-by calling a sequence of primitives,
-each of which specifies the volume over an
-interval of score time.
-Currently there is only one primitive:
+    NoteSet.vol_adjust_pft(pft, t0=0, pred=None)
 
-    vol_linear(note_set, start_vol, end_vol, dt)
+This adjusts the volume of the selected notes
+starting at t0;
+i.e. the adjustment to note N is the value of PFT at (N.time - t0).
 
-This specifies a linear change from start_vol to end_vol
-over a time interval dt.
 For example:
 
-    def set_vol(ns):
-        vol_linear(ns, ppp, mp, 9/4)
-        vol_linear(ns, mp, pp, 6/4)
+    ns.vol_adjust_pft(
+        [
+            linear(pp, ff, 4/4),
+            linear(f, p, 4/4, closed_start=False)
+        ], pred=lambda n: 'rh' in n.tags
+    )
 
-specifies a volume level that goes from ppp to mp
-over 9 beats, then down to pp over 6 beats.
+adjusts the volume of right-hand notes based on PFT
+that goes from pp to ff over one measure,
+then f to p over another measure.
 
 These constants are defined; you can change them if you like.
 
-    ppp = .01
-    pp = .14
-    p = .28
-    mp = .42
-    mf = .56
-    f = .70
-    ff = .84
-    fff = .99
+    ppp = .15
+    pp = .4
+    p = .65
+    mp = .9
+    mf = 1.05
+    f = 1.3
+    ff = 1.55
+    fff = 1.8
 
 ## Adjusting dynamic levels
 
 To adjust the volume of a set of notes:
 
-    vol_adjust(ns, factor, selector)
+    ns.vol_adjust(factor, selector)
 
 where "factor" is a multiplicative adjustment factor
 and "selector" is a note selector function.
@@ -94,12 +133,12 @@ and "selector" is a note selector function.
 For example, the following "voices" to the top and bottom:
 it attenuates middle notes by .7 and bottom notes by .9.
 
-    vol_adjust(ns, .7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
-    vol_adjust(ns, .9, lambda(n): 'bottom' in n.tags)
+    ns.vol_adjust(.7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
+    ns.vol_adjust(.9, lambda(n): 'bottom' in n.tags)
 
 In some cases you might want the attenuation to depend on the note.
 
-    vol_adjust_func(ns, func, selector)
+    ns.vol_adjust_func(func, selector)
 
 In this case **func** is a function (possibly a lambda function) that
 takes a Note argument and returns an attenuation factor.
@@ -108,7 +147,7 @@ takes a Note argument and returns an attenuation factor.
 
 The following adds a small random attenuation to all notes:
 
-    vol_adjust_func(ns, lambda n: 1-.1*random.random(), lambda n: True)
+    ns.vol_adjust_func(lambda n: 1-.1*random.random(), lambda n: True)
 
 The random number generator is called separately for each note.
 
@@ -116,9 +155,9 @@ The random number generator is called separately for each note.
 
 The following emphasizes the strong beats of 4/4 measures:
 
-    vol_adjust(ns, .9, lambda n: n.measure_offset == 2)
-    vol_adjust(ns, .8, lambda n: n.measure_offset in [1,3])
-    vol_adjust(ns, .7, lambda n: n.measure_offset not in [0,1,2,3])
+    ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
+    ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
+    ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 
 # Timing
 
