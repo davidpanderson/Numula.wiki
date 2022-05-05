@@ -7,7 +7,7 @@ Numula can be used for algorithmic composition or to render existing composition
 (what I call [prepared performance](http://continuum-hypothesis.com/prep_perf.php)).
 
 Here's [an example](wasserklavier) of a piece ("wasserklavier" by Luciano Berio)
-rendered with Numula.
+rendered with Numula, using [Pianoteq](https://www.modartt.com/) to generate the audio.
 
 Numula lets you:
 
@@ -29,13 +29,13 @@ These adjustments are specified:
 * separately from the score (analogous to CSS and HTML)
 
 The output of a Numula program is a MIDI file that you can play
-with a software synthesizer, e.g. [Pianoteq](https://www.modartt.com/).
+with a software synthesizer such as Pianoteq.
 
 Numula consists of three modules:
 
-* [note.py](note.py): classes representing scores (notes and sets of notes).
-* [notate.py](notate.py): a textual notation for entering scores.
-* [nuance.py](Nuance.py): functions that apply nuance to a score.
+* [note.py](note.py): classes representing notes and sets of notes.
+* [notate.py](notate.py): a textual notation for entering these note sets.
+* [nuance.py](Nuance.py): functions that apply nuance to a note set.
 
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
