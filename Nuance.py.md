@@ -291,6 +291,7 @@ the duration based on note attributes.
 
 ## Adjusting score time
 
+The above primitives adjust performance time.
 You can adjust note durations in score time using:
 
     ns.score_dur_abs(dur, selector)
@@ -309,6 +310,8 @@ For example:
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
+
+## Selective sustain pedal
 
     ns.sustain(t0, t1, pred)
 
