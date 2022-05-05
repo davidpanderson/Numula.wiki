@@ -54,5 +54,5 @@ For simplicity this file is included with Numula.
 If you find a bug in Numula, or want a feature, please create an issue in this repo.
 
 ---
-* NOOM-yoo-luh.  The name refers to FORMULA, a Forth-based music language
+\* NOOM-yoo-luh.  The name refers to FORMULA, a Forth-based music language
 from which Numula borrows some ideas.
