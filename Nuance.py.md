@@ -181,13 +181,6 @@ The computation of note timing involves these steps:
  * Call NoteSet.done()
  * Make adjustments in performance time.
 
-## Articulation
-
-If you use [Notate.py](notate.py) to specify a score,
-each note's duration is the time until the next note.
-In other words, the default is perfect legato.
-You can add articulation - staccato, portamento, etc. -
-by adjusting note durations, in either score or performance time.
 
 ## Adjusting tempo
 
@@ -226,6 +219,16 @@ Example:
 
 causes the right hand notes (tagged with 'rh') to speed up and slow down over 2 measures,
 synching up with other notes at the end.
+
+As an example, consider the following from Chopin's 1st Nocturne:
+
+![](https://github.com/davidpanderson/Numula/blob/main/chopin.png?raw=true)
+
+We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
+Instead, we use **tempo_adjust_pft()** with normalize=True to speed up and then slow down the RH notes,
+while not changine the LH.
+The source code is [here](https://github.com/davidpanderson/Numula/blob/main/nocturne.py);
+the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
 
 ## Adjusting performance time
 
@@ -276,7 +279,13 @@ and the result is added to the note's start time.
 
 ## Articulation
 
-The following functions let you change note durations, e.g. articulation:
+If you use [Notate.py](notate.py) to specify a score,
+each note's duration is the time until the next note.
+In other words, the default is perfect legato.
+You can add articulation - staccato, portamento, etc. -
+by adjusting note durations, in either score or performance time.
+
+The following functions let you change note durations:
 
     ns.perf_dur_abs(dur, selector)
     ns.pref_dur_rel(factor, selector)
