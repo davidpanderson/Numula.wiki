@@ -12,7 +12,8 @@ rendered with Numula, using [Pianoteq](https://www.modartt.com/) to generate the
 Numula lets you:
 
 * Vary tempo and dynamics piecewise linearly
-* Insert delays
+* Add these fluctuations to a subset of notes (e.g. right-hand rubato)
+* Insert pauses
 * Shift notes forward or backwards in time
 * Emphasize or de-emphasize notes as a function
 of their position in a chord or their time within a measure
