@@ -75,6 +75,13 @@ has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
 
+For tempo control, an additional primitive is available:
+
+    delta(dt, after=False)
+
+This inserts a pause of dt seconds at the current time.
+If "after" is True, the pause occurs after notes that begin at this time.
+
 # Volume
 
 Volume levels are represented by floating point 0..1 (soft to loud).
