@@ -219,12 +219,14 @@ Example:
     ns.tempo_adjust_pft(
         [
             linear(60, 120, 4/4),
+            delta(.1),
             linear(120, 60, 4/4)
         ], normalize=True,
         pred=lambda n: 'rh' in n.tags
     )
 
 causes the right hand notes (tagged with 'rh') to speed up and slow down over 2 measures,
+with a slight pause in the middle,
 synching up with other notes at the end.
 
 As an example, consider the following from Chopin's 1st Nocturne:
