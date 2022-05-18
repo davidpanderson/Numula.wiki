@@ -32,11 +32,13 @@ These adjustments are specified:
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as Pianoteq.
 
-Numula consists of three modules:
+Numula consists of several modules:
 
-* [note.py](note.py): classes representing notes and sets of notes.
-* [notate.py](notate.py): a textual notation for entering these note sets.
-* [nuance.py](Nuance.py): functions that apply nuance to a note set.
+* [note.py](note.py): classes representing notes (**Note**) and sets of notes (**NoteSet**).
+* [notate.py](notate.py): a textual notation for creating a **NoteSet**.
+* [read_midifile.py](read_midifile.py): create a **NoteSet** from a MIDI file.
+* [nuance.py](nuance.py): apply nuance to a **NoteSet**.
+* [pianoteq.py](pianoteq.py): play a **NoteSet** using the [Pianoteq](https://www.modartt.com/) software synthesizer.
 
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
