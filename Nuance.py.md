@@ -37,9 +37,9 @@ For brevity, you could define the selector as a lambda function:
 
 # Piecewise functions of time
 
-Fluctuations in volume and tempo can be expressed as
-"piecewise functions of time" (PFTs).
-These consist of a list of "primitives",
+A fluctuation in volume or tempo can be expressed as
+"piecewise function of time" (PFT).
+A PFT consist of a list of "primitives",
 each of which defines the function over a time interval.
 For example,
 
@@ -51,7 +51,8 @@ For example,
 defines a function that increases linearly from 1 to 2 over a 4/4 measure,
 then decreases to 0 over a measure.
 
-Currently the only primitive is linear.
+Currently the only primitives are "linear" (a line segment)
+and "delta" (a Dirac delta function).
 In the future we may add other primitives,
 such as exponential, polynomial, and so on.
 
@@ -59,8 +60,8 @@ When a PFT is used for tempo control, its value is integrated,
 so the value at segment boundaries doesn't matter.
 When a PFT is used for other purposes, these values do matter.
 Segments can be "closed" or "open" at their endpoints.
-By default a segment is closed at both ends;
-you can specify this with optinal "closed_start" and "closed_end" arguments.
+By default a segment is closed at the start and open at the end;
+you can specify this with optional "closed_start" and "closed_end" arguments.
 For example,
 
     [
