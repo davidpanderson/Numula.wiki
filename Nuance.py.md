@@ -298,7 +298,7 @@ by adjusting note durations, in either score or performance time.
 The following functions let you change note durations:
 
     ns.perf_dur_abs(dur, selector)
-    ns.pref_dur_rel(factor, selector)
+    ns.perf_dur_rel(factor, selector)
 
 **perf_dur_abs()** sets the duration of the selected notes to the given value;
 **pref_dur_rel()** multiplies the duration by the given factor.
@@ -308,7 +308,26 @@ The following functions let you change note durations:
 This calls the given function to compute
 the duration based on note attributes.
 
-## Adjusting score time
+You can adjust the duration of a set of notes using a PFT.
+
+    ns.perf_dur_pft(pft, t0, selector=None, rel=True)
+
+* pft is a PFT that describes time-varying articulation according to 'rel'
+* t0 the score time when the adjustment begins
+* selector: an optional selector
+* rel: if True, the duration of a note at time T is multiplied
+  by the value of the PFT at T.
+  If False, the duration is set to the value of the PFT.
+
+For example:
+
+    ns.perf_dur_pft([
+        linear(.1, 1.2, 4/4)
+        ], 0, lambda n: 'rh' in n.tags
+    )
+
+varies the articulation of right-hand notes linearly from
+staccato to legato over a 4/4 measure, starting at the beginning of the score.
 
 The above primitives adjust performance time.
 You can adjust note durations in score time using:
