@@ -349,10 +349,11 @@ For example:
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
 
-## Selective sustain pedal
+## Virtual sustain pedal
 
     ns.sustain(t0, t1, pred)
 
 Change the duration of selected notes starting between t0 and t1
 so that they end at t1.
-This is like a selective sustain pedal.
+This is like a sustain pedal that is selective in the sense
+that it applies to some notes and not others.
