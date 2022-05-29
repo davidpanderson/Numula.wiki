@@ -62,7 +62,7 @@ This plays 200 notes randomly spaced over 40 seconds
 (10 4-beat measures at quarter=60),
 with random duration, pitch, and volume.
 
-[Listen](https://github.com/davidpanderson/music/blob/main/random.mp3?raw=true)
+[Listen](https://github.com/davidpanderson/music/blob/main/random.mp3)
 
 Other members of NoteSet:
 
