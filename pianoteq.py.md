@@ -1,4 +1,4 @@
-If you have Pianoteq installed, use
+If you have [Pianoteq](https://www.modartt.com/) installed, use
 
     import pianoteq
     pianoteq.play(midi_filename)
