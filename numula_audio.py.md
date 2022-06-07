@@ -32,7 +32,10 @@ multiples the samples by the given value.
     pan_signal(isig, framerate, ang, pos, osig)
 
 Add the input signal "isig" to the output signal "osig",
-panning it according to the function pos(), which maps time (in seconds)
-to position (-1..1).
+panning it according to the function pos(),
+which maps time (in seconds) to position (-1..1).
 "ang" is the separation (0..1) between the input channels;
 if 0, the channels are summed (i.e. treated as mono).
+
+## Specifying position in score time
+
