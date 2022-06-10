@@ -1,13 +1,13 @@
 The ```spatialize``` module has basic functions for manipulating audio signals.
-The goal of these functions is to let you "spatialize" music: i.e., to
+The goal of these functions is to let you "spatialize" music; that is, to
 
 * divide a piece into separate voices;
 * have each voice seem to emanate from different point in space;
-* move these points algorithmically.
+* move these points over time, algorithmically.
 
 Currently only stereo position is supported:
-i.e. locating sounds along a line between L and R speakers.
-At some point we'll support 3D binaural sound.
+voices can be located along a line between L and R speakers.
+In the future we hope to support 3D binaural sound.
 
 ## Accessing WAV files
 
@@ -21,6 +21,10 @@ Each sample pair is called a 'frame'.
     show_info(fname)
 
 Print the parameters (frame rate, sample size, etc.) of the given .wav file.
+
+    n = nframes(fname)
+
+Return the number of frames in a WAV file.
 
     graph(fname, nframes)
 
@@ -55,6 +59,10 @@ Each value is from -1 (left) to +1 (right).
 if 0, the channels are summed (i.e. treated as mono).
 Panning is done using the
 [constant power](https://www.cs.cmu.edu/~music/icm-online/readings/panlaws/index.html) formula.
+
+If isig and pos_array have different numbers of frames,
+the shorter of the two is used.
+osig must be at least as long as this.
 
 ## Specifying stereo position in score time
 
