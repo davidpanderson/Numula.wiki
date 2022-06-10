@@ -77,11 +77,12 @@ It doesn't change the current time.
 Adds dt to the current time.
 dt may be positive or negative.
 
-    noteset.insert_ns(t, noteset)
+    noteset.insert_ns(noteset, t=0, tag=None)
 
 Merge another NoteSet into this one, starting at time t.
 The notes, pedals, and measure boundaries are added to this NoteSet,
 with t added to their start times.
+If "tag" is specified, tag the added notes.
 
     noteset.append_ns(notesets, tag=None)
 
