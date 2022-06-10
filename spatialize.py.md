@@ -1,5 +1,0 @@
-# Spatialization
-
-## WAV files
-
-## Example
