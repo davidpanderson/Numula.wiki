@@ -26,7 +26,7 @@ Print the parameters (frame rate, sample size, etc.) of the given .wav file.
 
 Return the number of frames in a WAV file.
 
-    graph(fname, nframes)
+    graph_wav(fname, nframes)
 
 Draw a graph of the first N frames of the given .wav file.
 
@@ -60,9 +60,8 @@ if 0, the channels are summed (i.e. treated as mono).
 Panning is done using the
 [constant power](https://www.cs.cmu.edu/~music/icm-online/readings/panlaws/index.html) formula.
 
-If isig and pos_array have different numbers of frames,
-the shorter of the two is used.
-osig must be at least as long as this.
+If pos_array is shorter than isig, its last value is used for remaining frames.
+osig must be at least as long as isig.
 
 ## Specifying stereo position in score time
 
