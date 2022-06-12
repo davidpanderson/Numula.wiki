@@ -1,12 +1,12 @@
 The ```spatialize``` module has basic functions for manipulating audio signals.
-The goal of these functions is to let you "spatialize" music; that is, to
+The goal is to let you "spatialize" music; that is, to
 
 * divide a piece into separate voices;
 * have each voice seem to emanate from different point in space;
 * move these points over time, algorithmically.
 
 Currently only stereo position is supported:
-voices can be located along a line between L and R speakers.
+voices can be located along a line between the left and right speakers.
 In the future we hope to support 3D binaural sound.
 
 ## Accessing WAV files
@@ -85,3 +85,68 @@ Call this after all timing adjustments have been done.
 then looping over frames and evaluating the PFT at the corresponding score time.
 
 ## Example
+
+To spatialize a piece with Numula:
+
+* Create a NoteSet, tagging each note with its voice name
+* Write each voice to a MIDI file
+* Render each of these MIDI files to a WAV file
+* Add these WAV files, with the desired panning, into an output file
+
+An example is in
+[poly_pan.py](https://raw.githubusercontent.com/davidpanderson/Numula/main/poly_pan.py).
+Some excerpts:
+
+    ns = NoteSet()
+    ns.insert_ns(v0, tag='v0')
+    ns.insert_ns(v1, tag='v1')
+    ns.insert_ns(v2, tag='v2')
+    ns.done()
+
+Create the NoteSet, tagging the three voices.
+
+    max_nframes = 0
+    for i in range(3):
+        ns.write_midi('data/v%d.mid'%i, lambda n: 'v%d'%i in n.tags)
+        pianoteq.midi_to_wav('data/v%d.mid'%i, 'data/v%d.wav'%i)
+        nf = spatialize.nframes('data/v%d.wav'%i)
+        if nf > max_nframes:
+            max_nframes = nf
+
+Render the voices to WAV files.
+Keep track of the maximum length.
+
+    pos_pft = [
+        [
+            linear(.5, 1, 4*6/8),
+            linear(1, 1, 28*6/8)
+        ],
+        ...
+
+Define (as PFTs) the position trajectory of each voice.
+In this case, the first voice starts in the middle,
+moves to the right over 4 measures, and remains there.
+
+    signal = spatialize.zero_signal_ns(max_nframes*2)
+
+Make the output buffer.
+
+    for i in range(3):
+        pos_array = ns.get_pos_array(pos_pft[i], 44100)
+        spatialize.pan_signal(
+            spatialize.read_wav('data/v%d.wav'%i),
+            44100, .1,
+            pos_array,
+            signal
+        )
+
+For each voice, convert its position trajectory
+into to a per-sample position list.
+Then use pan_signal() to apply this to the voice's signal,
+adding the result to the output buffer.
+
+    spatialize.write_wav('data/pan_test.wav', signal)
+
+Write the output buffer to a WAV file.
+
+
