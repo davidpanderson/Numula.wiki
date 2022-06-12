@@ -9,7 +9,7 @@ plays the given MIDI file.
 
 renders the given MIDI file to a WAV file,
 with 44.1K sampling rate and stereo 16-bit samples.
-If ```mono``` is True, the file is still stereo,
+If ```mono``` is True, the file is stereo,
 but its L and R signals are (almost) the same.
-Otherwise Pianoteq generates a stereo field with
+Otherwise Pianoteq generates a stereo soundfield with
 bass to the left and treble to the right.
