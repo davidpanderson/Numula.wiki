@@ -8,7 +8,7 @@ Numula can be used for algorithmic composition or to render existing composition
 Numula is based on a formalism called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
 
-Here's [an example](wasserklavier) of a piece ("wasserklavier" by Luciano Berio)
+Here's [an example](wasserklavier) of a piano piece ("wasserklavier" by Luciano Berio)
 rendered with Numula, using [Pianoteq](https://www.modartt.com/) to generate the audio.
 
 Numula lets you:
@@ -33,6 +33,9 @@ These adjustments are specified:
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as Pianoteq.
+
+Numula also lets you position and move voices independently in the stereo soundfield.
+In this case the output is a WAV file.
 
 Numula consists of several modules:
 
