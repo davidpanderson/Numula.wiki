@@ -1,4 +1,4 @@
-The ```spatialize``` module has basic functions for manipulating audio signals.
+Numula's ```spatialize``` module has basic functions for manipulating audio signals.
 The goal is to let you "spatialize" music; that is, to
 
 * divide a piece into separate voices;
@@ -8,6 +8,11 @@ The goal is to let you "spatialize" music; that is, to
 Currently only stereo position is supported:
 voices can be located along a line between the left and right speakers.
 In the future we hope to support 3D binaural sound.
+
+Here's an example (see below).  Listen with headphones.
+
+* [Without spatialization](https://continuum-hypothesis.com/numula/poly_pan_mono.wav)
+* [With spatialization](https://continuum-hypothesis.com/numula/pan_test.wav)
 
 ## Accessing WAV files
 
