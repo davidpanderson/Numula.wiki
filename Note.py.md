@@ -44,20 +44,20 @@ Call this when you're done adding things.
 Generate a MIDI file for the set of notes.
 
 We can now create some music:
+```python
+from note import *
+import random
 
-    from note import *
-    import random
-
-    ns = NoteSet()
-    for i in range(200):
-        pitch = random.randrange(40, 80)
-        time = random.uniform(0, 10)
-        dur = random.uniform(.1, 1)
-        vol = random.uniform(.1, .8)
-        ns.insert_note(Note(time, dur, pitch, vol))
-    ns.done()
-    ns.write_midi("/random.midi")
-
+ns = NoteSet()
+for i in range(200):
+    pitch = random.randrange(40, 80)
+    time = random.uniform(0, 10)
+    dur = random.uniform(.1, 1)
+    vol = random.uniform(.1, .8)
+    ns.insert_note(Note(time, dur, pitch, vol))
+ns.done()
+ns.write_midi("/random.midi")
+```
 This plays 200 notes randomly spaced over 40 seconds
 (10 4-beat measures at quarter=60),
 with random duration, pitch, and volume.
