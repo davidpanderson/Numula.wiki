@@ -5,7 +5,7 @@ to a piece of music represented as a [NoteSet](https://github.com/davidpanderson
 # Note selection
 
 Some of the nuance functions let you select a set of notes using a "selector" function:
-a boolean-valued function taking a Note argument.
+a boolean-valued function taking a ```Note``` argument.
 These functions can refer to any of the ```Note``` attributes, including:
 
  * ```n.time```, ```n.dur```: the note's start time and duration in score units.
@@ -45,7 +45,7 @@ ns.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
 
 A fluctuation in volume or tempo can be expressed as
 "piecewise function of time" (PFT).
-A PFT consist of a list of "primitives",
+A PFT consists of a list of "primitives",
 each of which defines the function over a time interval.
 For example,
 
@@ -69,7 +69,7 @@ so the value at segment boundaries doesn't matter.
 When a PFT is used for other purposes, these values do matter.
 Segments can be "closed" or "open" at their endpoints.
 By default a segment is closed at the start and open at the end;
-you can specify this with optional "closed_start" and "closed_end" arguments.
+you can specify this with optional ```closed_start``` and ```closed_end``` arguments.
 For example,
 
 ```python
@@ -81,7 +81,7 @@ For example,
 
 specifies a function whose value at time 4/4 (the start of the 2nd measure) is 3.
 
-Numula will complain is a PFT used for volume control
+Numula will complain if a PFT used for volume control
 has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
@@ -92,8 +92,8 @@ For tempo control, an additional primitive is available:
 delta(dt, after=False)
 ```
 
-This inserts a pause of dt seconds at the current time.
-If "after" is True, the pause occurs after notes that begin at this time.
+This inserts a pause of ```dt``` seconds at the current time.
+If ```after``` is True, the pause occurs after notes that begin at this time.
 
 # Volume
 
@@ -115,8 +115,7 @@ You can adjust the volume of some or all notes using a PFT:
 NoteSet.vol_adjust_pft(pft, t0=0, pred=None)
 ```
 
-This adjusts the volume of the selected notes
-starting at t0;
+This adjusts the volume of the selected notes starting at t0;
 i.e. the adjustment to note N is the value of PFT at (N.time - t0).
 
 For example:
@@ -155,9 +154,9 @@ To adjust the volume of a set of notes:
 ns.vol_adjust(factor, selector)
 ```
 
-where "factor" is a multiplicative adjustment factor
+where ```factor``` is a multiplicative adjustment factor
 (usually close to 1)
-and "selector" is a note selector function.
+and ```selector"``` is a note selector function.
 
 For example, the following "voices" to the top and bottom:
 it attenuates middle notes by .7 and bottom notes by .9.
@@ -174,7 +173,7 @@ ns.vol_adjust_func(func, selector)
 ```
 
 In this case ```func``` is a function (possibly a lambda function) that
-takes a Note argument and returns an attenuation factor.
+takes a ```Note``` argument and returns an attenuation factor.
 
 ### Example: random adjustment
 
@@ -219,13 +218,12 @@ The computation of note timing involves these steps:
  * Call ```NoteSet.done()```
  * Make adjustments in performance time.
 
-
 ## Adjusting tempo
 
 To adjust the tempo of a set of notes:
 
 ```python
-ns.tempo_adjust(pft, t0, pred=None, normalize=False)
+ns.tempo_adjust_pft(pft, t0, pred=None, normalize=False, bpm=True)
 ```
 
 This applies the tempo adjustment defined by the given PFT,
