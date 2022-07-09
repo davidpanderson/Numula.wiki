@@ -21,19 +21,25 @@ These functions can refer to any of the Note attributes, including:
 
 For example, the function
 
-    def top_eighths(note):
-        return note.dur == 1/8 and 'top' in note.tags
+```python
+def top_eighths(note):
+    return note.dur == 1/8 and 'top' in note.tags
+```
 
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
 Given a NoteSet ns,
 you could change the performed duration of these notes to .3 seconds by calling
 
-    ns.perf_dur_abs(.3, top_eighths)
+```python
+ns.perf_dur_abs(.3, top_eighths)
+```
 
 For brevity, you could define the selector as a lambda function:
 
-    ns.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+```python
+ns.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+```
 
 # Piecewise functions of time
 
@@ -43,10 +49,12 @@ A PFT consist of a list of "primitives",
 each of which defines the function over a time interval.
 For example,
 
-    [
-        linear(1, 2, 4/4),
-        linear(2, 0, 4/4)
-    ]
+```python
+[
+    linear(1, 2, 4/4),
+    linear(2, 0, 4/4)
+]
+```
 
 defines a function that increases linearly from 1 to 2 over a 4/4 measure,
 then decreases to 0 over a measure.
@@ -64,10 +72,12 @@ By default a segment is closed at the start and open at the end;
 you can specify this with optional "closed_start" and "closed_end" arguments.
 For example,
 
-    [
-        linear(1, 2, 4/4, closed_end=False)
-        linear(3, 4, 4/4)
-    ]
+```python
+[
+    linear(1, 2, 4/4, closed_end=False)
+    linear(3, 4, 4/4)
+]
+```
 
 specifies a function whose value at time 4/4 (the start of the 2nd measure) is 3.
 
@@ -78,7 +88,9 @@ as long as they have the same value there).
 
 For tempo control, an additional primitive is available:
 
-    delta(dt, after=False)
+```python
+delta(dt, after=False)
+```
 
 This inserts a pause of dt seconds at the current time.
 If "after" is True, the pause occurs after notes that begin at this time.
@@ -99,7 +111,9 @@ This can result in levels > 1; these are capped at 127 on conversion to MIDI.
 
 You can adjust the volume of some or all notes using a PFT:
 
-    NoteSet.vol_adjust_pft(pft, t0=0, pred=None)
+```python
+NoteSet.vol_adjust_pft(pft, t0=0, pred=None)
+```
 
 This adjusts the volume of the selected notes
 starting at t0;
@@ -107,12 +121,14 @@ i.e. the adjustment to note N is the value of PFT at (N.time - t0).
 
 For example:
 
-    ns.vol_adjust_pft(
-        [
-            linear(pp, ff, 4/4),
-            linear(f, p, 4/4, closed_start=False)
-        ], pred=lambda n: 'rh' in n.tags
-    )
+```python
+ns.vol_adjust_pft(
+    [
+        linear(pp, ff, 4/4),
+        linear(f, p, 4/4, closed_start=False)
+    ], pred=lambda n: 'rh' in n.tags
+)
+```
 
 adjusts the volume of right-hand notes based on PFT
 that goes from pp to ff over one measure,
@@ -120,20 +136,24 @@ then f to p over another measure.
 
 These constants are defined; you can change them if you like.
 
-    ppp = .15
-    pp = .4
-    p = .65
-    mp = .9
-    mf = 1.05
-    f = 1.3
-    ff = 1.55
-    fff = 1.8
+```python
+ppp = .15
+pp = .4
+p = .65
+mp = .9
+mf = 1.05
+f = 1.3
+ff = 1.55
+fff = 1.8
+```
 
 ## Adjusting dynamic levels
 
 To adjust the volume of a set of notes:
 
-    ns.vol_adjust(factor, selector)
+```python
+ns.vol_adjust(factor, selector)
+```
 
 where "factor" is a multiplicative adjustment factor
 (usually close to 1)
@@ -142,12 +162,16 @@ and "selector" is a note selector function.
 For example, the following "voices" to the top and bottom:
 it attenuates middle notes by .7 and bottom notes by .9.
 
-    ns.vol_adjust(.7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
-    ns.vol_adjust(.9, lambda(n): 'bottom' in n.tags)
+```python
+ns.vol_adjust(.7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
+ns.vol_adjust(.9, lambda(n): 'bottom' in n.tags)
+```
 
 In some cases you might want the attenuation to depend on the note.
 
-    ns.vol_adjust_func(func, selector)
+```python
+ns.vol_adjust_func(func, selector)
+```
 
 In this case **func** is a function (possibly a lambda function) that
 takes a Note argument and returns an attenuation factor.
@@ -156,7 +180,9 @@ takes a Note argument and returns an attenuation factor.
 
 The following adds a small random attenuation to all notes:
 
-    ns.vol_adjust_func(lambda n: 1-.1*random.random(), lambda n: True)
+```python
+ns.vol_adjust_func(lambda n: 1-.1*random.random(), lambda n: True)
+```
 
 The random number generator is called separately for each note.
 
@@ -164,9 +190,11 @@ The random number generator is called separately for each note.
 
 The following emphasizes the strong beats of 4/4 measures:
 
-    ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
-    ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
-    ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
+```python
+ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
+ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
+ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
+```
 
 # Timing
 
@@ -178,10 +206,12 @@ The unit is seconds; i.e. real time.
 
 Each note has a start time and duration (sounding time) in each system:
 
-    n.time             # score time
-    n.dur
-    n.perf_time        # performance time
-    n.perf_dur
+```python
+n.time             # score time
+n.dur
+n.perf_time        # performance time
+n.perf_dur
+```
 
 The computation of note timing involves these steps:
 
@@ -194,7 +224,9 @@ The computation of note timing involves these steps:
 
 To adjust the tempo of a set of notes:
 
-    ns.tempo_adjust(pft, t0, pred=None, normalize=False)
+```python
+ns.tempo_adjust(pft, t0, pred=None, normalize=False)
+```
 
 This applies the tempo adjustment defined by the given PFT,
 starting at score time t0,
@@ -217,14 +249,16 @@ additional fluctuations, but their meaning is different:
 
 Example:
 
-    ns.tempo_adjust_pft(
-        [
-            linear(60, 120, 4/4),
-            delta(.1),
-            linear(120, 60, 4/4)
-        ], normalize=True,
-        pred=lambda n: 'rh' in n.tags
-    )
+```python
+ns.tempo_adjust_pft(
+    [
+        linear(60, 120, 4/4),
+        delta(.1),
+        linear(120, 60, 4/4)
+    ], normalize=True,
+    pred=lambda n: 'rh' in n.tags
+)
+```
 
 causes the right hand notes (tagged with 'rh') to speed up and slow down over 2 measures,
 with a slight pause in the middle,
@@ -245,17 +279,23 @@ the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3)
 Numula offers a number of timing adjustment function.
 These modify the start times and/or durations of groups of notes.
 
-    ns.pause_before(t, dt)
+```python
+ns.pause_before(t, dt)
+```
 
 Add a pause of dt seconds before score time t.
 Earlier notes that end at or after t are elongated.
 
-    ns.pause_after(t, dt)
+```python
+ns.pause_after(t, dt)
+```
 
 Add a pause of dt seconds after score time t.
 Notes that start at t are elongated.
 
-    ns.roll(t, offsets, is_up=True, is_delay=False)
+```python
+ns.roll(t, offsets, is_up=True, is_delay=False)
+```
 
 "offsets" is a list of time offsets (typically negative).
 These offsets are added to the performance start times of notes that start at score time t.
@@ -266,22 +306,30 @@ subsequent notes, so that the roll adds a delay.
 
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
 
-    import numpy as np
-    ns.roll(t, np.linspace(-.5, .1, 6))
+```python
+import numpy as np
+ns.roll(t, np.linspace(-.5, .1, 6))
+```
 
 does a roll with 6 offsets ranging from -.5 to .1.
 
-    ns.t_adjust_list(offsets, selector)
+```python
+ns.t_adjust_list(offsets, selector)
+```
 
 "offsets" is a list of time offsets (seconds).
 They are added to the start times of notes satisfying the selector, in time order.
 
-    ns.t_adjust_notes(offset, selector)
+```python
+ns.t_adjust_notes(offset, selector)
+```
 
 The given time offset (seconds) is added to the start times of all notes
 satisfying the selector.
 
-    ns.t_adjust_func(func, selector):
+```python
+ns.t_adjust_func(func, selector):
+```
 
 For each note satisfying the selector,
 the given function is called with that note,
@@ -297,20 +345,26 @@ by adjusting note durations, in either score or performance time.
 
 The following functions let you change note durations:
 
-    ns.perf_dur_abs(dur, selector)
-    ns.perf_dur_rel(factor, selector)
+```python
+ns.perf_dur_abs(dur, selector)
+ns.perf_dur_rel(factor, selector)
+```
 
 **perf_dur_abs()** sets the duration of the selected notes to the given value;
 **pref_dur_rel()** multiplies the duration by the given factor.
 
-    ns.perf_dur_func(func, selector)
+```python
+ns.perf_dur_func(func, selector)
+```
 
 This calls the given function to compute
 the duration based on note attributes.
 
 You can adjust the duration of a set of notes using a PFT.
 
-    ns.perf_dur_pft(pft, t0, selector=None, rel=True)
+```python
+ns.perf_dur_pft(pft, t0, selector=None, rel=True)
+```
 
 * pft is a PFT that describes time-varying articulation according to 'rel'
 * t0 the score time when the adjustment begins
@@ -321,10 +375,12 @@ You can adjust the duration of a set of notes using a PFT.
 
 For example:
 
-    ns.perf_dur_pft([
-        linear(.1, 1.2, 4/4)
-        ], 0, lambda n: 'rh' in n.tags
-    )
+```python
+ns.perf_dur_pft([
+    linear(.1, 1.2, 4/4)
+    ], 0, lambda n: 'rh' in n.tags
+)
+```
 
 varies the articulation of right-hand notes linearly from
 staccato to legato over a 4/4 measure, starting at the beginning of the score.
@@ -332,26 +388,34 @@ staccato to legato over a 4/4 measure, starting at the beginning of the score.
 The above primitives adjust performance time.
 You can adjust note durations in score time using:
 
-    ns.score_dur_abs(dur, selector)
-    ns.score_dur_rel(factor, selector)
+```python
+ns.score_dur_abs(dur, selector)
+ns.score_dur_rel(factor, selector)
+```
 
 **score_dur_abs()** sets the duration of the selected notes to the given value;
 **score_dur_rel()** multiplies the duration by the given factor.
 
-    ns.score_dur_func(func, selector)
+```python
+ns.score_dur_func(func, selector)
+```
 
 This calls the given function to compute
 the duration based on note attributes.
 For example:
 
-    ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
+```python
+ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
+```
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
 
 ## Virtual sustain pedal
 
-    ns.sustain(t0, t1, pred)
+```python
+ns.sustain(t0, t1, pred)
+```
 
 Change the duration of selected notes starting between t0 and t1
 so that they end at t1.
