@@ -18,45 +18,53 @@ Here's an example (see below).  Listen with headphones.
 
 Software synthesizers (such as Pianoteq) let you render MIDI files to .wav files.
 This module lets you read .wav files into memory,
-combine and change them, and write the results to .wav files.
+combine and change them, write the results to .wav files, and play .wav files.
+
+```python
+from spatialize import *
+show_info(fname)
+```
+Print the parameters (frame rate, sample size, etc.) of the given .wav file.
+
+```python
+n = nframes(fname)
+```
+Return the number of frames in a WAV file.
+
+```python
+graph_wav(fname, nframes)
+```
+Draw a graph of the first N frames of the given .wav file.
+
+```python
+samples = read_wav(fname)
+```
+Read the given .wav file into memory.
 Audio signals are stored in memory as lists of floating-point sample pairs.
 Each sample pair is called a 'frame'.
 
-    from spatialize import *
-    show_info(fname)
-
-Print the parameters (frame rate, sample size, etc.) of the given .wav file.
-
-    n = nframes(fname)
-
-Return the number of frames in a WAV file.
-
-    graph_wav(fname, nframes)
-
-Draw a graph of the first N frames of the given .wav file.
-
-    samples = read_wav(fname)
-
-Read the given .wav file into memory.
-
-    write_wav(fname, samples)
-
+```python
+write_wav(fname, samples)
+```
 Write the samples to the given file.
 
-    zero_signal_ns(nsamples)
-
+```python
+zero_signal_ns(nsamples)
+```
 Return a zero signal with the given number of samples.
 
-    zero_signal_t(nsecs, framerate)
-
+```python
+zero_signal_t(nsecs, framerate)
+```
 Return a zero signal with the given duration.
 
-    scale(samples, gain)
-
+```python
+scale(samples, gain)
+```
 Multiply the samples by the given value.
-
-    pan_signal(isig, framerate, ang, pos_array, osig)
-
+```python
+pan_signal(isig, framerate, ang, pos_array, osig)
+```
 Add the input signal ```isig``` to the output signal ```osig```,
 spatializing it according to the per-sample list of stereo positions ```pos_array```.
 Each value is from -1 (left) to +1 (right).
@@ -79,9 +87,9 @@ But to be musically useful we need two things:
 the same as volume and tempo changes.
 
 These capabilities are provided by the function
-
-    NoteSet.get_pos_array(pos_pft, framerate)
-
+```python
+NoteSet.get_pos_array(pos_pft, framerate)
+```
 This takes a PFT describing a stereo position trajectory (over score time).
 It returns a per-frame list of stereo positions as required by pan_signal().
 Call this after all timing adjustments have been done.
@@ -101,57 +109,66 @@ To spatialize a piece with Numula:
 An example is in
 [poly_pan.py](https://raw.githubusercontent.com/davidpanderson/Numula/main/poly_pan.py).
 Some excerpts:
-
-    ns = NoteSet()
-    ns.insert_ns(v0, tag='v0')
-    ns.insert_ns(v1, tag='v1')
-    ns.insert_ns(v2, tag='v2')
-    ns.done()
-
+```python
+ns = NoteSet()
+ns.insert_ns(v0, tag='v0')
+ns.insert_ns(v1, tag='v1')
+ns.insert_ns(v2, tag='v2')
+ns.done()
+```
 Create the NoteSet, tagging the three voices.
-
-    max_nframes = 0
-    for i in range(3):
-        ns.write_midi('data/v%d.mid'%i, lambda n: 'v%d'%i in n.tags)
-        pianoteq.midi_to_wav('data/v%d.mid'%i, 'data/v%d.wav'%i)
-        nf = spatialize.nframes('data/v%d.wav'%i)
-        if nf > max_nframes:
-            max_nframes = nf
+```python
+max_nframes = 1
+for i in range(3):
+    ns.write_midi('data/v%d.mid'%i, lambda n: 'v%d'%i in n.tags)
+    pianoteq.midi_to_wav('data/v%d.mid'%i, 'data/v%d.wav'%i)
+    nf = spatialize.nframes('data/v%d.wav'%i)
+    if nf > max_nframes:
+        max_nframes = nf
+```
 
 Render the voices to WAV files.
 Keep track of the maximum length.
-
-    pos_pft = [
-        [
-            linear(.5, 1, 4*6/8),
-            linear(1, 1, 28*6/8)
-        ],
-        ...
-
+```python
+pos_pft = [
+    [
+        linear(.5, 1, 4*6/8),
+        linear(1, 1, 28*6/8)
+    ],
+    ...
+```
 Define (as PFTs) the position trajectory of each voice.
 In this case, the first voice starts in the middle,
 moves to the right over 4 measures, and remains there.
-
-    signal = spatialize.zero_signal_ns(max_nframes*2)
-
+```python
+signal = spatialize.zero_signal_ns(max_nframes*2)
+```
 Make the output buffer.
 
-    for i in range(3):
-        pos_array = ns.get_pos_array(pos_pft[i], 44100)
-        spatialize.pan_signal(
-            spatialize.read_wav('data/v%d.wav'%i),
-            44100, .1,
-            pos_array,
-            signal
-        )
-
+```python
+for i in range(3):
+    pos_array = ns.get_pos_array(pos_pft[i], 44100)
+    spatialize.pan_signal(
+        spatialize.read_wav('data/v%d.wav'%i),
+        44100, .1,
+        pos_array,
+        signal
+    )
+```
 For each voice, convert its position trajectory
 into to a per-sample position list.
 Then use pan_signal() to apply this to the voice's signal,
 adding the result to the output buffer.
-
-    spatialize.write_wav('data/pan_test.wav', signal)
-
+```python
+spatialize.write_wav('data/pan_test.wav', signal)
+```
 Write the output buffer to a WAV file.
 
+## Playing .wav files
 
+```python
+spatialize.play_wav('data/pan_test.wav')
+```
+
+Play the specified .wav file
+using (on Windows) Windows Media Player.
