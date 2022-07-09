@@ -9,7 +9,7 @@ For example,
 ```python
 n('1/4 c d e')
 ```
-returns a NoteSet object consisting of quarter-note (middle) C, D and E.
+returns a ```NoteSet``` object consisting of quarter-note (middle) C, D and E.
 
 The notation is as follows:
 ```python
