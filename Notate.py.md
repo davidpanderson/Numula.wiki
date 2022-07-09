@@ -2,7 +2,7 @@ This module lets you specify sequential notes and chords in a compact textual fo
 ```python
 n(string, tags=[])
 ```
-returns a NoteSet specified by the given string,
+returns a ```NoteSet``` specified by the given string,
 with all the notes optionally tagged.
 
 For example,
