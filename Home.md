@@ -39,11 +39,11 @@ In this case the output is a WAV file.
 
 Numula consists of several modules:
 
-* [note.py](note.py): classes representing notes (**Note**) and sets of notes (**NoteSet**).
-* [notate.py](notate.py): create a **NoteSet** using a powerful textual notation.
-* [nuance.py](nuance.py): apply nuance to a **NoteSet**.
-* [pianoteq.py](pianoteq.py): use the [Pianoteq](https://www.modartt.com/) software synthesizer to play a **NoteSet** or render it as a WAV file.
-* [read_midifile.py](read_midifile.py): create a **NoteSet** from a MIDI file.
+* [note.py](note.py): classes representing notes (```Note```) and sets of notes (```NoteSet```).
+* [notate.py](notate.py): create a ```NoteSet``` using a powerful textual notation.
+* [nuance.py](nuance.py): apply nuance to a ```NoteSet```.
+* [pianoteq.py](pianoteq.py): use the [Pianoteq](https://www.modartt.com/) software synthesizer to play a ```NoteSet``` or render it as a WAV file.
+* [read_midifile.py](read_midifile.py): create a ```NoteSet``` from a MIDI file.
 * [spatialize.py](spatialize.py): apply stereo spatialization to WAV files.
 
 Numula is oriented towards keyboard music:
