@@ -4,9 +4,9 @@ and write them to MIDI files.
 # class Note
 
 Represents a note, with a specified start time, duration, pitch, and volume.
-
-    n = Note(time, dur, pitch, vol, tags=[])
-
+```python
+n = Note(time, dur, pitch, vol, tags=[])
+```
 Creates a Note object.  Parameters:
 
  * **time**: The note's start time in "score units"
@@ -26,21 +26,21 @@ creates them for you.
 # class NoteSet
 
 Represents a set of notes, pedal applications, and measures.
-
-    noteset = NoteSet(notesets = [])
-
+```python
+noteset = NoteSet(notesets = [])
+```
 Creates a NoteSet.  The given note sets are inserted into it, all starting at time 0.
-
-    noteset.insert_note(Note)
-
+```python
+noteset.insert_note(Note)
+```
 Add the given note to the set.
-
-    noteset.done()
-
+```python
+noteset.done()
+```
 Call this when you're done adding things.
-
-    noteset.write_midi(filename)
-
+```python
+noteset.write_midi(filename)
+```
 Generate a MIDI file for the set of notes.
 
 We can now create some music:
@@ -65,88 +65,88 @@ with random duration, pitch, and volume.
 [Listen](https://continuum-hypothesis.com/numula/random.mp3)
 
 Other members of NoteSet:
-
-    noteset.append_note(note)
-
+```python
+noteset.append_note(note)
+```
 A NoteSet has a "current time", initially zero.
 append_note() adds a note starting at that time.
 It doesn't change the current time.
-
-    noteset.advance_time(dt)
-
+```python
+noteset.advance_time(dt)
+```
 Adds dt to the current time.
 dt may be positive or negative.
-
-    noteset.insert_ns(noteset, t=0, tag=None)
-
+```python
+noteset.insert_ns(noteset, t=0, tag=None)
+```
 Merge another NoteSet into this one, starting at time t.
 The notes, pedals, and measure boundaries are added to this NoteSet,
 with t added to their start times.
 If "tag" is specified, tag the added notes.
-
-    noteset.append_ns(notesets, tag=None)
-
+```python
+noteset.append_ns(notesets, tag=None)
+```
 "notesets" is a list of NoteSet objects.
 Insert all them into this Noteset,
 starting at the current time.
 Then advance the current time by the duration of the longest NoteSet.
 If "tag" is specified, tag the added notes.
-
-    noteset.set_tempo(144)
-
+```python
+noteset.set_tempo(144)
+```
 Set the tempo to 144 beats per minute.
 Do this before calling done().
 This specifies a single tempo for the entire piece.
 If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
-
-    noteset.print()
-
+```python
+noteset.print()
+```
 prints the notes and measure boundaries in human-readable form.
 
 # class Measure
 
 Represents a measure (i.e. a metric unit).
-
-    m = Measure(t, dur, type)
-
+```python
+m = Measure(t, dur, type)
+```
  * **t**: start time of the measure
  * **dur**: duration of the measure
  * **type**: a string of your choosing describing the metric structure of the measure.
 
 For example:
-
-    Measure(0, '2+2+3/8')
-
+```python
+Measure(0, '2+2+3/8')
+```
 could represent a measure of 2+2+3 eighth notes, starting at time 0.
 
 Measures are optional.
 They provide a framework for nuance based on position in the measure.
 For example:
-
-    vol_adjust(ns, 0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
-    vol_adjust(ns, 0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
-
+```python
+vol_adjust(ns, 0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
+vol_adjust(ns, 0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
+```
 attenuates the volume of notes in 4/4 measures based on their position:
 
  * The downbeat is not attenuated
  * The 2nd, 3rd, and 4th beats are attenuated by .9
  * Other notes are attenuated by .8
-
-    noteset.insert_measure(m)
-
+```python
+noteset.insert_measure(m)
+```
 Add a Measure object to a NoteSet.
-
-    noteset.append_measure(duration, type)
-
+```python
+noteset.append_measure(duration, type)
+```
 Append a measure of the given duration and type to a NoteSet.
 
 # class Pedal
 
 Represents an application of the sustain or sostenuto pedal.
-
-   p = Pedal(time, dur, level=1, sostenuto=False)
-
+```python
+p = Pedal(time, dur, level=1, sostenuto=False)
+```
 Parameters:
 
  * **time**: when the pedal is depressed.
@@ -157,5 +157,6 @@ Parameters:
   continue to sound until the pedal is released.
 
 To add a pedal application to a NoteSet:
-
-    noteset.insert_pedal(pedal)
+```python
+noteset.insert_pedal(pedal)
+```
