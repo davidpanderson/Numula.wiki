@@ -1,13 +1,17 @@
 If you have [Pianoteq 7](https://www.modartt.com/) installed
 
-    import pianoteq
-    pianoteq.play(midi_filename, preset=None)
+```python
+import pianoteq
+pianoteq.play(midi_filename, preset=None)
+```
 
 plays the given MIDI file.
 If ```preset``` is present, it species a Pianoteq [preset](https://github.com/davidpanderson/Numula/blob/main/pianoteq_presets.txt)
  (e.g., "NY Steinway Model D").
 
-    pianoteq.midi_to_wav(ifile, ofile, mono=False, preset=None)
+```python
+pianoteq.midi_to_wav(ifile, ofile, mono=False, preset=None)
+```
 
 renders the given MIDI file to a WAV file,
 with 44.1K sampling rate and stereo 16-bit samples.
