@@ -6,18 +6,18 @@ to a piece of music represented as a [NoteSet](https://github.com/davidpanderson
 
 Some of the nuance functions let you select a set of notes using a "selector" function:
 a boolean-valued function taking a Note argument.
-These functions can refer to any of the Note attributes, including:
+These functions can refer to any of the ```Note``` attributes, including:
 
- * n.time, n.dur: the note's start time and duration in score units.
- * n.pitch: the note's pitch
- * n.tags: the list of tags associated with the note.
+ * ```n.time```, ```n.dur```: the note's start time and duration in score units.
+ * ```n.pitch```: the note's pitch
+ * ```n.tags```: the list of tags associated with the note.
    Two tags are automatically assigned:
    "top" means the note has the highest pitch of the notes
    sounding at its start time,
    and "bottom" means it has the lowest pitch.
- * n.measure_offset: the time (in score units) from the last measure boundary to the note's start time.
- * n.nchord: the number of notes with the same start time as this one.
- * n.chord_pos: of these notes, this one's pitch order (0 = lowest).
+ * ```n.measure_offset```: the time (in score units) from the last measure boundary to the note's start time.
+ * ```n.nchord```: the number of notes with the same start time as this one.
+ * ```n.chord_pos```: of these notes, this one's pitch order (0 = lowest).
 
 For example, the function
 
@@ -28,7 +28,7 @@ def top_eighths(note):
 
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
-Given a NoteSet ns,
+Given a ```NoteSet``` ns,
 you could change the performed duration of these notes to .3 seconds by calling
 
 ```python
@@ -173,7 +173,7 @@ In some cases you might want the attenuation to depend on the note.
 ns.vol_adjust_func(func, selector)
 ```
 
-In this case **func** is a function (possibly a lambda function) that
+In this case ```func``` is a function (possibly a lambda function) that
 takes a Note argument and returns an attenuation factor.
 
 ### Example: random adjustment
@@ -216,7 +216,7 @@ n.perf_dur
 The computation of note timing involves these steps:
 
  * Make adjustments in score time
- * Call NoteSet.done()
+ * Call ```NoteSet.done()```
  * Make adjustments in performance time.
 
 
@@ -269,7 +269,7 @@ As an example, consider the following from Chopin's 1st Nocturne:
 ![](https://github.com/davidpanderson/Numula/blob/main/chopin.png?raw=true)
 
 We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
-Instead, we use **tempo_adjust_pft()** with normalize=True to speed up and then slow down the RH notes,
+Instead, we use ```tempo_adjust_pft()``` with normalize=True to speed up and then slow down the RH notes,
 while not changine the LH.
 The source code is [here](https://github.com/davidpanderson/Numula/blob/main/nocturne.py);
 the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
@@ -283,25 +283,25 @@ These modify the start times and/or durations of groups of notes.
 ns.pause_before(t, dt)
 ```
 
-Add a pause of dt seconds before score time t.
-Earlier notes that end at or after t are elongated.
+Add a pause of ```dt``` seconds before score time ```t```.
+Earlier notes that end at or after ```t``` are elongated.
 
 ```python
 ns.pause_after(t, dt)
 ```
 
-Add a pause of dt seconds after score time t.
+Add a pause of ```dt``` seconds after score time ```t```.
 Notes that start at t are elongated.
 
 ```python
 ns.roll(t, offsets, is_up=True, is_delay=False)
 ```
 
-"offsets" is a list of time offsets (typically negative).
+```offsets``` is a list of time offsets (typically negative).
 These offsets are added to the performance start times of notes that start at score time t.
-If "is_up" is true, they are applied from bottom pitch upwards;
+If ```is_up``` is true, they are applied from bottom pitch upwards;
 otherwise from top pitch downward.
-If "is_delay" is True, the range of the offsets is added to
+If ```is_delay``` is True, the range of the offsets is added to
 subsequent notes, so that the roll adds a delay.
 
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
@@ -317,7 +317,7 @@ does a roll with 6 offsets ranging from -.5 to .1.
 ns.t_adjust_list(offsets, selector)
 ```
 
-"offsets" is a list of time offsets (seconds).
+```offsets``` is a list of time offsets (seconds).
 They are added to the start times of notes satisfying the selector, in time order.
 
 ```python
@@ -350,8 +350,8 @@ ns.perf_dur_abs(dur, selector)
 ns.perf_dur_rel(factor, selector)
 ```
 
-**perf_dur_abs()** sets the duration of the selected notes to the given value;
-**pref_dur_rel()** multiplies the duration by the given factor.
+```perf_dur_abs()``` sets the duration of the selected notes to the given value;
+```pref_dur_rel()``` multiplies the duration by the given factor.
 
 ```python
 ns.perf_dur_func(func, selector)
@@ -366,10 +366,10 @@ You can adjust the duration of a set of notes using a PFT.
 ns.perf_dur_pft(pft, t0, selector=None, rel=True)
 ```
 
-* pft is a PFT that describes time-varying articulation according to 'rel'
-* t0 the score time when the adjustment begins
-* selector: an optional selector
-* rel: if True, the duration of a note at time T is multiplied
+* ```pft``` is a PFT that describes time-varying articulation according to ```rel```
+* ```t0```: the score time when the adjustment begins
+* ```selector```: an optional selector
+* ```rel```: if True, the duration of a note at time T is multiplied
   by the value of the PFT at T.
   If False, the duration is set to the value of the PFT.
 
@@ -393,8 +393,8 @@ ns.score_dur_abs(dur, selector)
 ns.score_dur_rel(factor, selector)
 ```
 
-**score_dur_abs()** sets the duration of the selected notes to the given value;
-**score_dur_rel()** multiplies the duration by the given factor.
+```core_dur_abs()``` sets the duration of the selected notes to the given value;
+```core_dur_rel()``` multiplies the duration by the given factor.
 
 ```python
 ns.score_dur_func(func, selector)
@@ -417,7 +417,7 @@ i.e. it leaves a small gap until the next note.
 ns.sustain(t0, t1, pred)
 ```
 
-Change the duration of selected notes starting between t0 and t1
-so that they end at t1.
+Change the duration of selected notes starting between ```t0``` and ```t1```
+so that they end at ```t1```.
 This is like a sustain pedal that is selective in the sense
 that it applies to some notes and not others.
