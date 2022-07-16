@@ -86,7 +86,11 @@ has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
 
-![curvature = 5](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
+
+![](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
+![](https://github.com/davidpanderson/Numula/blob/main/doc/exp2.png?raw=true)
+![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-2.png?raw=true)
+![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-5.png?raw=true)
 
 For tempo control, an additional primitive is available:
 
