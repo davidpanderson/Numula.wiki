@@ -58,11 +58,12 @@ For example,
 
 defines a function that increases linearly from 1 to 2 over a 4/4 measure,
 then decreases to 0 over a measure.
+It uses a PFT primitive
 
-Currently the only primitives are "linear" (a line segment)
-and "delta" (a Dirac delta function).
-In the future we may add other primitives,
-such as exponential, polynomial, and so on.
+```python
+linear(y0, y1, dt)
+```
+that defines a segment varying linearly from y0 to y1 over a time interval dt.
 
 When a PFT is used for tempo control, its value is integrated,
 so the value at segment boundaries doesn't matter.
