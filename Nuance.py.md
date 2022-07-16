@@ -75,23 +75,35 @@ For example,
 
 ```python
 [
-    linear(1, 2, 4/4, closed_end=False)
+    linear(1, 2, 4/4, closed_end=True)
     linear(3, 4, 4/4)
 ]
 ```
 
-specifies a function whose value at time 4/4 (the start of the 2nd measure) is 3.
+specifies a function whose value at time 4/4 (the start of the 2nd measure) is 2.
 
 Numula will complain if a PFT used for volume control
 has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
 
+Anther PFT primitive is
+
+```python
+exp_curve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
+```
+
+This specifies an exponential function going from y0 to y1 over a time dt.
+If ```curvature``` is positive, the change is mostly at the end of the interval;
+if it's negative it's mostly at the beginning.
+Examples:
 
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp2.png?raw=true)
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-2.png?raw=true)
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-5.png?raw=true)
+
+If ```curvature``` is zero, it's the same as ```linear```.
 
 For tempo control, an additional primitive is available:
 
