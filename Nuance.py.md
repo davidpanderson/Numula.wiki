@@ -86,13 +86,15 @@ has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
 
+![curvature = 5](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
+
 For tempo control, an additional primitive is available:
 
 ```python
 delta(dt, after=False)
 ```
 
-This inserts a pause of ```dt``` seconds at the current time.
+This inserts a pause of ```dt``` seconds at the current PFT time.
 If ```after``` is True, the pause occurs after notes that begin at this time.
 
 # Volume
