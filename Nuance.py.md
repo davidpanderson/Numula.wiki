@@ -61,7 +61,7 @@ then decreases to 0 over a measure.
 It uses a PFT primitive
 
 ```python
-linear(y0, y1, dt)
+linear(y0, y1, dt, closed_start=True, closed_end=False)
 ```
 that defines a segment varying linearly from y0 to y1 over a time interval dt.
 
@@ -119,7 +119,7 @@ If ```after``` is True, the pause occurs after notes that begin at this time.
 Volume levels are represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
-Initially, the volume of all notes it 0.5.
+Initially, the volume of all notes is 0.5.
 
 Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
@@ -283,7 +283,7 @@ synching up with other notes at the end.
 
 As an example, consider the following from Chopin's 1st Nocturne:
 
-![](https://github.com/davidpanderson/Numula/blob/main/chopin.png?raw=true)
+![](https://github.com/davidpanderson/Numula/blob/main/doc/chopin.png?raw=true)
 
 We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
 Instead, we use ```tempo_adjust_pft()``` with normalize=True to speed up and then slow down the RH notes,
