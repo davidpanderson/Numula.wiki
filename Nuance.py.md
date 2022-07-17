@@ -99,9 +99,32 @@ if it's negative it's mostly at the beginning.
 Examples:
 
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
+
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_5.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_tempo_5.wav)
+
+***
+
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp2.png?raw=true)
+
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_2.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_tempo_2.wav)
+
+***
+
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-2.png?raw=true)
+
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
+
+***
+
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-5.png?raw=true)
+
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav)
+
+***
 
 If ```curvature``` is zero, it's the same as ```linear```.
 
