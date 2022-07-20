@@ -96,44 +96,44 @@ exp_curve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
 This specifies an exponential function going from y0 to y1 over a time dt.
 If ```curvature``` is positive, the change is mostly at the end of the interval;
 if it's negative it's mostly at the beginning.
+If ```curvature``` is zero, it's the same as ```linear```.
+
 Examples:
 
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
 
-[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_5.wav)
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_5.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_5.wav)
 
 ***
 
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp2.png?raw=true)
 
-[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_2.wav)
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_2.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_2.wav)
 
 ***
 
 Curvature zero (linear):
 
-[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_0.wav)
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_0.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_0.wav)
 
 ***
 
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-2.png?raw=true)
 
-[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
 
 ***
 
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-5.png?raw=true)
 
-[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav)
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav)
 
 ***
-
-If ```curvature``` is zero, it's the same as ```linear```.
 
 For tempo control, an additional primitive is available:
 
