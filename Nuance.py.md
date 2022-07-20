@@ -112,6 +112,13 @@ Examples:
 
 ***
 
+Curvature zero (linear):
+
+[Tempo](https://continuum-hypothesis.com/numula/exp_tempo_0.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_tempo_0.wav)
+
+***
+
 ![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-2.png?raw=true)
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
