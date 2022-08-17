@@ -1,4 +1,4 @@
-This module lets you specify sequential notes and chords in a compact textual format.
+The ```notate``` module lets you specify sequential notes and chords in a compact textual format.
 ```python
 n(string, tags=[])
 ```
@@ -12,15 +12,15 @@ n('1/4 c d e')
 returns a ```NoteSet``` object consisting of quarter-note (middle) C, D and E.
 
 The notation is as follows:
-```python
+```
 1/4, 3/16 etc.
 ```
 Sets the "current duration" to the given fraction of a 4/4 measure.
 I.e. 1/4 is a quarter note.
 In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
-You can change the sounding time later using articulation functions.
-```python
+You can change the sounding time later using [articulation functions](https://github.com/davidpanderson/Numula/wiki/Nuance.py#articulation).
+```
 c, c-, c+, -c, ++c
 ```
 Generates a note of the given pitch class (A to G, but the notation uses lower case).
@@ -31,11 +31,11 @@ This can be overridden by adding -'s or +'s before the pitch name: - means the n
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
 
-```python
+```
 .
 ```
 Generates a rest of the current duration.
-```python
+```
 [ ... ]
 ```
 Generate a chord; the notes specified within [] have
@@ -43,22 +43,37 @@ the same start time, and the current duration.
 You can specify a duration within a chord;
 the following notes have that duration.
 For example,
-```python
+```
 1/4 c [d f 1/2 a] g
 ```
 produces a quarter-note C, a quarter-note D/F/A chord, and a quarter-note G.
 The A is held for 2 beats, i.e. over the G.
-```python
+```
 _
 ```
 (Underscore): Subtract the current duration from the current time;
 i.e. back up by that amount.
 This is handy for cases where notes overlap.
-```python
+```
 (tag
 ```
 Add "tag" to the set of tags added to subsequent notes.
-```python
+```
 tag)
 ```
 Remove "tag" from this set.
+
+```
+*4 ... *
+```
+
+Repeat the given section 4 times (or whatever number is given).
+The iteration is textual; if you say
+
+```
+*4 c c+ *
+```
+
+the notes will keep going up.
+
+This construct can be nested.
