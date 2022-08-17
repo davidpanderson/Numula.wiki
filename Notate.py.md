@@ -115,11 +115,13 @@ You can use this - for example - to mark measure boundaries.
 ```
 par-12 ... par
 ```
-For each note specified in the given,
+For each note specified in the given section,
 a second note will be created at the given pitch offset
-(in this case, an octave down).
+(in this case, one octave down).
 This construct can be nested; e.g. to notate double octaves:
 
 ```
 par-12 par-24 par-36 ... par par par
 ```
+
+The additional notes don't change the "current pitch".
