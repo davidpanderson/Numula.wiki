@@ -84,3 +84,15 @@ This construct can be nested.
 
 (Pipe character followed by any text).  This doesn't do anything.
 You can use this - for example - to mark measure boundaries.
+
+```
+par-12 ... par
+```
+For each note specified in the given,
+a second note will be created at the given pitch offset
+(in this case, an octave down).
+This construct can be nested; e.g. to notate double octaves:
+
+```
+par-12 par-24 par-36 ... par par par
+```
