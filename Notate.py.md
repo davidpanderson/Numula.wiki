@@ -12,6 +12,9 @@ n('1/4 c d e')
 returns a ```NoteSet``` object consisting of quarter-note (middle) C, D and E.
 
 The notation is as follows:
+
+***
+
 ```
 1/4, 3/16 etc.
 ```
@@ -20,6 +23,9 @@ I.e. 1/4 is a quarter note.
 In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using [articulation functions](https://github.com/davidpanderson/Numula/wiki/Nuance.py#articulation).
+
+***
+
 ```
 c, c-, c+, -c, ++c
 ```
@@ -31,10 +37,16 @@ This can be overridden by adding -'s or +'s before the pitch name: - means the n
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
 
+***
+
+
 ```
 .
 ```
 Generates a rest of the current duration.
+
+***
+
 ```
 [ ... ]
 ```
@@ -48,12 +60,19 @@ For example,
 ```
 produces a quarter-note C, a quarter-note D/F/A chord, and a quarter-note G.
 The A is held for 2 beats, i.e. over the G.
+
+***
+
 ```
 _
 ```
 (Underscore): Subtract the current duration from the current time;
 i.e. back up by that amount.
 This is handy for cases where notes overlap.
+
+
+***
+
 ```
 (tag
 ```
@@ -62,6 +81,9 @@ Add "tag" to the set of tags added to subsequent notes.
 tag)
 ```
 Remove "tag" from this set.
+
+***
+
 
 ```
 *4 ... *
@@ -78,12 +100,17 @@ the notes will keep going up.
 
 This construct can be nested.
 
+***
+
+
 ```
 |x
 ```
 
 (Pipe character followed by any text).  This doesn't do anything.
 You can use this - for example - to mark measure boundaries.
+
+***
 
 ```
 par-12 ... par
