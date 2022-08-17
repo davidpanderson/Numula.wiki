@@ -77,3 +77,10 @@ The iteration is textual; if you say
 the notes will keep going up.
 
 This construct can be nested.
+
+```
+|
+```
+
+(Pipe character).  This doesn't do anything.
+You can use this - for example - to mark measure boundaries.
