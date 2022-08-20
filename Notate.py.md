@@ -1,4 +1,4 @@
-The ```notate``` module lets you specify sequential notes and chords in a compact textual format.
+The ```notate``` module lets you specify notes and chords in a compact textual format.
 ```python
 n(string, tags=[])
 ```
@@ -10,6 +10,10 @@ For example,
 n('1/4 c d e')
 ```
 returns a ```NoteSet``` object consisting of quarter-note (middle) C, D and E.
+
+The notation is designed for sequential notes and chords.
+For pieces with multiple parallel parts,
+you can encode each part separately, then combine them in parallel.
 
 The notation is as follows:
 
