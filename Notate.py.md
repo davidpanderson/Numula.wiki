@@ -17,7 +17,7 @@ you can encode each part separately, then combine them in parallel.
 
 The notation is as follows:
 
-***
+## Durations
 
 ```
 1/4, 3/16 etc.
@@ -28,7 +28,7 @@ In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using [articulation functions](https://github.com/davidpanderson/Numula/wiki/Nuance.py#articulation).
 
-***
+## Notes
 
 ```
 c, c-, c+, -c, ++c
@@ -42,21 +42,22 @@ This can be overridden by adding -'s or +'s before the pitch name: - means the n
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
 
-***
+## Set the current pitch
+
 ```
 #c5
 ```
 Set the current pitch to the given value (middle C in this case).
 Don't generate anything.
-***
 
+## Rests
 
 ```
 .
 ```
 Generates a rest of the current duration.
 
-***
+## Chords
 
 ```
 [ ... ]
@@ -72,7 +73,7 @@ For example,
 produces a quarter-note C, a quarter-note D/F/A chord, and a quarter-note G.
 The A is held for 2 beats, i.e. over the G.
 
-***
+## Moving back in time
 
 ```
 _
@@ -82,7 +83,7 @@ i.e. back up by that amount.
 This is handy for cases where notes overlap.
 
 
-***
+## Tags
 
 ```
 (tag
@@ -93,8 +94,7 @@ tag)
 ```
 Remove "tag" from this set.
 
-***
-
+## Iteration
 
 ```
 *4 ... *
@@ -111,8 +111,7 @@ the notes will keep going up.
 
 This construct can be nested.
 
-***
-
+## Comments
 
 ```
 |x
@@ -121,7 +120,7 @@ This construct can be nested.
 (Pipe character followed by any text).  This is a comment.
 You can use this - for example - to mark measure boundaries.
 
-***
+## Octaves
 
 ```
 par-12 ... par
@@ -136,6 +135,17 @@ par-12 par-24 par-36 ... par par par
 ```
 
 The additional notes don't change the "current pitch".
+
+## Sustain pedal
+
+```
++p ... -p
+```
+
+A "virtual sustain pedal" will be applied to the notes between ```+p``` and ```-p```.
+They will continue to sound (at least) until the time of the ```-p```.
+This applies only to notes in this ```n()``` call.
+The construct cannot be nested.
 
 ## Entering long scores
 
