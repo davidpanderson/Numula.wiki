@@ -114,7 +114,7 @@ This construct can be nested.
 |x
 ```
 
-(Pipe character followed by any text).  This doesn't do anything.
+(Pipe character followed by any text).  This is a comment.
 You can use this - for example - to mark measure boundaries.
 
 ***
@@ -132,3 +132,50 @@ par-12 par-24 par-36 ... par par par
 ```
 
 The additional notes don't change the "current pitch".
+
+## Entering long scores
+
+Entering long scores can be tedious.
+Some tips:
+
+* Break the piece up vertically in a systematic way,
+and encode each part in a different ```n()``` call.
+For a piano piece this might be the left and right hands.
+If there's a little non-sequential stuff,
+use ```_``` (move backward in time) to represent it.
+If there's a lot (e.g. multiple fugue voices per hand)
+use multiple ```n()``` calls.
+
+* Use frequent comments marking the measures, e.g. ```|100``` for measure 100.
+This will make it easier to find problem notes.
+
+* Break the piece up horizontally into sections,
+with each section in different ```n()``` calls.
+This is especially useful if there are repeats.
+
+* As you're entering the notes in each section,
+stop frequently to listen to what you have so far.
+It's a lot easier to debug this way.
+
+Debugging has two phases: fixing syntax errors, and fixing wrong notes.
+A syntax error produces output like
+```
+context: 
+f -a- c f 5/16   a-   1/16 -c f a- c 
+Traceback (most recent call last):
+  File "C:/Users/davea/Documents/Personal/Music/Numula/app57.py", line 222, in <module>
+    main()
+  File "C:/Users/davea/Documents/Personal/Music/Numula/app57.py", line 216, in main
+    ns = make_score()
+  File "C:/Users/davea/Documents/Personal/Music/Numula/app57.py", line 162, in make_score
+    rh_300_end = n(' \
+  File "C:\Users/davea/Documents/Personal/Music/Numula\notate.py", line 258, in n
+    check_pitch(items, i, pitch, ns.cur_time)
+  File "C:\Users/davea/Documents/Personal/Music/Numula\notate.py", line 173, in check_pitch
+    raise Exception('illegal pitch %d at time %f'%(pitch, time))
+Exception: illegal pitch 128 at time 32.750000
+```
+The stack traces shows where the error happened in the code.
+The ```context:``` shows the token where the error happened,
+and 5 tokens on either side.
+This is generally sufficient for locating it in the notation string.
