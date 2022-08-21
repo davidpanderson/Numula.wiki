@@ -147,9 +147,9 @@ They will continue to sound (at least) until the time of the ```-p```.
 This applies only to notes in this ```n()``` call.
 The construct cannot be nested.
 
-## Entering long scores
+# Entering long scores
 
-Entering long scores can be tedious.
+Entering long scores can be tedious and error-prone.
 Some tips:
 
 * Break the piece up vertically in a systematic way,
