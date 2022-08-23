@@ -28,7 +28,7 @@ In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using [articulation functions](https://github.com/davidpanderson/Numula/wiki/Nuance.py#articulation).
 
-## Notes
+## Notes: relative pitch
 
 ```
 c, c-, c+, -c, ++c
@@ -41,6 +41,14 @@ In the case of a tritone, the higher pitch is used.
 This can be overridden by adding -'s or +'s before the pitch name: - means the next instance below the previous pitch,
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
+
+## Notes: absolute pitch
+```
+c5 or c5+
+```
+Generate a note with the given pitch,
+specified by the pitch class (a..g), the octave (5 is the octave that starts at middle C)
+and optional accidentals as above.
 
 ## Set the current pitch
 
