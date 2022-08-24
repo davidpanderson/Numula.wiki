@@ -88,7 +88,7 @@ the same as volume and tempo changes.
 
 These capabilities are provided by the function
 ```python
-NoteSet.get_pos_array(pos_pft, framerate)
+Score.get_pos_array(pos_pft, framerate)
 ```
 This takes a PFT describing a stereo position trajectory (over score time).
 It returns a per-frame list of stereo positions as required by pan_signal().
@@ -101,7 +101,7 @@ then looping over frames and evaluating the PFT at the corresponding score time.
 
 To spatialize a piece with Numula:
 
-* Create a NoteSet, tagging each note with its voice name
+* Create a Score, tagging each note with its voice name
 * Write each voice to a MIDI file
 * Render each of these MIDI files to a WAV file
 * Add these WAV files, with the desired panning, into an output file
@@ -110,13 +110,13 @@ An example is in
 [poly_pan.py](https://raw.githubusercontent.com/davidpanderson/Numula/main/poly_pan.py).
 Some excerpts:
 ```python
-ns = NoteSet()
+ns = Score()
 ns.insert_ns(v0, tag='v0')
 ns.insert_ns(v1, tag='v1')
 ns.insert_ns(v2, tag='v2')
 ns.done()
 ```
-Create the NoteSet, tagging the three voices.
+Create the Score, tagging the three voices.
 ```python
 max_nframes = 1
 for i in range(3):
