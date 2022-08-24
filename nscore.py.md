@@ -23,32 +23,32 @@ If you're entering a score, you typically don't create Note objects directly.
 Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notate.py) that
 creates them for you.
 
-# class NoteSet
+# class Score
 
 Represents a set of notes, pedal applications, and measures.
 ```python
-noteset = NoteSet(notesets = [])
+ns = Score(scores = [])
 ```
-Creates a NoteSet.  The given note sets are inserted into it, all starting at time 0.
+Creates a Score.  The given scores are inserted into it, all starting at time 0.
 ```python
-noteset.insert_note(Note)
+ns.insert_note(Note)
 ```
-Add the given note to the set.
+Add the given note to the score.
 ```python
-noteset.done()
+ns.done()
 ```
 Call this when you're done adding things.
 ```python
-noteset.write_midi(filename)
+ns.write_midi(filename)
 ```
-Generate a MIDI file for the set of notes.
+Generate a MIDI file for the score.
 
 We can now create some music:
 ```python
-from note import *
+from nscore import *
 import random
 
-ns = NoteSet()
+ns = Score()
 for i in range(200):
     pitch = random.randrange(40, 80)
     time = random.uniform(0, 10)
@@ -64,45 +64,51 @@ with random duration, pitch, and volume.
 
 [Listen](https://continuum-hypothesis.com/numula/random.mp3)
 
-Other members of NoteSet:
+Other members of Score:
 ```python
-noteset.append_note(note)
+ns.append_note(note)
 ```
-A NoteSet has a "current time", initially zero.
+A Score has a "current time", initially zero.
 append_note() adds a note starting at that time.
 It doesn't change the current time.
 ```python
-noteset.advance_time(dt)
+ns.advance_time(dt)
 ```
 Adds dt to the current time.
 dt may be positive or negative.
 ```python
-noteset.insert_ns(noteset, t=0, tag=None)
+ns.insert_score(score, t=0, tag=None)
 ```
-Merge another NoteSet into this one, starting at time t.
-The notes, pedals, and measure boundaries are added to this NoteSet,
+Merge another Score into this one, starting at time t.
+The notes, pedals, and measure boundaries are added to this Score,
 with t added to their start times.
 If "tag" is specified, tag the added notes.
 ```python
-noteset.append_ns(notesets, tag=None)
+noteset.append_score(score, tag=None)
 ```
-"notesets" is a list of NoteSet objects.
-Insert all them into this Noteset,
-starting at the current time.
-Then advance the current time by the duration of the longest NoteSet.
+
+Append the given Score to this one.
 If "tag" is specified, tag the added notes.
+
+If "score" is a list of Score objects,
+insert all them into this Score,
+starting at the current time.
+Then advance the current time by the duration of the longest Score.
+
+
 ```python
-noteset.set_tempo(144)
+ns.set_tempo(144)
 ```
 Set the tempo to 144 beats per minute.
 Do this before calling done().
 This specifies a single tempo for the entire piece.
 If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
+
 ```python
-noteset.print()
+ns.print()
 ```
-prints the notes and measure boundaries in human-readable form.
+prints the score's notes and measure boundaries in human-readable form.
 
 # class Measure
 
@@ -132,14 +138,16 @@ attenuates the volume of notes in 4/4 measures based on their position:
  * The downbeat is not attenuated
  * The 2nd, 3rd, and 4th beats are attenuated by .9
  * Other notes are attenuated by .8
+
 ```python
-noteset.insert_measure(m)
+ns.insert_measure(m)
 ```
-Add a Measure object to a NoteSet.
+Add a Measure object to a Score.
+
 ```python
-noteset.append_measure(duration, type)
+ns.append_measure(duration, type)
 ```
-Append a measure of the given duration and type to a NoteSet.
+Append a measure of the given duration and type to a Score.
 
 # class Pedal
 
@@ -156,7 +164,8 @@ Parameters:
   Notes that are sounding when the pedal is depressed
   continue to sound until the pedal is released.
 
-To add a pedal application to a NoteSet:
+To add a pedal application to a Score:
+
 ```python
-noteset.insert_pedal(pedal)
+ns.insert_pedal(pedal)
 ```
