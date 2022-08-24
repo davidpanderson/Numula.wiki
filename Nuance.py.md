@@ -1,6 +1,6 @@
 This module contains functions that let you add nuance
 (variation in volume, timing, and articulation)
-to a piece of music represented as a [NoteSet](https://github.com/davidpanderson/music/wiki/Note.py).
+to a piece of music represented as a [Score](https://github.com/davidpanderson/music/wiki/nscore.py).
 
 # Note selection
 
@@ -28,7 +28,7 @@ def top_eighths(note):
 
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
-Given a ```NoteSet``` ns,
+Given a ```Score``` ns,
 you could change the performed duration of these notes to .3 seconds by calling
 
 ```python
@@ -161,7 +161,7 @@ This can result in levels > 1; these are capped at 127 on conversion to MIDI.
 You can adjust the volume of some or all notes using a PFT:
 
 ```python
-NoteSet.vol_adjust_pft(pft, t0=0, pred=None)
+ns.vol_adjust_pft(pft, t0=0, pred=None)
 ```
 
 This adjusts the volume of the selected notes starting at t0;
@@ -264,7 +264,7 @@ n.perf_dur
 The computation of note timing involves these steps:
 
  * Make adjustments in score time
- * Call ```NoteSet.done()```
+ * Call ```ns.done()``` (ns is the Score object)
  * Make adjustments in performance time.
 
 ## Adjusting tempo
