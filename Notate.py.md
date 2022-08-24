@@ -2,14 +2,14 @@ The ```notate``` module lets you specify notes and chords in a compact textual f
 ```python
 n(string, tags=[])
 ```
-returns a ```NoteSet``` specified by the given string,
+returns a ```Score``` specified by the given string,
 with all the notes optionally tagged.
 
 For example,
 ```python
 n('1/4 c d e')
 ```
-returns a ```NoteSet``` object consisting of quarter-note (middle) C, D and E.
+returns a ```Score``` object consisting of quarter-note (middle) C, D and E.
 
 The notation is designed for sequential notes and chords.
 For pieces with multiple parallel parts,
