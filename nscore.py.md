@@ -56,7 +56,7 @@ for i in range(200):
     vol = random.uniform(.1, .8)
     ns.insert_note(Note(time, dur, pitch, vol))
 ns.done()
-ns.write_midi("/random.midi")
+ns.write_midi("random.midi")
 ```
 This plays 200 notes randomly spaced over 40 seconds
 (10 4-beat measures at quarter=60),
