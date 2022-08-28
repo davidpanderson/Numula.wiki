@@ -156,6 +156,18 @@ Adjustments to volume levels are represented by multiplicative factors;
 You can use factors >1 if you want.
 This can result in levels > 1; these are capped at 127 on conversion to MIDI.
 
+These constants are defined; you can change them if you like.
+
+```python
+ppp = .15
+pp = .4
+p = .65
+mp = .9
+mf = 1.05
+f = 1.3
+ff = 1.55
+fff = 1.8
+```
 ## Adjusting volume level over time
 
 You can adjust the volume of some or all notes using a PFT:
@@ -181,19 +193,6 @@ ns.vol_adjust_pft(
 adjusts the volume of right-hand notes based on PFT
 that goes from pp to ff over one measure,
 then f to p over another measure.
-
-These constants are defined; you can change them if you like.
-
-```python
-ppp = .15
-pp = .4
-p = .65
-mp = .9
-mf = 1.05
-f = 1.3
-ff = 1.55
-fff = 1.8
-```
 
 ## Adjusting dynamic levels
 
@@ -440,8 +439,8 @@ ns.score_dur_abs(dur, selector)
 ns.score_dur_rel(factor, selector)
 ```
 
-```core_dur_abs()``` sets the duration of the selected notes to the given value;
-```core_dur_rel()``` multiplies the duration by the given factor.
+```score_dur_abs()``` sets the duration of the selected notes to the given value;
+```score_dur_rel()``` multiplies the duration by the given factor.
 
 ```python
 ns.score_dur_func(func, selector)
@@ -457,6 +456,17 @@ ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
+
+## Random time perturbation
+
+```python
+ns.t_random_uniform(min, max, pred=None):
+ns.t_random_normal(stddev, max_sigma, pred=None):
+```
+These functions change the start time of selected notes by a random amount; the end time is not changed.
+For ```t_random_uniform()```, the offset is chosen from a uniform distribution between ```min``` and ```max```.
+For ```t_random_normal()```, the offset is chosen from a normal distribution with mean zero
+and the given standard deviation.  Offsets with sigma > max_sigma are not used.
 
 ## Virtual sustain pedal
 
