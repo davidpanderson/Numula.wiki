@@ -241,7 +241,7 @@ ns.v_random_normal(stddev, max_sigma, pred=None):
 ```
 These functions scale the volumes of selected notes by a random amount.
 For ```v_random_uniform()```, the scale factor is chosen from a uniform distribution between ```min``` and ```max```.
-For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean zero
+For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean one
 and the given standard deviation.  Factors with sigma > max_sigma are not used.
 
 # Timing
