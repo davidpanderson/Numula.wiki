@@ -60,7 +60,14 @@ Numula implements this part in a clean and simple way.
 Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
 For simplicity this file is included with Numula.
 
-If you find a bug in Numula, or want a feature, please create an issue in this repo.
+## Bugs and feature requests
+
+If you find a bug in Numula please create an issue in this repo.
+
+I've found that each time I do a new piece with Numula,
+I need new features.
+You'll probably find this too.
+If so, please create an issue explaining what you need.
 
 ---
 \* NOOM-yoo-luh.  The name refers to FORMULA, a Forth-based music language
