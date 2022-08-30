@@ -64,7 +64,7 @@ For simplicity this file is included with Numula.
 
 If you find a bug in Numula please create an issue in this repo.
 
-I've found that each time I do a new piece with Numula,
+I've found that each time I make a new piece with Numula,
 I need new features.
 You'll probably find this too.
 If so, please create an issue explaining what you need.
