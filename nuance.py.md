@@ -503,6 +503,29 @@ that it applies to some notes and not others.
 
 ## Structuring nuance specifications
 
+If you try to make a rendition that approximates a human performance
+(or has a similar level of complexity)
+you'll find that it takes a lot of thought, work, and time.
+Here are some general guidelines:
+
+* Use multiple layers: for example, one PFT to vary volume
+at the phrase/section level (~8 measures)
+and another PFT for the beat/measure level.
+Similarly for timing.
+Numula's primitives are multiplicative for the most part,
+so they layer easily.
+
+* For pieces with a lot of structure,
+you want to be able to use programming constructs
+(loops, functions, etc.) to compactly express nuance.
+One way to do this is to use Python code to build PFTs
+(append segments to a list).
+
+* Tag notes in a way that facilitates nuance specification.
+For piano pieces, you'll probably want to tag the LH and RH.
+You can also tag particular themes or motifs,
+or any other grouping that you want to target.
+The textual notation provides a ```<tag ... tag)``` feature for this purpose.
 
 ## Efficiency
 
