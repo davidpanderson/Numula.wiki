@@ -82,12 +82,24 @@ For example,
 
 specifies a function whose value at time 4/4 (the start of the 2nd measure) is 2.
 
+The primitive
+
+```python
+unity(dt)
+```
+
+is equivalent to
+
+```python
+linear(1, 1, dt)
+```
+
 Numula will complain if a PFT used for volume control
 has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
 
-Anther PFT primitive is
+A more general PFT primitive is
 
 ```python
 exp_curve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
@@ -143,6 +155,15 @@ delta(dt, after=False)
 
 This inserts a pause of ```dt``` seconds at the current PFT time.
 If ```after``` is True, the pause occurs after notes that begin at this time.
+
+The analogous primitive for volume control is
+
+```python
+spike(value)
+```
+
+This specifies the value of the PFT at the current time.
+It overrides the "closed" attributes of the previous and following primitive.
 
 # Volume
 
@@ -479,3 +500,20 @@ Change the duration of selected notes starting between ```t0``` and ```t1```
 so that they end at ```t1```.
 This is like a sustain pedal that is selective in the sense
 that it applies to some notes and not others.
+
+## Structuring nuance specifications
+
+### Efficiency
+
+The nuance functions all do a traversal of the time-ordered notes in a score.
+If the score has lots of notes and you use lots of nuance functions,
+it's possible that performance could become an issue
+(although modern computers are so fast that this is unlikely).
+
+PFTs are inherently efficient.
+Numula scans the score until it reaches the start time of the PFT,
+then it traverses the score and the PFT in parallel,
+and stops when the end of one of them is reached.
+
+Another possibility (not currently implemented) would be to let you apply nuance
+to sections of a score, then combine them.
