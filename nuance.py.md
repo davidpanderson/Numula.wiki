@@ -503,17 +503,22 @@ that it applies to some notes and not others.
 
 ## Structuring nuance specifications
 
-### Efficiency
+
+## Efficiency
 
 The nuance functions all do a traversal of the time-ordered notes in a score.
+For example, ```pause_after()``` scans the score until it reaches the time of the pause,
+then adjusts the start times of all the subsequent notes.
 If the score has lots of notes and you use lots of nuance functions,
 it's possible that performance could become an issue
 (although modern computers are so fast that this is unlikely).
 
 PFTs are inherently efficient.
-Numula scans the score until it reaches the start time of the PFT,
+When you apply a PFT (say, with ```tempo_adjust_pft()```),
+Numula scans the score until it reaches the start time of the PFT;
 then it traverses the score and the PFT in parallel,
 and stops when the end of one of them is reached.
 
-Another possibility (not currently implemented) would be to let you apply nuance
-to sections of a score, then combine them.
+Another possible way to increase efficiency (not currently implemented)
+would be to let you apply nuance
+to separate sections of a score, then combine them.
