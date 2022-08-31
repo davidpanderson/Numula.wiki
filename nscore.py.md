@@ -95,7 +95,6 @@ insert all them into this Score,
 starting at the current time.
 Then advance the current time by the duration of the longest Score.
 
-
 ```python
 ns.set_tempo(144)
 ```
@@ -106,7 +105,13 @@ If you want to vary the tempo within the piece, don't use this;
 use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
 
 ```python
-ns.print()
+ns.tag(t)
+```
+
+Add the given tag to all notes in the score.
+
+```python
+print(ns)
 ```
 prints the score's notes and measure boundaries in human-readable form.
 
