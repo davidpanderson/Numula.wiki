@@ -5,12 +5,14 @@ Numula* is a set of Python tools for making computer-rendered music with
 variations in dynamics, timing, and articulation, as are typical in human performance.
 Numula can be used for algorithmic composition or to render existing compositions
 (what I call [prepared performance](http://continuum-hypothesis.com/prep_perf.php)).
-Numula is based on a formalism called
-[MNS](http://continuum-hypothesis.com/nuance_mns.php).
+The output of a Numula program is a MIDI file that you can play
+with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 
 Here's [an example](wiki/Example:-wasserklavier) of a piano piece ("wasserklavier" by Luciano Berio)
-rendered with Numula, using [Pianoteq](https://www.modartt.com/) to generate the audio.
+rendered with Numula, using Pianoteq to generate the audio.
 
+Numula's nuance features are based on a formalism called
+[MNS](http://continuum-hypothesis.com/nuance_mns.php).
 Numula lets you:
 
 * Define fluctuations in tempo and dynamics
@@ -26,13 +28,9 @@ of their position in a chord or their offset within a measure
 or subsets of notes selected on the basis of time, pitch,
 or "tags" that you can associate with notes - e.g. to mark a particular fugue voice.
 
-These adjustments are specified:
-
-* in Python code: the power of a programming language (functions, iteration, etc.) is available;
-* separately from the score (analogous to CSS and HTML)
-
-The output of a Numula program is a MIDI file that you can play
-with a software synthesizer such as Pianoteq.
+These adjustments are specified separately from the score (analogous to CSS and HTML).
+They can be expressed either in Python
+or in a compact textual shorthand.
 
 Numula also lets you position and move voices independently in the stereo soundfield.
 In this case the output is a WAV file.
