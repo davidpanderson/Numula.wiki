@@ -302,7 +302,7 @@ to the selected notes.
 If no selector is given, the adjustment is also applied to pedal events during
 the domain of the PFT.
 
-The value of the PDF is in units of beats per minute.
+The value of the PFT is in units of beats per minute.
 
 This is typically used to set the overall (time-varying) tempo of a piece.
 Additional fluctuations can be layered on top of this.
