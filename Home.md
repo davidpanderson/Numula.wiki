@@ -13,8 +13,8 @@ rendered with Numula, using [Pianoteq](https://www.modartt.com/) to generate the
 
 Numula lets you:
 
-* Vary tempo and dynamics according to functions you define
-* Add these fluctuations to a subset of notes (e.g. right-hand rubato)
+* Define fluctuations in tempo and dynamics
+* Apply these fluctuations to all notes or any subset of notes (e.g. right-hand rubato)
 * Insert pauses
 * Shift notes forward or backwards in time
 * Emphasize or de-emphasize notes as a function
@@ -40,8 +40,9 @@ In this case the output is a WAV file.
 Numula consists of several modules:
 
 * [nscore.py](nscore.py): classes representing notes (```Note```) and scores (```Score```).
-* [notate.py](notate.py): create a ```Score``` using a powerful textual notation.
+* [notate.py](notate.py): create a ```Score``` using a compact textual notation.
 * [nuance.py](nuance.py): apply nuance to a ```Score```.
+* [nuance_notate.py](nuance_notate.py): define nuance using a compact textual notation.
 * [pianoteq.py](pianoteq.py): use the [Pianoteq](https://www.modartt.com/) software synthesizer to play a ```Score``` or render it as a WAV file.
 * [read_midifile.py](read_midifile.py): create a ```Score``` from a MIDI file.
 * [spatialize.py](spatialize.py): apply stereo spatialization to WAV files.
