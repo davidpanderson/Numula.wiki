@@ -19,7 +19,7 @@ denotes iteration (twice, in this case).  This can be nested.
 ```
 is a comment (for example, measure number).
 
-## Notating continuous volume change
+## Notating volume
 
 ```python
 vol('pp 2/4 mf 4/4 pp')
@@ -33,6 +33,14 @@ It's equivalent to
 ]
 ```
 Time intervals must be notated as N/M.
+
+```vol()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
+```python
+ns = Score()
+...
+pft = vol('pp 2/4 mf 4/4 pp')
+ns.vol_adjust_pft(pft, 0)
+```
 
 Discontinuities are notated as
 
@@ -103,7 +111,7 @@ It's equivalent to
 ]
 ```
 
-## Notating tempo change
+## Notating tempo
 
 ```python
 tempo('60 8/4 80 4/4 60')
@@ -116,7 +124,7 @@ ns = Score()
 ...
 pft = tempo('60 8/4 80 4/4 60')
 ns.tempo_adjust_pft(pft, 0)
-'''
+```
 
 The tempo function can have discontinuities:
 ```python
