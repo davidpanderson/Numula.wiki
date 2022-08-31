@@ -6,7 +6,7 @@ To address this, Numula provides compact textual notations
 for several types of PFTs.
 
 These notations are analogous to Numula's
-[textual score notation](foo).
+[textual score notation](wiki/notate.py).
 They share the following features:
 
 ```
@@ -33,6 +33,9 @@ It's equivalent to
 ]
 ```
 
+Discontinuities
+
+Other primitives
 
 ## Notating accents
 
