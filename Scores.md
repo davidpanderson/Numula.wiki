@@ -1,5 +1,4 @@
-The ```nscore``` module lets you create data structures representing musical scores,
-and write them to MIDI files.
+The ```nscore``` module lets you create data structures representing musical scores.
 
 # class Note
 
