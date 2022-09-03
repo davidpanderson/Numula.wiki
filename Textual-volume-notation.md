@@ -1,5 +1,9 @@
 ## Notating volume
 
+As with Numula's textual notation for scores, you can use
+[* to denote iteration](Textual-score-notation#iteration)
+and
+[| to denote comments](Textual-score-notation#comments).
 ```python
 vol('pp 2/4 mf 4/4 pp')
 ```
