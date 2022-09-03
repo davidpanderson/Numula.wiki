@@ -1,8 +1,8 @@
-Scores
+* [Scores](wiki/nscore.py)
+    *  [Textual score notation](wiki/notate.py)
+* [Piecewise functions of time](wiki/pft.py)
 
-Piecewise functions of time
-
-Volume control
+* Volume control
 
 Timing control
 
