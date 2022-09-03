@@ -70,6 +70,10 @@ These both happen before any note starts at that time.
 
 A segment with level=0 means that no pedals are depressed.
 
+Note: these PFTs can be created using a
+[compact textual notation](Textual-pedal-notation),
+which is usually the easiest way.
+
 When such a PFT is used to control the virtual sustain pedal,
 ```pedal_type``` is ignored and ```level``` is 0 or 1.
 To apply such a PFT to a ```Score```:
