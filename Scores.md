@@ -1,10 +1,11 @@
-This module lets you create data structures representing musical scores,
+The ```nscore``` module lets you create data structures representing musical scores,
 and write them to MIDI files.
 
 # class Note
 
 Represents a note, with a specified start time, duration, pitch, and volume.
 ```python
+from nscore import *
 n = Note(time, dur, pitch, vol, tags=[])
 ```
 Creates a Note object.  Parameters:
