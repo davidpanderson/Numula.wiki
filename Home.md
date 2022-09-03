@@ -11,7 +11,7 @@ with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 Here's [an example](wiki/Example:-wasserklavier) of a piano piece ("wasserklavier" by Luciano Berio)
 rendered with Numula, using Pianoteq to generate the audio.
 
-Numula's nuance features are based on a formalism called
+Numula's nuance features are based on a model called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
 Numula lets you:
 
