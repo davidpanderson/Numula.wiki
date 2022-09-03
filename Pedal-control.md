@@ -12,9 +12,14 @@ at the time the pedal is depressed.
 Some synthesizers (including PianoTeq) support partially lowering a pedal;
 for example, a half-lowered sustain pedal only partly damps the strings.
 
+In addition, Numula provides a "virtual sustain pedal" feature
+that is like the MIDI sustain pedal except that affects
+only a subset of notes.
+For example, you can pedal the LH but not the RH.
+
 ## Low-level pedal control
 
-The pedal types are represented by:
+The MIDI pedal types are represented by:
 
 ```python
 pedal_sustain = 64
@@ -39,9 +44,18 @@ To add a pedal application to a ```Score```:
 ns.insert_pedal(pedal)
 ```
 
+To use a virtual sustain pedal:
+
+```python
+ns.sustain(t0, t1, pred)
+```
+
+Change the duration of selected notes starting between ```t0``` and ```t1```
+so that they end at ```t1```.
+
 ## Pedal control with a PFT
 
-It's usually more convenient to specify pedal control using a PFT.
+You can control MIDI pedals or virtual sustain pedals using a PFT.
 The segments of such a PFT are of the class
 ```python
 PedalSeg(dur, level=1, pedal_type=pedal_sustain)
@@ -56,13 +70,15 @@ These both happen before any note starts at that time.
 
 A segment with level=0 means that no pedals are depressed.
 
-## Virtual sustain pedal
-
+When such a PFT is used to control the virtual sustain pedal,
+```pedal_type``` is ignored and ```level``` is 0 or 1.
+To apply such a PFT to a ```Score```:
 ```python
-ns.sustain(t0, t1, pred)
+ns.vsustain(pft, t0=0, pred=None)
 ```
+```t0``` is the score start time, and ```pred``` selects affected notes.
 
-Change the duration of selected notes starting between ```t0``` and ```t1```
-so that they end at ```t1```.
-This is like a sustain pedal that is selective in the sense
-that it applies to some notes and not others.
+To apply a PFT for MIDI pedal to a ```Score```:
+```python
+ns.pedal_pft(pft, t0=0)
+```
