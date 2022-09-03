@@ -7,7 +7,7 @@
     *  [Textual notation](Textual-volume-notation)
 * [Timing control](Timing-control)
     *  [Textual notation](Textual-timing-notation)
-* [Pedals](Pedal_control)
+* [Pedals](Pedal-control)
     *  [Textual notation](Textual-pedal-notation)
 * [PianoTeq](Pianoteq)
 * [Spatialization](Spatialization)
