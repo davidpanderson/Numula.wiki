@@ -1,4 +1,4 @@
-A fluctuation in volume or tempo can be expressed as
+Variation in musical parameters can be expressed as a
 "piecewise function of time" (PFT).
 A PFT consists of a list of "primitives",
 each of which defines the function over a time interval.
@@ -7,18 +7,25 @@ For example,
 ```python
 [
     linear(1, 2, 4/4),
-    linear(2, 0, 4/4)
+    linear(2, 0, 2/4)
 ]
 ```
 
-defines a function that increases linearly from 1 to 2 over a 4/4 measure,
-then decreases to 0 over a measure.
+defines a function that increases linearly from 1 to 2 over 4 beats,
+then decreases to 0 over 2 beats.
 It uses a PFT primitive
 
 ```python
 linear(y0, y1, dt, closed_start=True, closed_end=False)
 ```
 that defines a segment varying linearly from y0 to y1 over a time interval dt.
+
+PFTs can be used for a variety of purposes:
+
+* To control [volume](Volume-control#varying-volume-over-time).
+* To control [tempo](Timing-control#adjusting-tempo-with-a-pft).
+* To control [articulation](Timing-control#articulation).
+* To specify [pedaling](Pedal-control).
 
 When a PFT is used for tempo control, its value is integrated,
 so the value at segment boundaries doesn't matter.
