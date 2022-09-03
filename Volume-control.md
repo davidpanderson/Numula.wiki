@@ -7,8 +7,12 @@ Initially, the volume of all notes is 0.5.
 
 Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
-Use factors >1 can result in levels > 1;
+Using factors >1 can result in levels > 1;
 these levels are capped at 127 on conversion to MIDI.
+
+Because adjustments are multiplicative,
+you can freely use multiple layers of adjustment,
+and the order doesn't matter.
 
 These constants are defined; you can change them if you like.
 
