@@ -1,6 +1,6 @@
-* [Scores](wiki/Scores)
+* [Scores](Scores)
     *  [Textual score notation](Textual-score-notation)
-* [Piecewise functions of time](wiki/pft.pyPiecewise-functions-of-time)
+* [Piecewise functions of time](Piecewise-functions-of-time)
 * [Note selectors](wiki/Note-selectors)
 * [Volume control](wiki/Volume_control)
 * [Timing control](wiki/Timing_control)
