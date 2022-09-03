@@ -1,4 +1,4 @@
-* [Scores](wiki/nscore.py)
+* [Scores](wiki/Scores)
     *  [Textual score notation](wiki/notate.py)
 * [Piecewise functions of time](wiki/pft.py)
 
