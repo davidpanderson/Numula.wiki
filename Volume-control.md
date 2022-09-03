@@ -48,6 +48,16 @@ scales the volume of right-hand notes based on a PFT
 that goes from pp to ff over one measure,
 then f to p over another measure.
 
+An additional PFT primitive is available:
+
+```python
+accent(value)
+```
+
+This specifies the value of the PFT at the current time.
+It overrides the "closed" attributes of the previous and following primitive.
+
+
 ## Adjusting volume
 
 To adjust the volume of a set of notes:
