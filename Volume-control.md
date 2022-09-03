@@ -1,14 +1,14 @@
-# Volume
+## Volume representation
 
-Volume levels are represented by floating point 0..1 (soft to loud).
+The volume level of a note is represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
 Initially, the volume of all notes is 0.5.
 
 Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
-You can use factors >1 if you want.
-This can result in levels > 1; these are capped at 127 on conversion to MIDI.
+Use factors >1 can result in levels > 1;
+these levels are capped at 127 on conversion to MIDI.
 
 These constants are defined; you can change them if you like.
 
@@ -24,7 +24,24 @@ fff = 1.8
 ```
 ## Varying volume over time
 
-You can scale the volume of some or all notes using a PFT:
+You can scale the volume of some or all notes in a ```Score``` using a PFT.
+The value of the PFT is a multiplicative factor as described above.
+The PFT segments are typically ```linear``` or ```exp_curve```.
+An additional PFT primitive is available:
+
+```python
+accent(value)
+```
+
+This specifies the value of the PFT at the current time.
+It overrides the "closed" attributes of the previous and following segments.
+
+Note: Numula provides a
+[compact textual notation](Textual-volume-notation)
+for defining volume-control PFTs.
+This is usually more convenient than the function calls described here.
+
+To apply a volume PFT to a ```Score```:
 
 ```python
 ns.vol_adjust_pft(pft, t0=0, pred=None)
@@ -48,17 +65,7 @@ scales the volume of right-hand notes based on a PFT
 that goes from pp to ff over one measure,
 then f to p over another measure.
 
-An additional PFT primitive is available:
-
-```python
-accent(value)
-```
-
-This specifies the value of the PFT at the current time.
-It overrides the "closed" attributes of the previous and following primitive.
-
-
-## Adjusting volume
+## Note-level volume adjustment
 
 To adjust the volume of a set of notes:
 
@@ -103,7 +110,9 @@ ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ns.v_random_uniform(min, max, pred=None):
 ns.v_random_normal(stddev, max_sigma, pred=None):
 ```
+
 These functions scale the volumes of selected notes by a random amount.
 For ```v_random_uniform()```, the scale factor is chosen from a uniform distribution between ```min``` and ```max```.
 For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean one
-and the given standard deviation.  Factors with sigma > max_sigma are not used.
+and the given standard deviation.
+Factors with sigma > max_sigma are not used.
