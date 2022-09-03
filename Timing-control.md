@@ -1,0 +1,225 @@
+
+# Timing
+
+"Score time" is the coordinate system in which note durations are originally specified.
+The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
+
+"Performance time" is the system in which notes are performed.
+The unit is seconds; i.e. real time.
+
+Each note has a start time and duration (sounding time) in each system:
+
+```python
+n.time             # score time
+n.dur
+n.perf_time        # performance time
+n.perf_dur
+```
+
+The computation of note timing involves these steps:
+
+ * Make adjustments in score time
+ * Call ```ns.done()``` (ns is the Score object)
+ * Make adjustments in performance time.
+
+## Adjusting tempo
+
+To adjust the tempo of a set of notes:
+
+```python
+ns.tempo_adjust_pft(pft, t0, pred=None, normalize=False, bpm=True)
+```
+
+This applies the tempo adjustment defined by the given PFT,
+starting at score time t0,
+to the selected notes.
+If no selector is given, the adjustment is also applied to pedal events during
+the domain of the PFT.
+
+The value of the PFT is in units of beats per minute.
+
+This is typically used to set the overall (time-varying) tempo of a piece.
+Additional fluctuations can be layered on top of this.
+If "normalize" is True, the adjustment is scaled so that the adjusted notes
+synch up with other notes at the end of the period.
+This can be used, for example, to apply rubato to right hand notes
+without modifying the left hand.
+
+The same units (beats per minute) are used in specifying these
+additional fluctuations, but their meaning is different:
+120 means speed up by a factor of two, 30 means slow down by a factor of two.
+
+Example:
+
+```python
+ns.tempo_adjust_pft(
+    [
+        linear(60, 120, 4/4),
+        delta(.1),
+        linear(120, 60, 4/4)
+    ], normalize=True,
+    pred=lambda n: 'rh' in n.tags
+)
+```
+
+causes the right hand notes (tagged with 'rh') to speed up and slow down over 2 measures,
+with a slight pause in the middle,
+synching up with other notes at the end.
+
+As an example, consider the following from Chopin's 1st Nocturne:
+
+![](https://github.com/davidpanderson/Numula/blob/main/doc/chopin.png?raw=true)
+
+We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
+Instead, we use ```tempo_adjust_pft()``` with normalize=True to speed up and then slow down the RH notes,
+while not changine the LH.
+The source code is [here](https://github.com/davidpanderson/Numula/blob/main/nocturne.py);
+the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
+
+## Adjusting performance time
+
+Numula offers a number of timing adjustment function.
+These modify the start times and/or durations of groups of notes.
+
+```python
+ns.pause_before(t, dt)
+```
+
+Add a pause of ```dt``` seconds before score time ```t```.
+Earlier notes that end at or after ```t``` are elongated.
+
+```python
+ns.pause_after(t, dt)
+```
+
+Add a pause of ```dt``` seconds after score time ```t```.
+Notes that start at t are elongated.
+
+```python
+ns.roll(t, offsets, is_up=True, is_delay=False)
+```
+
+```offsets``` is a list of time offsets (typically negative).
+These offsets are added to the performance start times of notes that start at score time t.
+If ```is_up``` is true, they are applied from bottom pitch upwards;
+otherwise from top pitch downward.
+If ```is_delay``` is True, the range of the offsets is added to
+subsequent notes, so that the roll adds a delay.
+
+You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
+
+```python
+import numpy as np
+ns.roll(t, np.linspace(-.5, .1, 6))
+```
+
+does a roll with 6 offsets ranging from -.5 to .1.
+
+```python
+ns.t_adjust_list(offsets, selector)
+```
+
+```offsets``` is a list of time offsets (seconds).
+They are added to the start times of notes satisfying the selector, in time order.
+
+```python
+ns.t_adjust_notes(offset, selector)
+```
+
+The given time offset (seconds) is added to the start times of all notes
+satisfying the selector.
+
+```python
+ns.t_adjust_func(func, selector):
+```
+
+For each note satisfying the selector,
+the given function is called with that note,
+and the result is added to the note's start time.
+
+## Articulation
+
+If you use [Notate.py](notate.py) to specify a score,
+each note's duration is the time until the next note.
+In other words, the default is perfect legato.
+You can add articulation - staccato, portamento, etc. -
+by adjusting note durations, in either score or performance time.
+
+The following functions let you change note durations:
+
+```python
+ns.perf_dur_abs(dur, selector)
+ns.perf_dur_rel(factor, selector)
+```
+
+```perf_dur_abs()``` sets the duration of the selected notes to the given value;
+```pref_dur_rel()``` multiplies the duration by the given factor.
+
+```python
+ns.perf_dur_func(func, selector)
+```
+
+This calls the given function to compute
+the duration based on note attributes.
+
+You can adjust the duration of a set of notes using a PFT.
+
+```python
+ns.perf_dur_pft(pft, t0, selector=None, rel=True)
+```
+
+* ```pft``` is a PFT that describes time-varying articulation according to ```rel```
+* ```t0```: the score time when the adjustment begins
+* ```selector```: an optional selector
+* ```rel```: if True, the duration of a note at time T is multiplied
+  by the value of the PFT at T.
+  If False, the duration is set to the value of the PFT.
+
+For example:
+
+```python
+ns.perf_dur_pft([
+    linear(.1, 1.2, 4/4)
+    ], 0, lambda n: 'rh' in n.tags
+)
+```
+
+varies the articulation of right-hand notes linearly from
+staccato to legato over a 4/4 measure, starting at the beginning of the score.
+
+The above primitives adjust performance time.
+You can adjust note durations in score time using:
+
+```python
+ns.score_dur_abs(dur, selector)
+ns.score_dur_rel(factor, selector)
+```
+
+```score_dur_abs()``` sets the duration of the selected notes to the given value;
+```score_dur_rel()``` multiplies the duration by the given factor.
+
+```python
+ns.score_dur_func(func, selector)
+```
+
+This calls the given function to compute
+the duration based on note attributes.
+For example:
+
+```python
+ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
+```
+
+shortens all notes longer than an eighth by a sixteenth;
+i.e. it leaves a small gap until the next note.
+
+## Random time perturbation
+
+```python
+ns.t_random_uniform(min, max, pred=None):
+ns.t_random_normal(stddev, max_sigma, pred=None):
+```
+These functions change the start time of selected notes by a random amount; the end time is not changed.
+For ```t_random_uniform()```, the offset is chosen from a uniform distribution between ```min``` and ```max```.
+For ```t_random_normal()```, the offset is chosen from a normal distribution with mean zero
+and the given standard deviation.  Offsets with sigma > max_sigma are not used.
