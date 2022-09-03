@@ -27,6 +27,7 @@ PFTs can be used for a variety of purposes:
 * To control [tempo](Timing-control#adjusting-tempo-with-a-pft).
 * To control [articulation](Timing-control#articulation).
 * To specify [pedaling](Pedal-control).
+* To control [spatial position](Spatialization).
 
 When a PFT is used for tempo control, its value is integrated,
 so the value at segment boundaries doesn't matter.
