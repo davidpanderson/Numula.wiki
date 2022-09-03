@@ -1,15 +1,15 @@
 * [Scores](wiki/Scores)
-    *  [Textual score notation](wiki/notate.py)
-* [Piecewise functions of time](wiki/pft.py)
+    *  [Textual score notation](wiki/Textual-score-notation)
+* [Piecewise functions of time](wiki/pft.pyPiecewise-functions-of-time)
 
-* Volume control
+* [Volume control](wiki/Volume_control)
 
-Timing control
+* [Timing control](wiki/Timing_control)
 
-Pedals
+* [Pedals](wiki/Pedal_control)
 
-PianoTeq
+* [PianoTeq](wiki/Pianoteq)
 
-Spatialization
+* [Spatialization](wiki/Spatialization)
 
-Importing MIDI files
+* [Importing MIDI files](wiki/Importing-midi-files)
