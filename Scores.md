@@ -18,7 +18,7 @@ The default tempo is 60 quarters per second.
  * **pitch**: The note's pitch in the MIDI scale (0..127, 60 = middle C).
  * **vol**: The note's volume, 0..1
  * **tags**: An optional list of text "tags";
-these can be used used by [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) to select groups of notes.
+these can be used used by nuance functions to [select groups of notes](Note-selectors).
 
 If you're entering a score, you typically don't create Note objects directly.
 Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notate.py) that
