@@ -9,6 +9,7 @@ and
 ## Notating continuous volume change
 
 ```python
+from nuance_notate import *
 vol('pp 2/4 mf 4/4 pp')
 ```
 denotes a volume change from pp to mf over 2 beats, them back to pp over 4 beats.
