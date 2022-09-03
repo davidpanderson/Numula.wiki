@@ -15,12 +15,12 @@ Numula's nuance features are based on a model called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
 Numula lets you:
 
-* Define fluctuations in tempo and dynamics, and apply these fluctuations to all notes or any subset of notes (e.g. right-hand rubato)
+* define fluctuations in tempo and dynamics, and apply these fluctuations to all notes or any subset of notes (e.g. right-hand rubato)
 * Insert pauses and shift notes forward or backwards in time
-* Emphasize or de-emphasize notes as a function
+* emphasize or de-emphasize notes as a function
 of their position in a chord or their offset within a measure
-* Change the articulation of notes
-* Add random "jitter" to the timing or volume of notes.
+* change the articulation of notes
+* add random "jitter" to the timing or volume of notes
 
 ... and so on. Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
