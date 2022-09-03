@@ -15,10 +15,8 @@ Numula's nuance features are based on a formalism called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
 Numula lets you:
 
-* Define fluctuations in tempo and dynamics
-* Apply these fluctuations to all notes or any subset of notes (e.g. right-hand rubato)
-* Insert pauses
-* Shift notes forward or backwards in time
+* Define fluctuations in tempo and dynamics, and apply these fluctuations to all notes or any subset of notes (e.g. right-hand rubato)
+* Insert pauses and shift notes forward or backwards in time
 * Emphasize or de-emphasize notes as a function
 of their position in a chord or their offset within a measure
 * Change the articulation of notes
@@ -34,16 +32,6 @@ or in a compact textual shorthand.
 
 Numula also lets you position and move voices independently in the stereo soundfield.
 In this case the output is a WAV file.
-
-Numula consists of several modules:
-
-* [nscore.py](nscore.py): classes representing notes (```Note```) and scores (```Score```).
-* [notate.py](notate.py): create a ```Score``` using a compact textual notation.
-* [nuance.py](nuance.py): apply nuance to a ```Score```.
-* [nuance_notate.py](nuance_notate.py): define nuance using a compact textual notation.
-* [pianoteq.py](pianoteq.py): use the [Pianoteq](https://www.modartt.com/) software synthesizer to play a ```Score``` or render it as a WAV file.
-* [read_midifile.py](read_midifile.py): create a ```Score``` from a MIDI file.
-* [spatialize.py](spatialize.py): apply stereo spatialization to WAV files.
 
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
