@@ -24,6 +24,16 @@ The computation of note timing involves these steps:
 
 ## Adjusting tempo
 
+For tempo control, an additional primitive is available:
+
+```python
+delta(dt, after=False)
+```
+
+This inserts a pause of ```dt``` seconds at the current PFT time.
+If ```after``` is True, the pause occurs after notes that begin at this time.
+
+
 To adjust the tempo of a set of notes:
 
 ```python
