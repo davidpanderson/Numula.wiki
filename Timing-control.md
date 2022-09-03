@@ -1,5 +1,4 @@
-
-# Timing
+## Time coordinate systems
 
 "Score time" is the coordinate system in which note durations are originally specified.
 The unit is a 4/4 measure; e.g., 1/4 is a quarter note.
@@ -22,9 +21,12 @@ The computation of note timing involves these steps:
  * Call ```ns.done()``` (ns is the Score object)
  * Make adjustments in performance time.
 
-## Adjusting tempo
+## Adjusting tempo with a PFT
 
-For tempo control, an additional primitive is available:
+You can vary the tempo of some or all notes in a ```Score``` using a PFT.
+The value of the PFT is a multiplicative factor that can be thought of as beats per minute.
+The PFT segments are typically ```linear``` or ```exp_curve```.
+An additional PFT primitive is available:
 
 ```python
 delta(dt, after=False)
@@ -86,7 +88,7 @@ while not changine the LH.
 The source code is [here](https://github.com/davidpanderson/Numula/blob/main/nocturne.py);
 the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
 
-## Adjusting performance time
+## Note-level timing adjustment
 
 Numula offers a number of timing adjustment function.
 These modify the start times and/or durations of groups of notes.
@@ -149,7 +151,7 @@ and the result is added to the note's start time.
 
 ## Articulation
 
-If you use [Notate.py](notate.py) to specify a score,
+If you use [textual notation](Textual-score-notation) to specify a score,
 each note's duration is the time until the next note.
 In other words, the default is perfect legato.
 You can add articulation - staccato, portamento, etc. -
@@ -172,7 +174,7 @@ ns.perf_dur_func(func, selector)
 This calls the given function to compute
 the duration based on note attributes.
 
-You can adjust the duration of a set of notes using a PFT.
+You can adjust the articulation of a set of notes using a PFT.
 
 ```python
 ns.perf_dur_pft(pft, t0, selector=None, rel=True)
