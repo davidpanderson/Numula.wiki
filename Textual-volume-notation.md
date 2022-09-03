@@ -16,8 +16,8 @@ denotes a volume change from pp to mf over 2 beats, them back to pp over 4 beats
 It's equivalent to
 ```python
 [
-    linear(pp, mf, 2/4),
-    linear(mf, pp, 4/4)
+    Linear(pp, mf, 2/4),
+    Linear(mf, pp, 4/4)
 ]
 ```
 Time intervals must be notated as N/M.
@@ -61,8 +61,8 @@ that of the first segment, i.e. ```mf```.
 So the above is equivalent to
 ```python
 [
-    linear(pp, mf, 2/4, closed_end=True),
-    linear(mp, pp, 4/4, closed_start=False)
+    Linear(pp, mf, 2/4, closed_end=True),
+    Linear(mp, pp, 4/4, closed_start=False)
 ]
 ```
 
@@ -75,8 +75,8 @@ vol('exp3.0 pp 2/4 mf linear 4/4 pp')
 is equivalent to
 ```python
 [
-    exp_curve(3.0, pp, mf, 2/4),
-    linear(mf, pp, 4/4)
+    ExpCurve(3.0, pp, mf, 2/4),
+    Linear(mf, pp, 4/4)
 ]
 ```
 
@@ -91,10 +91,10 @@ and adds a smaller accent to the 4th beat.
 It's equivalent to
 ```python
 [
-    accent(1.3),
-    unity(3/4),
-    accent(1.1),
-    unity(1/4)
+    Accent(1.3),
+    Unity(3/4),
+    Accent(1.1),
+    Unity(1/4)
 ]
 ```
 

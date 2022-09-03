@@ -132,8 +132,8 @@ Keep track of the maximum length.
 ```python
 pos_pft = [
     [
-        linear(.5, 1, 4*6/8),
-        linear(1, 1, 28*6/8)
+        Linear(.5, 1, 4*6/8),
+        Linear(1, 1, 28*6/8)
     ],
     ...
 ```

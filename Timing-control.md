@@ -25,11 +25,11 @@ The computation of note timing involves these steps:
 
 You can vary the tempo of some or all notes in a ```Score``` using a PFT.
 The value of the PFT is a multiplicative factor that can be thought of as beats per minute.
-The PFT segments are typically ```linear``` or ```exp_curve```.
+The PFT segments are typically ```Linear``` or ```ExpCurve```.
 An additional PFT primitive is available:
 
 ```python
-delta(dt, after=False)
+Delta(dt, after=False)
 ```
 
 This inserts a pause of ```dt``` seconds at the current PFT time.
@@ -66,9 +66,9 @@ Example:
 ```python
 ns.tempo_adjust_pft(
     [
-        linear(60, 120, 4/4),
-        delta(.1),
-        linear(120, 60, 4/4)
+        Linear(60, 120, 4/4),
+        Delta(.1),
+        Linear(120, 60, 4/4)
     ], normalize=True,
     pred=lambda n: 'rh' in n.tags
 )
@@ -191,7 +191,7 @@ For example:
 
 ```python
 ns.perf_dur_pft([
-    linear(.1, 1.2, 4/4)
+    Linear(.1, 1.2, 4/4)
     ], 0, lambda n: 'rh' in n.tags
 )
 ```

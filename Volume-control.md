@@ -26,11 +26,11 @@ fff = 1.8
 
 You can scale the volume of some or all notes in a ```Score``` using a PFT.
 The value of the PFT is a multiplicative factor as described above.
-The PFT segments are typically ```linear``` or ```exp_curve```.
+The PFT segments are typically ```Linear``` or ```ExpCurve```.
 An additional PFT primitive is available:
 
 ```python
-accent(value)
+Accent(value)
 ```
 
 This specifies the value of the PFT at the current time.
@@ -55,8 +55,8 @@ For example:
 ```python
 ns.vol_adjust_pft(
     [
-        linear(pp, ff, 4/4),
-        linear(f, p, 4/4, closed_start=False)
+        Linear(pp, ff, 4/4),
+        Linear(f, p, 4/4, closed_start=False)
     ], pred=lambda n: 'rh' in n.tags
 )
 ```

@@ -7,8 +7,8 @@ For example,
 ```python
 from nuance import *
 [
-    linear(1, 2, 4/4),
-    linear(2, 0, 2/4)
+    Linear(1, 2, 4/4),
+    Linear(2, 0, 2/4)
 ]
 ```
 
@@ -17,7 +17,7 @@ then decreases to 0 over 2 beats.
 It uses a PFT primitive
 
 ```python
-linear(y0, y1, dt, closed_start=True, closed_end=False)
+Linear(y0, y1, dt, closed_start=True, closed_end=False)
 ```
 that defines a segment varying linearly from y0 to y1 over a time interval dt.
 
@@ -39,8 +39,8 @@ For example,
 
 ```python
 [
-    linear(1, 2, 4/4, closed_end=True),
-    linear(3, 4, 4/4)
+    Linear(1, 2, 4/4, closed_end=True),
+    Linear(3, 4, 4/4)
 ]
 ```
 
@@ -49,13 +49,13 @@ specifies a function whose value at time 4/4 (the start of the 2nd measure) is 2
 The primitive
 
 ```python
-unity(dt)
+Unity(dt)
 ```
 
 is equivalent to
 
 ```python
-linear(1, 1, dt)
+Linear(1, 1, dt)
 ```
 
 Numula will complain if a PFT used for volume control
@@ -66,13 +66,13 @@ as long as they have the same value there).
 A more general PFT primitive is
 
 ```python
-exp_curve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
+ExpCurve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
 ```
 
 This specifies an exponential function going from y0 to y1 over a time dt.
 If ```curvature``` is positive, the change is mostly at the end of the interval;
 if it's negative it's mostly at the beginning.
-If ```curvature``` is zero, it's the same as ```linear```.
+If ```curvature``` is zero, it's the same as ```Linear```.
 
 Examples:
 
