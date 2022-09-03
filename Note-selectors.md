@@ -1,4 +1,4 @@
-Some of the nuance functions let you select a set of notes using a "selector" function:
+Many of the nuance functions let you select a set of notes using a "selector" function:
 a boolean-valued function taking a ```Note``` argument.
 These functions can refer to any of the ```Note``` attributes, including:
 
