@@ -1,10 +1,11 @@
-Variation in musical parameters can be expressed as a
+In Numula, variation in musical parameters can be expressed as a
 "piecewise function of time" (PFT).
 A PFT consists of a list of "primitives",
 each of which defines the function over a time interval.
 For example,
 
 ```python
+from nuance import *
 [
     linear(1, 2, 4/4),
     linear(2, 0, 2/4)
@@ -37,7 +38,7 @@ For example,
 
 ```python
 [
-    linear(1, 2, 4/4, closed_end=True)
+    linear(1, 2, 4/4, closed_end=True),
     linear(3, 4, 4/4)
 ]
 ```
