@@ -8,3 +8,4 @@
 * [PianoTeq](Pianoteq)
 * [Spatialization](Spatialization)
 * [Importing MIDI files](Importing-midi-files)
+* [Numula tips](Numula-tips)
