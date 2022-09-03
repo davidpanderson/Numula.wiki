@@ -1,9 +1,13 @@
-## Notating volume
+Numula provides two textual notations for describing volume changes over time:
+one for continuous change, and one for accents.
 
-As with Numula's textual notation for scores, you can use
+In both cases, as with Numula's textual notation for scores, you can use
 [* to denote iteration](Textual-score-notation#iteration)
 and
 [| to denote comments](Textual-score-notation#comments).
+
+## Notating continuous volume change
+
 ```python
 vol('pp 2/4 mf 4/4 pp')
 ```
@@ -16,6 +20,24 @@ It's equivalent to
 ]
 ```
 Time intervals must be notated as N/M.
+You can specify volume levels using the following symbols:
+```
+ppp = .15
+pp = .4
+p = .65
+mp = .9
+mf = 1.05
+f = 1.3
+ff = 1.55
+fff = 1.8
+```
+
+Alternatively, you can specify levels directly; for example,
+```python
+vol('pp 2/4 mf 4/4 pp')
+vol('.4 2/4 1.05 4/4 .4')
+```
+are equivalent.
 
 ```vol()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
 ```python
@@ -57,25 +79,6 @@ is equivalent to
 ]
 ```
 
-You can specify volume levels using the following symbols:
-```
-ppp = .15
-pp = .4
-p = .65
-mp = .9
-mf = 1.05
-f = 1.3
-ff = 1.55
-fff = 1.8
-```
-
-Alternatively, you can specify levels directly; for example,
-```python
-vol('pp 2/4 mf 4/4 pp')
-vol('.4 2/4 1.05 4/4 .4')
-```
-are equivalent.
-
 ## Notating accents
 
 You can create a PFT to accent (or attenuate) notes at particular times as follow:
@@ -93,3 +96,5 @@ It's equivalent to
     unity(1/4)
 ]
 ```
+
+```accents()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
