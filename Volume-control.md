@@ -1,0 +1,99 @@
+# Volume
+
+Volume levels are represented by floating point 0..1 (soft to loud).
+This is mapped linearly to MIDI 2..127
+(on Pianoteq, 1 doesn't sound for some reason).
+Initially, the volume of all notes is 0.5.
+
+Adjustments to volume levels are represented by multiplicative factors;
+.5 reduces the volume by half.
+You can use factors >1 if you want.
+This can result in levels > 1; these are capped at 127 on conversion to MIDI.
+
+These constants are defined; you can change them if you like.
+
+```python
+ppp = .15
+pp = .4
+p = .65
+mp = .9
+mf = 1.05
+f = 1.3
+ff = 1.55
+fff = 1.8
+```
+## Varying volume over time
+
+You can scale the volume of some or all notes using a PFT:
+
+```python
+ns.vol_adjust_pft(pft, t0=0, pred=None)
+```
+
+This scales the volume of the selected notes starting at t0;
+i.e. the scale factor for note N is the value of PFT at (N.time - t0).
+
+For example:
+
+```python
+ns.vol_adjust_pft(
+    [
+        linear(pp, ff, 4/4),
+        linear(f, p, 4/4, closed_start=False)
+    ], pred=lambda n: 'rh' in n.tags
+)
+```
+
+scales the volume of right-hand notes based on a PFT
+that goes from pp to ff over one measure,
+then f to p over another measure.
+
+## Adjusting volume
+
+To adjust the volume of a set of notes:
+
+```python
+ns.vol_adjust(factor, selector)
+```
+
+where ```factor``` is a multiplicative adjustment factor
+(usually close to 1)
+and ```selector"``` is a note selector function.
+
+For example, the following "voices" to the top and bottom:
+it scales middle notes by .7 and bottom notes by .9.
+
+```python
+ns.vol_adjust(.7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
+ns.vol_adjust(.9, lambda(n): 'bottom' in n.tags)
+```
+
+In some cases you might want the scale factor to depend on the note.
+
+```python
+ns.vol_adjust_func(func, selector)
+```
+
+In this case ```func``` is a function (possibly a lambda function) that
+takes a ```Note``` argument and returns a scale factor.
+
+### Example: metric emphasis
+
+The following emphasizes the strong beats of 4/4 measures:
+
+```python
+ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
+ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
+ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
+```
+
+## Random volume perturbation
+
+```python
+ns.v_random_uniform(min, max, pred=None):
+ns.v_random_normal(stddev, max_sigma, pred=None):
+```
+These functions scale the volumes of selected notes by a random amount.
+For ```v_random_uniform()```, the scale factor is chosen from a uniform distribution between ```min``` and ```max```.
+For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean one
+and the given standard deviation.  Factors with sigma > max_sigma are not used.
