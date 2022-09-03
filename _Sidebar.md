@@ -2,7 +2,7 @@
     *  [Textual score notation](Textual-score-notation)
 * [Piecewise functions of time](Piecewise-functions-of-time)
 * [Note selectors](Note-selectors)
-* [Volume control](Volume_control)
+* [Volume control](Volume-control)
 * [Timing control](Timing-control)
 * [Pedals](Pedal_control)
 * [PianoTeq](Pianoteq)
