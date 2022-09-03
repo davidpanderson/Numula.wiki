@@ -1,5 +1,5 @@
 * [Scores](wiki/Scores)
-    *  [Textual score notation](wiki/Textual-score-notation)
+    *  [Textual score notation](Textual-score-notation)
 * [Piecewise functions of time](wiki/pft.pyPiecewise-functions-of-time)
 * [Note selectors](wiki/Note-selectors)
 * [Volume control](wiki/Volume_control)
