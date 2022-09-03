@@ -154,24 +154,3 @@ Add a Measure object to a Score.
 ns.append_measure(duration, type)
 ```
 Append a measure of the given duration and type to a Score.
-
-# class Pedal
-
-Represents an application of the sustain or sostenuto pedal.
-```python
-p = Pedal(time, dur, level=1, sostenuto=False)
-```
-Parameters:
-
- * **time**: when the pedal is depressed.
- * **dur**: how long the pedal remains depressed.
- * **level**: the level of sustain (0 to 1).  Specifies half-pedaling of different levels.
- * **sostenuto**: if set, simulate the sostenuto (middle) pedal.
-  Notes that are sounding when the pedal is depressed
-  continue to sound until the pedal is released.
-
-To add a pedal application to a Score:
-
-```python
-ns.insert_pedal(pedal)
-```
