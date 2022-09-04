@@ -76,5 +76,30 @@ ns = n(' \
     |m2 a g f e d e f g \
     |m3 ... \
 ')
+```
 
 This is very useful in long pieces for keeping track of where you are.
+
+## Error reporting
+
+Each shorthand notation is like a mini programming language,
+and there can be syntax errors.
+Such an error produces output like
+```
+error in shorthand: 
+- 1/4 + 1/8 + * 1/4 - 4/4 
+Traceback (most recent call last):
+  File "C:\Users\davea\Documents\Personal\Music\Numula\test_nuance.py", line 127, in <module>
+    test_ped()
+  File "C:\Users\davea\Documents\Personal\Music\Numula\test_nuance.py", line 123, in test_ped
+    ns.pedal_pft(pedal('- 1/4 + 1/8 + * 1/4 - 4/4'))
+  File "C:\Users\davea\Documents\Personal\Music\Numula\notate_nuance.py", line 241, in pedal
+    items = expand_iter(items)
+  File "C:\Users\davea\Documents\Personal\Music\Numula\notate.py", line 52, in expand_iter
+    raise Exception('unmatched *')
+Exception: unmatched *
+```
+The stack traces shows where the error happened in the code.
+The 2nd line shows the token where the error happened (in red, not shown here),
+and 5 tokens on either side.
+This is generally sufficient for locating it in the notation string.
