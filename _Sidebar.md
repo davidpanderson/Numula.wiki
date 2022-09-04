@@ -1,4 +1,5 @@
 [Home](Home)
+* [Textual notations](Textual-notations)
 * [Scores](Scores)
     *  [Textual notation](Textual-score-notation)
 * [Piecewise functions of time](Piecewise-functions-of-time)
