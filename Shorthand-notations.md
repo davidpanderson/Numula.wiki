@@ -17,6 +17,7 @@ you can write
 ```python
 ns = n('c d 1/2 e')
 ```
+This produces an identical ```Score``` object.
 
 Numula has shorthand notations for:
 
@@ -56,7 +57,8 @@ ns = n('<cmaj> f e <cmaj> a b <cmaj>')
 ```
 denotes 3 C major chords, separated by different notes.
 
-However, "foo" can be any expression that evaluates to a shorthand string -
+"foo" doesn't have to be a variable;
+it can be any expression that evaluates to a shorthand string -
 for example, a function call.
 
 ## Comments
