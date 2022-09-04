@@ -53,7 +53,7 @@ For example,
 cmaj = '[c5 e g]'
 ns = n('<cmaj> f e <cmaj> a b <cmaj>')
 ```
-denotes 3 C major chords, separated by different notes
+denotes 3 C major chords, separated by different notes.
 
 ## Comments
 
@@ -61,7 +61,7 @@ denotes 3 C major chords, separated by different notes
 |x
 ```
 
-(Pipe character followed by any text).  This is a comment.
+(Pipe character followed by any text).  This is a comment, and is ignored.
 You can use this - for example - to mark measure boundaries.
 For example:
 ```python
