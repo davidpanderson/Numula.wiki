@@ -1,10 +1,8 @@
-Numula provides two textual notations for describing volume changes over time:
+Numula provides two shorthand notations for describing volume changes over time:
 one for continuous change, and one for accents.
 
-In both cases, as with Numula's textual notation for scores, you can use
-[* to denote iteration](Textual-score-notation#iteration)
-and
-[| to denote comments](Textual-score-notation#comments).
+As with Numula's other shorthand notations, you can use
+[iteration, substition, and comments](Shorthand-notations)
 
 ## Notating continuous volume change
 
