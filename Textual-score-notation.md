@@ -42,6 +42,14 @@ This can be overridden by adding -'s or +'s before the pitch name: - means the n
 -- means an octave below that, and so forth.
 At the start of each string, the current pitch is middle C.
 
+Note: iteration is textual; if you say
+
+```
+*4 c c+ *
+```
+
+the notes will keep going up, which is probably not what you want.
+
 ## Notes: absolute pitch
 ```
 c5 or c5+
