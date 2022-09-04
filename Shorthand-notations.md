@@ -17,9 +17,9 @@ you can write
 ```python
 ns = n('c d 1/2 e')
 ```
-This produces an identical ```Score``` object.
+These produce identical ```Score``` objects.
 
-Numula has shorthand notations for:
+Numula provides shorthand notations for:
 
 * [Scores](Shorthand-score-notation) (as in the above example)
 * [Volume control](Shorthand-volume-notation)
@@ -27,7 +27,7 @@ Numula has shorthand notations for:
 * [Pedal control](Shorthand-pedal-notation)
 
 The notation is different in each case.
-However, all of the notations share the following features:
+However, the notations share the following features:
 
 ## Iteration
 
