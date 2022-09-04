@@ -86,8 +86,7 @@ Each shorthand notation is like a mini programming language,
 and there can be syntax errors.
 Such an error produces output like
 ```
-error in shorthand: 
-- 1/4 + 1/8 + * 1/4 - 4/4 
+error in shorthand: - 1/4 + 1/8 + * 1/4 - 4/4 
 Traceback (most recent call last):
   File "C:\Users\davea\Documents\Personal\Music\Numula\test_nuance.py", line 127, in <module>
     test_ped()
@@ -99,7 +98,7 @@ Traceback (most recent call last):
     raise Exception('unmatched *')
 Exception: unmatched *
 ```
-The stack traces shows where the error happened in the code.
-The 2nd line shows the token where the error happened (in red, not shown here),
+The first line shows the token where the error happened (in red, not shown here),
 and 5 tokens on either side.
-This is generally sufficient for locating it in the notation string.
+This is hopefully sufficient for locating it in the notation string.
+The stack trace shows where the error happened in the code.
