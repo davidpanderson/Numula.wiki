@@ -1,9 +1,7 @@
-Numula provides a textual notation for describing pedal changes over time.
+Numula provides a shorthand notation for describing pedal changes over time.
 
-As with Numula's textual notation for scores, you can use
-[* to denote iteration](Textual-score-notation#iteration)
-and
-[| to denote comments](Textual-score-notation#comments).
+As with Numula's other shorthand notations, you can use
+[iteration, substition, and comments](Shorthand-notations)
 
 This is implemented in a function ```pedal()```.
 For example,
