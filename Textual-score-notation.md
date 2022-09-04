@@ -1,4 +1,4 @@
-The ```notate``` module lets you specify notes and chords in a compact textual format.
+The ```notate_score``` module lets you specify notes and chords in a compact textual format.
 ```python
 n(string, tags=[])
 ```
@@ -101,32 +101,6 @@ Add "tag" to the set of tags added to subsequent notes.
 tag)
 ```
 Remove "tag" from this set.
-
-## Iteration
-
-```
-*4 ... *
-```
-
-Repeat the given section 4 times (or whatever number is given).
-The iteration is textual; if you say
-
-```
-*4 c c+ *
-```
-
-the notes will keep going up.
-
-This construct can be nested.
-
-## Comments
-
-```
-|x
-```
-
-(Pipe character followed by any text).  This is a comment.
-You can use this - for example - to mark measure boundaries.
 
 ## Octaves
 
