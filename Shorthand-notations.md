@@ -12,7 +12,7 @@ ns.append_note(Note(60, 0, .25))
 ns.append_note(Note(62, .25, .25))
 ns.append_note(Note(64, .5, .25))
 ```
-you can use
+you can write
 ```python
 ns = n('c d e')
 ```
