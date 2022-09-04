@@ -1,5 +1,7 @@
+Numula provides a shorthand notation for controlling timing.
 
-## Notating tempo
+As with Numula's other shorthand notations, you can use
+[iteration, substition, and comments](Shorthand-notations)
 
 ```python
 tempo('60 8/4 80 4/4 60')
