@@ -2,7 +2,7 @@ Numula provides two shorthand notations for describing volume changes over time:
 one for continuous change, and one for accents.
 
 As with Numula's other shorthand notations, you can use
-[iteration, substition, and comments](Shorthand-notations)
+[iteration, substition, and comments](Shorthand-notations).
 
 ## Notating continuous volume change
 
