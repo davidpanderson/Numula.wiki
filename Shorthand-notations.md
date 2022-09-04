@@ -13,7 +13,7 @@ ns.append_note(Note(62, .25, .25))
 ns.append_note(Note(64, .5, .25))
 ```
 you can say
-```
+```python
 ns = n('c d e')
 ```
 
@@ -49,7 +49,7 @@ and the result will be substituted for ```<foo>```.
 Typically "foo" is a variable containing another shorthand string.
 For example,
 
-```
+```python
 cmaj = '[c5 e g]'
 ns = n('<cmaj> f e <cmaj> a b <cmaj>')
 ```
