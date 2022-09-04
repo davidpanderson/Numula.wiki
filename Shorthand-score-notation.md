@@ -1,4 +1,8 @@
 The ```notate_score``` module lets you specify notes and chords in a compact textual format.
+
+As with Numula's other shorthand notations, you can use
+[iteration, substition, and comments](Shorthand-notations)
+
 ```python
 n(string, tags=[])
 ```
