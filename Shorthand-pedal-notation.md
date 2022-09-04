@@ -1,7 +1,7 @@
 Numula provides a shorthand notation for describing pedal changes over time.
 
 As with Numula's other shorthand notations, you can use
-[iteration, substition, and comments](Shorthand-notations)
+[iteration, substition, and comments](Shorthand-notations).
 
 This is implemented in a function ```pedal()```.
 For example,
