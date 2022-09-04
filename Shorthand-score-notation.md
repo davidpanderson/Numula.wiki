@@ -4,7 +4,7 @@ As with Numula's other shorthand notations, you can use
 [iteration, substition, and comments](Shorthand-notations).
 
 ```python
-n(string, tags=[])
+n(string, tags=None)
 ```
 returns a ```Score``` specified by the given string,
 with all the notes optionally tagged.
@@ -164,26 +164,3 @@ This is especially useful if there are repeats.
 * As you're entering the notes in each section,
 stop frequently to listen to what you have so far.
 It's a lot easier to debug this way.
-
-Debugging has two phases: fixing syntax errors, and fixing wrong notes.
-A syntax error produces output like
-```
-context: 
-f -a- c f 5/16   a-   1/16 -c f a- c 
-Traceback (most recent call last):
-  File "C:/Users/davea/Documents/Personal/Music/Numula/app57.py", line 222, in <module>
-    main()
-  File "C:/Users/davea/Documents/Personal/Music/Numula/app57.py", line 216, in main
-    ns = make_score()
-  File "C:/Users/davea/Documents/Personal/Music/Numula/app57.py", line 162, in make_score
-    rh_300_end = n(' \
-  File "C:\Users/davea/Documents/Personal/Music/Numula\notate.py", line 258, in n
-    check_pitch(items, i, pitch, ns.cur_time)
-  File "C:\Users/davea/Documents/Personal/Music/Numula\notate.py", line 173, in check_pitch
-    raise Exception('illegal pitch %d at time %f'%(pitch, time))
-Exception: illegal pitch 128 at time 32.750000
-```
-The stack traces shows where the error happened in the code.
-The ```context:``` shows the token where the error happened,
-and 5 tokens on either side.
-This is generally sufficient for locating it in the notation string.
