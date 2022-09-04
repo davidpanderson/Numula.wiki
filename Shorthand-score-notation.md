@@ -161,6 +161,6 @@ This will make it easier to find problem notes.
 with each section in different ```n()``` calls.
 This is especially useful if there are repeats.
 
-* As you're entering the notes in each section,
+* As you enter the notes in each section,
 stop frequently to listen to what you have so far.
 It's a lot easier to debug this way.
