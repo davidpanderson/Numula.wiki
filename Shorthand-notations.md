@@ -5,24 +5,24 @@ But this involves huge amounts of typing.
 
 To reduce typing, Numula lets you encode the same information in several "shorthand" notations.
 
-For example, instead of saying
+For example, instead of
 ```python
 ns = Score()
 ns.append_note(Note(60, 0, .25))
 ns.append_note(Note(62, .25, .25))
 ns.append_note(Note(64, .5, .25))
 ```
-you can say
+you can use
 ```python
 ns = n('c d e')
 ```
 
 Shorthand notations are available for:
 
-* Scores (as in the above example)
-* Volume control
-* Timing control
-* Pedal control
+* [Scores](Shorthand-score-notation) (as in the above example)
+* [Volume control](Shorthand-volume-notation)
+* [Timing control](Shorthand-timing-notation)
+* [Pedal control](Shorthand-pedal-notation)
 
 The notation is different in each of these cases.
 However, all of the notations share the following features:
