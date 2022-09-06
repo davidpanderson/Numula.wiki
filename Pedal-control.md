@@ -78,7 +78,7 @@ When such a PFT is used to control the virtual sustain pedal,
 ```pedal_type``` is ignored and ```level``` is 0 or 1.
 To apply such a PFT to a ```Score```:
 ```python
-ns.vsustain(pft, t0=0, pred=None)
+ns.vsustain_pft(pft, t0=0, pred=None)
 ```
 ```t0``` is the score start time, and ```pred``` selects affected notes.
 
