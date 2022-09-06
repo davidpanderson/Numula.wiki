@@ -14,9 +14,9 @@ on for 1 beat, then off for 4 beats.
 
 You can apply this PFT using
 ```python
-ns.vsustain(pft, t0=0, pred=None)
+ns.vsustain_pft(pft, t0=0, pred=None)
 ```
 or
 ```python
-ns.pedal(pft, t0=0)
+ns.pedal_pft(pft, t0=0)
 ```
