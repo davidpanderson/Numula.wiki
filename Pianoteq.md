@@ -29,3 +29,9 @@ If ```mono``` is True, the file is stereo,
 but its L and R signals are (almost) the same.
 Otherwise Pianoteq generates a stereo soundfield with
 bass to the left and treble to the right.
+
+## Pianoteq executable location
+
+On Windows and Mac, these functions look for the Pianoteq executable
+where the installer puts it by default.
+On Linux, it looks for it in the current directory.
