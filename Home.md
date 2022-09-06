@@ -51,6 +51,17 @@ Numula implements this part in a clean and simple way.
 Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
 For simplicity this file is included with Numula.
 
+## Installing Numula
+
+Clone this repo.
+Install Python 3 if you don't already have it, and install numpy:
+```
+sudo pip3 install numpy
+```
+Many of the examples assume you have Pianoteq 7,
+but you don't need it; you can generate MIDI files
+and play them by other means.
+
 ## Bugs and feature requests
 
 If you find a bug in Numula please create an issue in this repo.
