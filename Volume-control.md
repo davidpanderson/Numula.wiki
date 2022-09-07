@@ -17,15 +17,48 @@ and the order doesn't matter.
 These constants are defined; you can change them if you like.
 
 ```python
-ppp = .15
-pp = .4
-p = .65
-mp = .9
-mf = 1.05
-f = 1.3
-ff = 1.55
-fff = 1.8
+pppp    = .01
+pppp_   = .08
+_ppp    = .16
+ppp     = .23
+ppp_    = .30
+_pp     = .38
+pp      = .45
+pp_     = .52
+_p      = .60
+p       = .67
+p_      = .74
+_mp     = .82
+mp      = .89
+mp_     = .96
+mm      = 1
+_mf     = 1.04
+mf      = 1.11
+mf_     = 1.18
+_f      = 1.26
+f       = 1.33
+f_      = 1.40
+_ff     = 1.48
+ff      = 1.55
+ff_     = 1.62
+_fff    = 1.68
+fff     = 1.77
+fff_    = 1.84
+_ffff   = 1.92
+ffff    = 1.99
 ```
+These values can be used in two different ways:
+
+* In the first "layer" of volume adjustment
+(which typically sets overall volume)
+they map note volumes from their initial value of .5
+to the (0 .. 1) range.
+
+* In subsequent layers, for example,
+```mf``` adds a slight accent and ```mp``` a slight attenuation,
+regardless of the note's current volume.
+```mm``` leaves the volume fixed.
+
 ## Varying volume over time
 
 You can scale the volume of some or all notes in a ```Score``` using a PFT.
