@@ -3,8 +3,8 @@ Numula lets you represent this information in Python,
 as function calls and data structure declarations.
 But this can involve huge amounts of typing.
 
-To reduce typing, Numula lets you encode the same information in several "shorthand" notations.
-These are character strings that are parsed and converted to data structures.
+To reduce typing, Numula lets you encode the same information in several "shorthand" notations -
+character strings that are parsed and converted to data structures.
 
 For example, instead of
 ```python
@@ -61,24 +61,63 @@ denotes 3 C major chords, separated by different notes.
 it can be any expression that evaluates to a shorthand string -
 for example, a function call.
 
-## Comments
+## Measure numbers
 
+For long shorthand strings, it's handy to include measure numbers,
+which are denoted
 ```
-|x
+|n
 ```
-
-A pipe character followed by any text is ignored.
-You can use this - for example - to denote measure boundaries.
 For example:
 ```python
 ns = n(' \
-    |1 c d e f e d c e \
+    |1 1/8 c d e f e d c e \
     |2 a g f e d e f g \
     |3 ... \
 ')
 ```
 
-This is very useful in long pieces for keeping track of where you are.
+When you want to fix or change something,
+this makes it easy to find it in the string.
+
+In addition, measure numbers can be used to check timing.
+Consider the following shorthand description of a volume function:
+```
+    rhv = vol(' \
+        |20 *2 *3 ppp 3/4 p 1/4 ppp * 2/4 p 2/4 ppp * \
+        |36 *2 [ pp 8/4 p * \
+        |44 [ pp 6/4 p 2/4 pp 4/4 pp \
+        |50 \
+    ', mdur=2/4)
+```
+This involves a lot of time intervals (denoted 3/4, 1/4 etc.).
+If you mistakenly omitted or added one of them,
+the function would be out of phase from that point on.
+This type of error can be difficult to track down.
+
+To help locate such errors, Numula keeps track of the sum of the time intervals.
+Each time it sees a measure number it checks that the sum of times
+matches the number of measures.
+To do this it needs to know the duration of a measure;
+this is specified by the ```mdur``` argument.
+
+Timing errors are reported as:
+```
+Traceback (most recent call last):
+  ...
+  File "C:\Users\davea\Documents\Personal\Music\Numula\notate_nuance.py", line 91, in vol
+    comment(t, dt, mdur)
+  File "C:\Users\davea\Documents\Personal\Music\Numula\notate.py", line 105, in comment
+    raise Exception('Inconsistent measure number: %f != %f'%(m1, m2))
+Exception: Inconsistent measure number: 44.000000 != 44.250000
+```
+
+To use this, you must specify the starting measure number
+(20 in the above example) before any time intervals.
+You should also include a final measure number, following the last time interval.
+
+If a pipe character is followed by non-numeric text,
+or is used without a ```mdur``` argument, it is treated as a comment and is ignored.
 
 ## Syntax error reporting
 
