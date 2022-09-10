@@ -72,15 +72,15 @@ You can use this - for example - to denote measure boundaries.
 For example:
 ```python
 ns = n(' \
-    |m1 c d e f e d c e \
-    |m2 a g f e d e f g \
-    |m3 ... \
+    |1 c d e f e d c e \
+    |2 a g f e d e f g \
+    |3 ... \
 ')
 ```
 
 This is very useful in long pieces for keeping track of where you are.
 
-## Error reporting
+## Syntax error reporting
 
 Each shorthand notation is like a mini programming language,
 and there can be syntax errors.
