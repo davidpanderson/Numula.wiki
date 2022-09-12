@@ -1,4 +1,4 @@
-Describing a substantial piece of music - the score and the associated nuance - can involve a tremendous amount of information.
+Describing a substantial piece of music - the score and the nuance - can involve a tremendous amount of information.
 Numula lets you represent this information in Python,
 as function calls and data structure declarations.
 But this can involve huge amounts of typing.
