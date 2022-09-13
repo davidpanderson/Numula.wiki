@@ -72,5 +72,6 @@ You'll probably find this too.
 If so, please create an issue explaining what you need.
 
 ---
-\* NOOM-yoo-luh.  The name refers to FORMULA, a Forth-based music language
+\* NOOM-yoo-luh.  The name stands for Nuance Music Language,
+and also refers to FORMULA, a Forth-based music language
 from which Numula borrows some ideas.
