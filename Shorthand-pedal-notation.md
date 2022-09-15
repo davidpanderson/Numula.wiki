@@ -3,7 +3,14 @@ Numula provides a shorthand notation for describing pedal changes over time.
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and comments](Shorthand-notations).
 
-This is implemented in a function ```pedal()```.
+This is implemented in a function ```pedal()```:
+```python
+pedal(string, mdur=None, pedal_type=pedal_sustain);
+```
+```mdur```: measure duration, for [timing correctness checking](Shorthand-notations#measure-number-checking).
+
+```pedal_type```: sustain, sostenuto, soft
+
 For example,
 ```python
 from notate_nuance import *
