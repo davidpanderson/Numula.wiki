@@ -88,17 +88,16 @@ while not changine the LH.
 The source code is [here](https://github.com/davidpanderson/Numula/blob/main/nocturne.py);
 the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
 
-## Note-level timing adjustment
-
-Numula offers a number of timing adjustment function.
-These modify the start times and/or durations of groups of notes.
+## Pauses
 
 ```python
-ns.pause_before(t, dt)
+ns.pause_before(t, dt, connect=True)
 ```
 
 Add a pause of ```dt``` seconds before score time ```t```.
-Earlier notes that end at or after ```t``` are elongated.
+If ```connect``` is true,
+earlier notes that end at or after ```t``` are elongated;
+e.g. legato is preserved.
 
 ```python
 ns.pause_after(t, dt)
@@ -106,6 +105,8 @@ ns.pause_after(t, dt)
 
 Add a pause of ```dt``` seconds after score time ```t```.
 Notes that start at t are elongated.
+
+## Rolled chords
 
 ```python
 ns.roll(t, offsets, is_up=True, is_delay=False)
@@ -126,6 +127,8 @@ ns.roll(t, np.linspace(-.5, .1, 6))
 ```
 
 does a roll with 6 offsets ranging from -.5 to .1.
+
+## General functions
 
 ```python
 ns.t_adjust_list(offsets, selector)
