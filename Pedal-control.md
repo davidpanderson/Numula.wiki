@@ -1,3 +1,5 @@
+## MIDI pedals
+
 Software piano synthesizers typically provide access (via MIDI)
 to three "pedals":
 
@@ -11,13 +13,6 @@ at the time the pedal is depressed.
 
 Some synthesizers (including PianoTeq) support partially lowering a pedal;
 for example, a half-lowered sustain pedal only partly damps the strings.
-
-In addition, Numula provides a "virtual sustain pedal" feature
-that is like the MIDI sustain pedal except that affects
-only a subset of notes.
-For example, you can pedal the LH but not the RH.
-
-## Low-level pedal control
 
 The MIDI pedal types are represented by:
 
@@ -35,14 +30,20 @@ Parameters:
 
  * **time**: when the pedal is depressed.
  * **dur**: how long the pedal remains depressed.
- * **level**: the level of sustain (0 to 1).  Specifies half-pedaling of different levels.
- * **pedal_type**: specifies the pedal.
+ * **level**: the level of pedal depression (0 to 1).  Lets you specify half-pedaling.
+ * **pedal_type**: specifies the pedal type.
 
 To add a pedal application to a ```Score```:
 
 ```python
 ns.insert_pedal(pedal)
 ```
+
+## Virtual sustain pedal
+
+In addition, Numula provides a "virtual sustain pedal" feature
+that is like the MIDI sustain pedal except that affects only a subset of notes.
+For example, you can pedal the LH but not the RH.
 
 To use a virtual sustain pedal:
 
