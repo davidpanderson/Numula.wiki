@@ -80,7 +80,9 @@ ns = n(' \
 When you want to fix or change something,
 this makes it easy to find it in the string.
 
-In addition, measure numbers can be used to check timing.
+## Measure number checking
+
+Measure numbers can also be used to check timing correctness.
 Consider the following shorthand description of a volume function:
 ```
     rhv = vol(' \
