@@ -103,18 +103,21 @@ is equivalent to
 
 You can create a PFT to accent (or attenuate) notes at particular times as follow:
 ```python
-accents('1.3 3/4 1.1 1/4')
+accents('f 3/4 mf 1/4')
 ```
 This accents the downbeat of a 4/4 measure,
 and adds a smaller accent to the 4th beat.
 It's equivalent to
 ```python
 [
-    Accent(1.3),
+    Accent(f),
     Unity(3/4),
-    Accent(1.1),
+    Accent(mf),
     Unity(1/4)
 ]
 ```
 
-```accents()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
+```accents()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```.
+
+Accents (like other volume adjustments) are multiplicative.
+A ```f``` accent multiplies the volume by 1.33; it doesn't set the volume to 1.33;
