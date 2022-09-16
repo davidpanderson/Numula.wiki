@@ -120,4 +120,4 @@ It's equivalent to
 ```accents()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```.
 
 Accents (like other volume adjustments) are multiplicative.
-A ```f``` accent multiplies the volume by 1.33; it doesn't set the volume to 1.33;
+A ```f``` accent multiplies the volume by 1.33; it doesn't set the volume to 1.33.
