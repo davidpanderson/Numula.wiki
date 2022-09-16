@@ -1,7 +1,7 @@
-Describing a substantial piece of music - the score and the nuance - can involve a tremendous amount of information.
-Numula lets you represent this information in Python,
-as function calls and data structure declarations.
-But this can involve huge amounts of typing.
+Describing a substantial piece of music - the score and the nuance - can involve lots of information.
+Numula lets you represent this information as Python
+function calls and data structure declarations,
+but this can involve huge amounts of typing.
 
 To reduce typing, Numula lets you encode the same information in several "shorthand" notations -
 character strings that are parsed and converted to data structures.
@@ -27,7 +27,7 @@ Numula provides shorthand notations for:
 * [Pedal control](Shorthand-pedal-notation)
 
 The notation is different in each case.
-However, the notations share the following features:
+However, all the notations share the following features:
 
 ## Iteration
 
