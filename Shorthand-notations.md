@@ -53,13 +53,19 @@ For example,
 
 ```python
 cmaj = '[c5 e g]'
-ns = n('<cmaj> f e <cmaj> a b <cmaj>')
+ns = n(
+    '<cmaj> f e <cmaj> a b <cmaj>',
+    locs=locals()
+)
 ```
 denotes 3 C major chords, separated by different notes.
 
 "foo" doesn't have to be a variable;
 it can be any expression that evaluates to a shorthand string -
 for example, a function call.
+
+To make local variables visible in evaluating the expression,
+you must pass the ```locs=locals()``` argument to the shorthand function (```n()``` in this case).
 
 ## Measure numbers
 
