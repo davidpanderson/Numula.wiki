@@ -28,9 +28,9 @@ You can add pauses (Dirac deltas in the PFT):
 ```python
 tempo('60 8/4 80 p.03 4/4 60')
 ```
-The ```p.03``` adds a pause of .03 seconds at the 8-beat mark.
+The ```.03p``` adds a pause of .03 seconds at the 8-beat mark.
 The pause goes before notes that start then.
-To put the pause after these notes, use ```.03p```.
+To put the pause after these notes, use ```p.03```.
 
 By default, ```tempo()``` uses linear segments.
 You can also use exponential curves:
