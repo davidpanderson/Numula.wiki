@@ -152,6 +152,17 @@ For each note satisfying the selector,
 the given function is called with that note,
 and the result is added to the note's start time.
 
+## Random time perturbation
+
+```python
+ns.t_random_uniform(min, max, pred=None):
+ns.t_random_normal(stddev, max_sigma=2, pred=None):
+```
+These functions change the start time of selected notes by a random amount; the end time is not changed.
+For ```t_random_uniform()```, the offset is chosen from a uniform distribution between ```min``` and ```max```.
+For ```t_random_normal()```, the offset is chosen from a normal distribution with mean zero
+and the given standard deviation.  Offsets with sigma > max_sigma are not used.
+
 ## Articulation
 
 If you use [textual notation](Textual-score-notation) to specify a score,
@@ -227,14 +238,3 @@ ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
-
-## Random time perturbation
-
-```python
-ns.t_random_uniform(min, max, pred=None):
-ns.t_random_normal(stddev, max_sigma, pred=None):
-```
-These functions change the start time of selected notes by a random amount; the end time is not changed.
-For ```t_random_uniform()```, the offset is chosen from a uniform distribution between ```min``` and ```max```.
-For ```t_random_normal()```, the offset is chosen from a normal distribution with mean zero
-and the given standard deviation.  Offsets with sigma > max_sigma are not used.
