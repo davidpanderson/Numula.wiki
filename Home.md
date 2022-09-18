@@ -2,7 +2,7 @@
 
 Numula* is a set of Python tools for making computer-rendered music with
 [nuance](http://continuum-hypothesis.com/nuance.php):
-variations in dynamics, timing, articulation and pedaling, as are typical in human performance.
+complex variations in dynamics, timing, articulation and pedaling, as are typical in human performance.
 Numula can be used for algorithmic composition or to render existing compositions
 (what I call [prepared performance](http://continuum-hypothesis.com/prep_perf.php)).
 The output of a Numula program is a MIDI file that you can play
@@ -25,10 +25,9 @@ Numula lets you:
 Adjustments can be layered to an arbitrary depth.
 Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
+chord position, offset within a measure,
 or "tags" that you can associate with notes - e.g. to accentuate a particular fugue voice,
-to define right-hand rubato,
-or to emphasize notes as a function
-of their position in a chord or their offset within a measure.
+to define right-hand rubato.
 
 These adjustments are specified separately from the score (analogous to CSS and HTML).
 They can be expressed either in Python
