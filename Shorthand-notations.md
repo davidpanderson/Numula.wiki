@@ -41,31 +41,43 @@ This construct can be nested.
 
 ## Substitution
 
-If, in a shorthand string, you write
-```
-... <foo> ...
-```
-then 'foo' will be evaluated in the Python interpreter,
-and the result will be substituted for ```<foo>```.
+Python has two ways to do substitution in strings.
+These are handy for shorthand strings;
+they let you "factor out" parts of shorthand strings that occur repeatedly.
 
-Typically "foo" is a variable containing another shorthand string.
-For example,
+For example, consider
+```python
+vol('pp 2/4 mf 2/4 pp 4/4 mf 4/4 pp')
+```
+This defines a pair of swells from pp to mf and back, over 4 and 8 beats.
+Suppose you want to have it go from ppp instead of pp.
+You'd have to manually change the 3 occurrences of pp.
 
+Instead, you can use Python's string format mechanism:
+```python
+vel('{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}'.format(v0='pp', v1='mf'))
+```
+
+Now you can change the limits of the swells all at once.
+
+Another way is to use Python's f-string mechanism:
+```python
+v0 = 'pp'
+v1 = 'mf'
+vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
+```
+
+This is a bit more powerful: the text within {} is interpreted as Python code;
+it can have expressions, function calls, etc.
+
+You can also use substitution to reduce typing, e.g.
 ```python
 cmaj = '[c5 e g]'
 ns = n(
-    '<cmaj> f e <cmaj> a b <cmaj>',
-    locs=locals()
+    '{cmaj} f e {cmaj} a b {cmaj}'
 )
 ```
 denotes 3 C major chords, separated by different notes.
-
-"foo" doesn't have to be a variable;
-it can be any expression that evaluates to a shorthand string -
-for example, a function call.
-
-To make local variables visible in evaluating the expression,
-you must pass the ```locs=locals()``` argument to the shorthand function (```n()``` in this case).
 
 ## Measure numbers
 
