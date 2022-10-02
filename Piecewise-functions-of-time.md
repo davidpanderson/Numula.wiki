@@ -6,7 +6,7 @@ For example,
 
 ```python
 from nuance import *
-[
+pft = [
     Linear(1, 2, 4/4),
     Linear(2, 0, 2/4)
 ]
@@ -62,6 +62,8 @@ Numula will complain if a PFT used for volume control
 has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
 as long as they have the same value there).
+
+## Exponential primitives
 
 A more general PFT primitive is
 
