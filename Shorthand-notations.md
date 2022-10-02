@@ -136,6 +136,7 @@ To use this, you must specify the starting measure number
 (20 in the above example) before any time intervals.
 You should also include a final measure number, following the last time interval.
 
+## Comments
 If a pipe character is followed by non-numeric text,
 or is used without a ```mdur``` argument, it is treated as a comment and is ignored.
 
