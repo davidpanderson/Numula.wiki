@@ -45,6 +45,11 @@ For example,
 ```
 
 specifies a function whose value at time 4/4 (the start of the 2nd measure) is 2.
+Numula will complain if a PFT used for volume control
+has missing or inconsistent values at segment boundaries
+(it's OK if adjacent segments are both closed at their boundary
+as long as they have the same value there).
+
 
 The primitive
 
@@ -57,11 +62,6 @@ is equivalent to
 ```python
 Linear(1, 1, dt)
 ```
-
-Numula will complain if a PFT used for volume control
-has missing or inconsistent values at segment boundaries
-(it's OK if adjacent segments are both closed at their boundary
-as long as they have the same value there).
 
 ## Exponential primitives
 
