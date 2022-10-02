@@ -74,7 +74,7 @@ You can also use substitution to reduce typing, e.g.
 ```python
 cmaj = '[c5 e g]'
 ns = n(
-    '{cmaj} f e {cmaj} a b {cmaj}'
+    f'{cmaj} f e {cmaj} a b {cmaj}'
 )
 ```
 denotes 3 C major chords, separated by different notes.
