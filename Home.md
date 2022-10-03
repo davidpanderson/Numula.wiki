@@ -8,8 +8,9 @@ Numula can be used for algorithmic composition or to render existing composition
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 
-Here's [an example](wiki/Example:-wasserklavier) of a piano piece ("wasserklavier" by Luciano Berio)
-rendered with Numula, using Pianoteq to generate the audio.
+Examples of piano pieces rendered with Numula, using Pianoteq to generate the audio:
+* ["wasserklavier" by Luciano Berio](wiki/Example:-wasserklavier)
+* [Opus 57 mvt. 3 (Appassionata) by Beethoven](wiki/Example:-appassionata)
 
 Numula's nuance features are based on a model called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
