@@ -15,7 +15,7 @@ The shorthand notation provides a ```<tag ... tag)``` feature for this purpose.
 
 ### Use multiple layers
 
-It's generally a good idea to factor nuance into separate pieces;
+It's a good idea to factor nuance into separate pieces;
 this makes it easier to adjust things.
 Numula's tempo and volume primitives are multiplicative,
 so they layer naturally.
@@ -24,7 +24,10 @@ The important thing is have a framework where each nuance has a logical place,
 and where you don't combine conceptually different nuances into one specification
 (e.g. combining 1-measure swells with an 8-measure crescendo).
 
-For example, for a piano piece you could divide volume control into:
+For example, the [Appassionata example](wiki/Example%3A-Appassionata) uses
+the following layers (each layers is a PFT, described using shorthand).
+
+For volume:
 
 * A PFT that varies the volume of both LH and RH over
 8 to 32-measure time scales.
@@ -40,9 +43,7 @@ generally on short time scales, that are specific to that hand.
 
 * For each hand, an accent PFT that emphasizes notes.
 
-Depending on the piece, you might use even more layers.
-
-For timing You could use:
+For timing:
 
 * A PFT that defines overall tempo,
 usually at the time scale of 2+ measures.
@@ -51,12 +52,10 @@ pauses (before and after beats)
 and accel/rit at the 1 measure time scale.
 These is where you would specify phrase endings.
 
-For pedal you could use:
+For pedal:
 
 * A shorthand PFT for the MIDI sustain pedal.
 * For each hand, a PFT for virtual sustain pedal.
-
-
 
 ## Efficiency
 
