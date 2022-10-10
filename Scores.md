@@ -27,17 +27,18 @@ creates them for you.
 
 Represents a set of notes, pedal applications, and measures.
 ```python
-ns = Score(scores = [])
+ns = Score(scores = [], tempo=60)
 ```
 Creates a Score.  The given scores are inserted into it, all starting at time 0.
+```tempo``` is a tempo in beats per minute.
+To vary the tempo within the piece,
+use the [timing control functions](https://github.com/davidpanderson/music/wiki/Nuance.py).
+
 ```python
 ns.insert_note(Note)
 ```
 Add the given note to the score.
-```python
-ns.done()
-```
-Call this when you're done adding things.
+
 ```python
 ns.write_midi(filename)
 ```
@@ -55,7 +56,6 @@ for i in range(200):
     dur = random.uniform(.1, 1)
     vol = random.uniform(.1, .8)
     ns.insert_note(Note(time, dur, pitch, vol))
-ns.done()
 ns.write_midi("random.midi")
 ```
 This plays 200 notes randomly spaced over 40 seconds
@@ -96,15 +96,6 @@ starting at the current time.
 Then advance the current time by the duration of the longest Score.
 
 ```python
-ns.set_tempo(144)
-```
-Set the tempo to 144 beats per minute.
-Do this before calling done().
-This specifies a single tempo for the entire piece.
-If you want to vary the tempo within the piece, don't use this;
-use the [nuance functions](https://github.com/davidpanderson/music/wiki/Nuance.py) instead.
-
-```python
 ns.tag(t)
 ```
 
@@ -113,7 +104,7 @@ Add the given tag to all notes in the score.
 ```python
 print(ns)
 ```
-prints the score's notes and measure boundaries in human-readable form.
+prints the score's notes,pedals, and measure boundaries in human-readable form.
 
 # class Measure
 
