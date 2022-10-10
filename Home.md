@@ -12,8 +12,6 @@ Examples of piano pieces rendered with Numula, using Pianoteq to generate the au
 * [Opus 57 mvt. 3 (Appassionata) by Beethoven](wiki/Example:-appassionata)
 * ["wasserklavier" by Luciano Berio](wiki/Example:-wasserklavier)
 
-Numula's nuance features are based on a model called
-[MNS](http://continuum-hypothesis.com/nuance_mns.php).
 Numula lets you:
 
 * Define fluctuations in tempo and dynamics using linear and exponential primitives.
@@ -28,11 +26,12 @@ Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
 chord position, offset within a measure,
 or "tags" that you can associate with notes - e.g. to accentuate a particular fugue voice,
-to define right-hand rubato.
+or to define right-hand rubato.
 
 These adjustments are specified separately from the score (analogous to CSS and HTML).
-They can be expressed either in Python
-or in a compact textual shorthand.
+They can be expressed either in Python or in a compact textual shorthand.
+Numula's nuance features are based on a model called
+[MNS](http://continuum-hypothesis.com/nuance_mns.php).
 
 Numula also lets you position and move voices independently in the stereo soundfield.
 In this case the output is a WAV file.
