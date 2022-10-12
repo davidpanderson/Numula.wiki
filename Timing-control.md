@@ -106,6 +106,15 @@ ns.pause_after(t, dt)
 Add a pause of ```dt``` seconds after score time ```t```.
 Notes that start at t are elongated.
 
+```python
+ns.pause_before_list(ts, dts)
+```
+
+```ts``` is a list times, and ```dts``` is a same-sized list of gap durations.
+Insert gaps of those durations before those times.
+This is the same as a sequence of ```pause_before(... connect=False``` calls,
+but it's more efficient because the score is traversed just once.
+
 ## Rolled chords
 
 ```python
