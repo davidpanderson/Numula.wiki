@@ -1,9 +1,8 @@
 Numula provides a shorthand notation for describing pedal changes over time.
-
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and comments](Shorthand-notations).
+This shorthand is implemented in a function ```pedal()```:
 
-This is implemented in a function ```pedal()```:
 ```python
 pedal(string, mdur=None, pedal_type=pedal_sustain);
 ```
@@ -15,17 +14,18 @@ For example,
 ```python
 from notate_nuance import *
 
-pedal('- 1/4 + 1/8 + 1/4 - 4/4')
+pft = pedal('- 1/4 + 1/8 + 1/4 - 4/4')
 ```
 returns a PFT representing a pedal that's
 off for 1 beat, on for half a beat, momentarily lifted,
 on for 1 beat, then off for 4 beats.
 
-You can apply this PFT using
+You can apply this PFT as a virtual sustain pedal using
 ```python
 ns.vsustain_pft(pft, t0=0, pred=None)
 ```
-or
+or as a MIDI pedal (soft, sostenuto, or sustain) using
+
 ```python
 ns.pedal_pft(pft, t0=0)
 ```
