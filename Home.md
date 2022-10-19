@@ -50,16 +50,38 @@ Numula implements this part in a clean and simple way.
 Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
 For simplicity this file is included with Numula.
 
-## Installing Numula
+## Prerequisites
 
-Clone this repo.
 Install Python 3 if you don't already have it, and install numpy:
 ```
-sudo pip3 install numpy
+pip3 install numpy
 ```
 Many of the examples assume you have Pianoteq 7,
 but you don't need it; you can generate MIDI files
 and play them by other means.
+
+## Installing Numula
+
+You can install Numula using
+
+```
+pip3 install numula
+```
+
+Alternatively you can clone this repository.
+This will create this directory structure:
+```
+numula/
+   numula/
+      nscore.py etc.
+   examples/
+      test.py etc.
+```
+To run the example programs, you can either
+
+* Make a symbolic link examples/numula pointing to the (inner) numula directory.
+* Add the (inner) numula directory to your PYTHONPATH
+
 
 ## Bugs and feature requests
 
