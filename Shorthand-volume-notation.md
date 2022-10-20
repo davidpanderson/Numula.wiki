@@ -7,7 +7,9 @@ As with Numula's other shorthand notations, you can use
 ## Notating continuous volume change
 
 ```python
-from nuance_notate import *
+from numula.notate_nuance import *
+from numula.vol_names import *
+
 vol('pp 2/4 mf 4/4 pp')
 ```
 denotes a volume change from pp to mf over 2 beats, them back to pp over 4 beats.
