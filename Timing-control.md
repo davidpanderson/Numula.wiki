@@ -29,6 +29,8 @@ The PFT segments are typically ```Linear``` or ```ExpCurve```.
 An additional PFT primitive is available:
 
 ```python
+from numula.nuance import *
+
 Delta(dt, after=False)
 ```
 
