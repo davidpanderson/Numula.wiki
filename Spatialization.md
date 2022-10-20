@@ -21,7 +21,7 @@ This module lets you read .wav files into memory,
 combine and change them, write the results to .wav files, and play .wav files.
 
 ```python
-from spatialize import *
+from numula.spatialize import *
 show_info(fname)
 ```
 Print the parameters (frame rate, sample size, etc.) of the given .wav file.
