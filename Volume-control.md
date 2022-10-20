@@ -1,5 +1,9 @@
 ## Volume representation
 
+```python
+from numula.vol_names import *
+```
+
 The volume level of a note is represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
