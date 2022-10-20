@@ -5,7 +5,7 @@ each of which defines the function over a time interval.
 For example,
 
 ```python
-from nuance import *
+from numula.nuance import *
 pft = [
     Linear(1, 2, 4/4),
     Linear(2, 0, 2/4)
