@@ -24,6 +24,8 @@ pedal_soft = 67
 The class ```PedalUse``` represents an application of a pedal.
 
 ```python
+from numula.nscore import *
+
 p = PedalUse(time, dur, level=1, pedal_type=pedal_sustain)
 ```
 Parameters:
