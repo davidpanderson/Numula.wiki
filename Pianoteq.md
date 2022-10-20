@@ -1,7 +1,8 @@
 If you have [Pianoteq 7](https://www.modartt.com/) installed:
 
 ```python
-import pianoteq
+import numula.pianoteq as pianoteq
+
 pianoteq.play(midi_filename, preset=None)
 ```
 
