@@ -1,7 +1,8 @@
 To read a MIDI file into a ```Score```:
 
 ```python
-import read_midifile
+import numula.read_midifile as read_midifile
+
 ns = read_midifile.read_midifile(filename, ticks_per_beat=960, use_velocity=True)
 ```
 
