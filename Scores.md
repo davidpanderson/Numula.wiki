@@ -1,10 +1,12 @@
 The ```nscore``` module lets you create data structures representing musical scores.
+```python
+from numula.nscore import *
+```
 
 # class Note
 
 Represents a note, with a specified start time, duration, pitch, and volume.
 ```python
-from nscore import *
 n = Note(time, dur, pitch, vol, tags=[])
 ```
 Creates a Note object.  Parameters:
@@ -46,7 +48,6 @@ Generate a MIDI file for the score.
 
 We can now create some music:
 ```python
-from nscore import *
 import random
 
 ns = Score()
