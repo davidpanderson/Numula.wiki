@@ -6,6 +6,8 @@ As with Numula's other shorthand notations, you can use
 For example:
 
 ```python
+from numula.notate_nuance import *
+
 tempo('60 8/4 80 4/4 60')
 ```
 defines a tempo that various linearly from 60 to 80 BPM over 8 beats,
