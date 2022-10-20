@@ -62,8 +62,7 @@ For pedal:
 PFTs are inherently efficient.
 When you apply a PFT (say, with ```tempo_adjust_pft()```),
 Numula scans the score until it reaches the start time of the PFT;
-then it traverses the score and the PFT in parallel,
-and stops when the end of one of them is reached.
+then it traverses the score and the PFT in parallel.
 
 Many of the non-PFT nuance functions do a traversal of the time-ordered notes in a score.
 For example, ```pause_after()``` scans the score until it reaches the time of the pause,
