@@ -4,6 +4,8 @@ As with Numula's other shorthand notations, you can use
 This shorthand is implemented in a function ```pedal()```:
 
 ```python
+from numula.notate_nuance import *
+
 pedal(string, mdur=None, pedal_type=pedal_sustain);
 ```
 ```mdur```: measure duration, for [timing correctness checking](Shorthand-notations#measure-number-checking).
