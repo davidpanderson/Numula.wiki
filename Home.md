@@ -52,12 +52,13 @@ For simplicity this file is included with Numula.
 
 ## Prerequisites
 
-Install Python 3 if you don't already have it, and install numpy:
+Install Python 3 if you don't already have it.
+Some Numula features require numpy:
 ```
 pip3 install numpy
 ```
 Many of the examples assume you have Pianoteq 7,
-but you don't need it; you can generate MIDI files
+but in general you don't need it; you can generate MIDI files
 and play them by other means.
 
 ## Installing Numula
@@ -80,8 +81,7 @@ numula/
 To run the example programs, you can either
 
 * Make a symbolic link examples/numula pointing to the (inner) numula directory.
-* Add the (inner) numula directory to your PYTHONPATH
-
+* Add the (inner) numula directory to your PYTHONPATH environment variable.
 
 ## Bugs and feature requests
 
