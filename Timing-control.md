@@ -87,7 +87,7 @@ As an example, consider the following from Chopin's 1st Nocturne:
 We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
 Instead, we use ```tempo_adjust_pft()``` with normalize=True to speed up and then slow down the RH notes,
 while not changine the LH.
-The source code is [here](https://github.com/davidpanderson/Numula/blob/main/nocturne.py);
+The source code is [here](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py);
 the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
 
 ## Pauses
