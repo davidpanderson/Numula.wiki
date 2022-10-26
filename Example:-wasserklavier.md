@@ -1,7 +1,7 @@
 "wasserklavier" is a piano piece by Luciano Berio.
 
 * [The score](http://continuum-hypothesis.com/numula/berio_six_encores-pages-6-7.pdf).
-* [A Numula program that renders it](https://raw.githubusercontent.com/davidpanderson/music/main/examples/wasserklavier.py).
+* [A Numula program that renders it](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py).
 * The rendition [with nuance](http://continuum-hypothesis.com/numula/wasserklavier.mp3)
 * The rendition [without nuance](http://continuum-hypothesis.com/numula/wasserklavier_plain.mp3)
 
