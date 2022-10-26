@@ -1,7 +1,7 @@
 The 3rd movement (Allegro ma non troppo) from the piano sonata op. 57 (Appassionata) by Beethoven.
 
 * [The score](https://www.mutopiaproject.org/ftp/BeethovenLv/O57/LVB_Sonate_57_3/LVB_Sonate_57_3-a4.pdf)
-* [A Numula program that renders it](https://github.com/davidpanderson/Numula/blob/main/op57.py)
+* [A Numula program that renders it](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py)
 * [The rendition with nuance](https://continuum-hypothesis.com/numula/op57.mp3)
 * [The rendition without nuance](https://continuum-hypothesis.com/numula/op57_plain.mp3)
 
