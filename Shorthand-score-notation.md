@@ -167,3 +167,6 @@ This is especially useful if there are repeats.
 * As you enter the notes in each section,
 stop frequently to listen to what you have so far.
 It's a lot easier to debug this way.
+
+See the [Beethoven piece](https://github.com/davidpanderson/Numula/wiki/Example:-appassionata)
+for examples.
