@@ -1,9 +1,9 @@
-To read a MIDI file into a ```Score```:
+To read a MIDI file into a Numula ```Score```:
 
 ```python
-import numula.read_midifile as read_midifile
+import numula.read_midifile
 
-ns = read_midifile.read_midifile(filename, ticks_per_beat=960, use_velocity=True)
+ns = numula.read_midifile.read_midifile(filename, ticks_per_beat=960, use_velocity=True)
 ```
 
 This reads the MIDI file and converts pairs of note_on and note_off MIDI events into ```Note``` objects.
@@ -17,6 +17,9 @@ but I can't find a sufficiently coherent MIDI spec.
 
 If ```use_velocity``` is False, notes are created with vol=.5;
 otherwise the volume is velocity/128.
+
+An example (reading a MIDI file, adding nuance, playing the result) is
+[here](https://github.com/davidpanderson/Numula/blob/main/examples/cryptogram.py).
 
 NOTE: this requires the mido (MIDI Objects) python package:
 
