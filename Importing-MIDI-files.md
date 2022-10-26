@@ -17,3 +17,9 @@ but I can't find a sufficiently coherent MIDI spec.
 
 If ```use_velocity``` is False, notes are created with vol=.5;
 otherwise the volume is velocity/128.
+
+NOTE: this requires the mido (MIDI Objects) python package:
+
+```
+pip3 install mido
+```
