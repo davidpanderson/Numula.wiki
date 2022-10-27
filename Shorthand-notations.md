@@ -111,8 +111,8 @@ Consider the following shorthand description of a volume function:
     ', mdur=2/4)
 ```
 This involves a lot of time intervals (denoted 3/4, 1/4 etc.).
-If you mistakenly omitted or added one of them,
-the function would be out of phase from that point on.
+If one of them is wrong or missing,
+the function will be out of phase from that point on.
 This type of error can be difficult to track down.
 
 To help locate such errors, Numula keeps track of the sum of the time intervals.
