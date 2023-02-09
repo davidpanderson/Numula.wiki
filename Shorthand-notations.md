@@ -53,22 +53,17 @@ This defines a pair of swells from pp to mf and back, over 4 and 8 beats.
 Suppose you want to have it go from ppp instead of pp.
 You'd have to manually change the 3 occurrences of pp.
 
-Instead, you can use Python's string format mechanism:
-```python
-vel('{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}'.format(v0='pp', v1='mf'))
-```
-
-Now you can change the limits of the swells all at once.
-
-Another way is to use Python's f-string mechanism:
+Instead, you can use Python's f-string mechanism:
 ```python
 v0 = 'pp'
 v1 = 'mf'
 vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
 ```
 
-This is a bit more powerful: the text within {} is interpreted as Python code;
-it can have expressions, function calls, etc.
+This lets you change the limits of the swells all at once.
+
+Note: the text within {} is interpreted as Python code.
+It can have expressions, function calls, etc.
 
 You can also use substitution to reduce typing, e.g.
 ```python
@@ -103,14 +98,14 @@ this makes it easy to find it in the string.
 Measure numbers can also be used to check timing correctness.
 Consider the following shorthand description of a volume function:
 ```
-    rhv = vol(' \
-        |20 *2 *3 ppp 3/4 p 1/4 ppp * 2/4 p 2/4 ppp * \
-        |36 *2 [ pp 8/4 p * \
-        |44 [ pp 6/4 p 2/4 pp 4/4 pp \
-        |50 \
-    ', mdur=2/4)
+rhv = vol(' meas2/4 \
+    |20 *2 *3 ppp 3/4 p 1/4 ppp * 2/4 p 2/4 ppp * \
+    |36 *2 [ pp 8/4 p * \
+    |44 [ pp 6/4 p 2/4 pp 4/4 pp \
+    |50 \
+')
 ```
-This involves a lot of time intervals (denoted 3/4, 1/4 etc.).
+This involves lots of time intervals (denoted 3/4, 1/4 etc.).
 If one of them is wrong or missing,
 the function will be out of phase from that point on.
 This type of error can be difficult to track down.
@@ -119,7 +114,7 @@ To help locate such errors, Numula keeps track of the sum of the time intervals.
 Each time it sees a measure number it checks that the sum of times
 matches the number of measures.
 To do this it needs to know the duration of a measure;
-this is specified by the ```mdur``` argument.
+this is specified by the ```meas2/4```.
 
 Timing errors are reported as:
 ```
@@ -132,13 +127,44 @@ Traceback (most recent call last):
 Exception: Inconsistent measure number: 44.000000 != 44.250000
 ```
 
-To use this, you must specify the starting measure number
-(20 in the above example) before any time intervals.
-You should also include a final measure number, following the last time interval.
+Measure duration can change.
+For example:
+
+```python
+ns = n(' meas4/4 \
+    |1 1/4 c d e f \
+    |2 meas3/4 c d e \
+    |3 meas4/4 c d e f \
+')
+```
+This represents a score with a 3/4 measure between two 4/4 measures.
+
+A shorthand can have items before the first measure boundary, e.g. upbeats.
+For example:
+
+```python
+ns = n(' meas4/4 \
+    1/4 b
+    |1 c d e f \
+')
+```
+In this case duration-checking begins at the first measure boundary.
+
+If a piece has fixed measure duration, you can indicate it with
+
+```python
+measure_duration(4/4)
+```
+
+This duration will be used for subsequent shorthands
+(and you can omit the ```meas``` items from them).
+
+To error-check time intervals in the last measure,
+include a final measure number, following the last time interval.
 
 ## Comments
 If a pipe character is followed by non-numeric text,
-or is used without a ```mdur``` argument, it is treated as a comment and is ignored.
+or no measure duration is specified, it is treated as a comment and is ignored.
 
 ## Syntax error reporting
 
