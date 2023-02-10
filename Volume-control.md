@@ -122,8 +122,8 @@ For example, the following "voices" to the top and bottom:
 it scales middle notes by .7 and bottom notes by .9.
 
 ```python
-ns.vol_adjust(.7, lambda(n): 'top' not in n.tags and 'bottom' not in n.tags)
-ns.vol_adjust(.9, lambda(n): 'bottom' in n.tags)
+ns.vol_adjust(.7, lambda n: 'top' not in n.tags and 'bottom' not in n.tags)
+ns.vol_adjust(.9, lambda n: 'bottom' in n.tags)
 ```
 
 In some cases you might want the scale factor to depend on the note.
