@@ -74,7 +74,7 @@ These both happen before any note starts at that time.
 A segment with level=0 means that no pedals are depressed.
 
 Note: these PFTs can be created using a
-[shorthand notation](Textual-pedal-notation),
+[shorthand notation](Shorthand-pedal-notation),
 which is usually the easiest way.
 
 When such a PFT is used to control the virtual sustain pedal,
