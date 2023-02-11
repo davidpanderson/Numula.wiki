@@ -89,3 +89,5 @@ To apply a PFT for MIDI pedal to a ```Score```:
 ```python
 ns.pedal_pft(pft, t0=0)
 ```
+
+Pedal operations on a ```Score``` must precede any timing adjustments.
