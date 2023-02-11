@@ -39,7 +39,7 @@ specifies a exponential with curvature 3, followed by a linear change.
 
 You can add pauses (Dirac deltas in the PFT):
 ```python
-tempo('60 8/4 80 p.03 4/4 60')
+tempo('60 8/4 80 .03p 4/4 60')
 ```
 The ```.03p``` adds a pause of .03 seconds at the 8-beat mark.
 The pause goes before notes that start then.
