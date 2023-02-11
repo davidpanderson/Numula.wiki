@@ -53,8 +53,9 @@ To use a virtual sustain pedal:
 ns.sustain(t0, t1, pred)
 ```
 
-Change the duration of selected notes starting between ```t0``` and ```t1```
-so that they end at ```t1```.
+For each selected note starting at ```t0``` or later:
+if the end time is before ```t1```,
+change the duration so that the end time is ```t1```.
 
 ## Pedal control with a PFT
 
