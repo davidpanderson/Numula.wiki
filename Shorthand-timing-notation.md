@@ -10,7 +10,7 @@ from numula.notate_nuance import *
 
 tempo('60 8/4 80 4/4 60')
 ```
-defines a tempo that various linearly from 60 to 80 BPM over 8 beats,
+defines a tempo that varies linearly from 60 to 80 BPM (beats per minute) over 8 beats,
 then back to 60 over 4 beats.
 This returns a PFT that you can apply to a score using ```tempo_adjust_pft()```:
 ```python
@@ -46,4 +46,16 @@ The pause goes before notes that start then.
 To put the pause after these notes, use ```p.03```.
 
 You can have pauses both before and after the beat;
-this can be denoted ```.02p.03```.
+this is denoted ```.02p.03```.
+
+A tempo PFT may contain a mixture of continuous changes and pauses.
+It may be convenient to put all the pauses in a separate PFT,
+with no continuous changes (i.e. a constant tempo of 60).
+This can be notated compactly as follows:
+
+```python
+tempo('.2p 4/4 . . p.1 .')
+```
+
+This defines a PFT consisting of a .2-second pause,
+two 4/4 measures of no change, a .1-second pause, and another measure of no change.
