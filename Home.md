@@ -57,9 +57,8 @@ Some Numula features require numpy:
 ```
 pip3 install numpy
 ```
-Many of the examples assume you have Pianoteq 7,
-but in general you don't need it; you can generate MIDI files
-and play them by other means.
+Many of the examples assume you have Pianoteq, but in general you don't need it;
+you can generate MIDI files and play them by other means.
 
 ## Installing Numula
 
