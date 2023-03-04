@@ -35,6 +35,29 @@ In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using [articulation functions](https://github.com/davidpanderson/Numula/wiki/Nuance.py#articulation).
 
+Suppose there's a repeating rhythmic pattern - say, dotted eighth and sixteenth.
+You could notate this as
+```
+3/16 a 1/16 b 3/16 c 1/16 d
+```
+and so on; this is cumbersome.
+Instead, you can do
+```
+<3/16 1/16> a b c d
+```
+The ```<>``` notation repeats the given sequence until
+another duration is given.
+
+More generally, you can use a Python iterator to generate
+a sequence of durations:
+```python
+dur_iter = iter([1/4, 2/4, 1/4])
+ns = n('<durs> a b c <durs> f e d 1/4 c', durs=dur_iter)
+```
+The string within ```<>``` is the name of a keyword argument passed to ```n()```.
+If you use an iterator multiple times (as in this example) it will start from the beginning each time.
+Going past the end of an iterator will raise an exception.
+
 ## Notes: relative pitch
 
 ```
