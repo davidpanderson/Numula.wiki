@@ -53,12 +53,12 @@ ffff    = 1.99
 ```
 These values can be used in two different ways:
 
-* In the first "layer" of volume adjustment
-(which typically sets overall volume)
-they map note volumes from their initial value of .5
+* The first "layer" sets overall volume:
+it maps note volumes from their initial value of .5
 to the (0 .. 1) range.
 
-* In subsequent layers, for example,
+* Subsequent layers adjust the volume.
+For example,
 ```mf``` adds a slight accent and ```mp``` a slight attenuation,
 regardless of the note's current volume.
 ```mm``` leaves the volume fixed.
