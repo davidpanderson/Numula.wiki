@@ -5,14 +5,17 @@ Numula* is a Python library for making computer-rendered music with
 complex variations in dynamics, timing, articulation and pedaling, as are typical in human performance.
 Numula can be used for algorithmic composition or to render existing compositions
 (what I call [prepared performance](http://continuum-hypothesis.com/prep_perf.php)).
+Numula provides a powerful textual notation for scores.
+
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
+You can also use Numula to add nuance to an existing MIDI file.
 
 Examples of piano pieces rendered with Numula, using Pianoteq to generate the audio:
-* Opus 57 mvt. 3 (Appassionata) by Beethoven: [Listen](https://continuum-hypothesis.com/numula/op57.mp3) : [Notes](wiki/Example:-appassionata)
-* "wasserklavier" by Luciano Berio: [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) : [Notes](wiki/Example:-wasserklavier)
-* Hommage a Rachmaninoff by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3)
-* Hommage a Ravel by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3)
+* Opus 57 mvt. 3 (Appassionata) by Beethoven: [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
+* "wasserklavier" by Luciano Berio: [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) | [Notes](wiki/Example:-wasserklavier)
+* Hommage a Rachmaninoff by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | 
+* Hommage a Ravel by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3) | 
 
 Numula lets you:
 
@@ -42,15 +45,6 @@ Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
 but not (for example) the attack type or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels.
-
-Numula could be implemented on top of [Music21](https://web.mit.edu/music21/),
-and this might be worth doing at some point,
-since Music21 provides many ways of importing scores.
-However, Music21 is gigantic, and for our purposes only a small part of it is needed.
-Numula implements this part in a clean and simple way.
-
-Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
-For simplicity this file is included with Numula.
 
 ## Prerequisites
 
@@ -92,6 +86,17 @@ I've found that each time I make a new piece with Numula,
 I need new features.
 You'll probably find this too.
 If so, please create an issue explaining what you need.
+
+## Notes
+
+Numula could be implemented on top of [Music21](https://web.mit.edu/music21/),
+and this might be worth doing at some point,
+since Music21 provides many ways of importing scores.
+However, Music21 is gigantic, and for our purposes only a small part of it is needed.
+Numula implements this part in a clean and simple way.
+
+Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
+For simplicity this file is included with Numula.
 
 ---
 \* NOOM-yoo-luh.  The name stands for Nuance Music Language,
