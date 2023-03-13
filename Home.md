@@ -9,8 +9,10 @@ The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 
 Examples of piano pieces rendered with Numula, using Pianoteq to generate the audio:
-* [Opus 57 mvt. 3 (Appassionata) by Beethoven](wiki/Example:-appassionata)
-* ["wasserklavier" by Luciano Berio](wiki/Example:-wasserklavier)
+* Opus 57 mvt. 3 (Appassionata) by Beethoven: [Listen](https://continuum-hypothesis.com/numula/op57.mp3) : [Notes](wiki/Example:-appassionata)
+* "wasserklavier" by Luciano Berio: [Listen](https://continuum-hypothesis.com/numula/berio_wasser.mp3) : [Notes](wiki/Example:-wasserklavier)
+* Hommage a Rachmaninoff by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3)
+* Hommage a Ravel by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3)
 
 Numula lets you:
 
