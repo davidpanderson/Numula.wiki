@@ -9,7 +9,7 @@ Numula provides a powerful textual notation for scores.
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
-You can also use Numula to add nuance to an existing MIDI file.
+You can also use Numula to add nuance to existing MIDI files.
 
 Examples of piano pieces rendered with Numula, using Pianoteq to generate the audio:
 * Opus 57 mvt. 3 (Appassionata) by Beethoven: [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
