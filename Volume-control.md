@@ -19,7 +19,7 @@ Because adjustments are multiplicative,
 you can freely use multiple layers of adjustment,
 and the order doesn't matter.
 
-These constants are defined; you can change them if you like.
+These constants are defined; you can change them if you like (see below).
 
 ```python
 pppp    = .05
@@ -168,3 +168,12 @@ If set, the adjustment value (of the PFT, argument, or function value respective
 is assigned to the note volume
 (after dividing by two to map the 0..2 range to 0..1).
 
+## Redefining volume constants
+
+To redefine the volume constants:
+```python
+import numula.vol_name
+numula.vol_name.mp = .85
+```
+
+Do this before importing ```notate_nuance```.
