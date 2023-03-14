@@ -51,9 +51,9 @@ fff_    = 1.84
 _ffff   = 1.92
 ffff    = 1.99
 ```
-These values can be used in two different ways:
+Volume control typically involves multiple "layers" of adjustment:
 
-* The first "layer" sets overall volume:
+* The first layer sets overall volume:
 it maps note volumes from their initial value of .5
 to the (0 .. 1) range.
 
