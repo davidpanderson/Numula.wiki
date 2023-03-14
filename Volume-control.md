@@ -4,7 +4,7 @@
 from numula.vol_names import *
 ```
 
-The volume level of a note is represented by floating point 0..1 (soft to loud).
+In Numula, the volume (loudness) of a note is represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
 Initially, the volume of all notes is 0.5.
@@ -12,7 +12,8 @@ Initially, the volume of all notes is 0.5.
 Adjustments to volume levels are represented by multiplicative factors;
 .5 reduces the volume by half.
 Using factors >1 can result in levels > 1;
-these levels are capped at 127 on conversion to MIDI.
+if this happens you get a warning message
+and the volume is capped at 127 on conversion to MIDI.
 
 Because adjustments are multiplicative,
 you can freely use multiple layers of adjustment,
@@ -53,8 +54,7 @@ ffff    = 1.99
 ```
 Volume control typically involves multiple "layers" of adjustment:
 
-* The first layer sets overall volume:
-it maps note volumes from their initial value of .5
+* The first layer maps note volumes from their initial value of .5
 to the (0 .. 1) range.
 
 * Subsequent layers adjust the volume.
@@ -156,3 +156,15 @@ For ```v_random_uniform()```, the scale factor is chosen from a uniform distribu
 For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean one
 and the given standard deviation.
 Factors with sigma > max_sigma are not used.
+
+## Explicitly setting volume
+
+The mechanisms described above all involve multiplicative adjustments,
+making it possible to freely layer adjustments.
+However, in some cases you might want to explicitly set note volumes.
+To allow this, the functions ```vol_adjust_pft()```, ```vol_adjust()``` and ```vol_adjust_func()```
+all take an optional boolean ```vol_set``` parameter.
+If set, the adjustment value (of the PFT, argument, or function value respectively)
+is assigned to the note volume
+(after dividing by two to map the 0..2 range to 0..1).
+
