@@ -11,17 +11,18 @@ The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 You can also use Numula to add nuance to existing MIDI files.
 
-Examples of piano pieces rendered with Numula, using Pianoteq to generate the audio:
-* Opus 57 mvt. 3 (Appassionata) by Beethoven: [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
-* "wasserklavier" by Luciano Berio: [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py) |[Notes](wiki/Example:-wasserklavier)
-* Hommage a Rachmaninoff by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)
-* Hommage a Ravel by Robert Helps: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_ravel.py)
+Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
+* Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
+* Luciano Berio: "wasserklavier": [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py) |[Notes](wiki/Example:-wasserklavier)
+* Robert Helps: Hommage a Rachmaninoff: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)
+* Robert Helps: Hommage a Ravel: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_ravel.py)
 
 Numula lets you:
 
 * Define fluctuations in tempo and dynamics using linear and exponential primitives.
 * Insert pauses and shift notes forward or backwards in time.
 * Emphasize and de-emphasize notes.
+* Layer these adjustments to an arbitrary depth.
 * Vary articulation.
 * Add random "jitter" to the timing or volume of notes.
 
