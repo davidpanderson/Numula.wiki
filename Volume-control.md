@@ -143,6 +143,23 @@ ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
 ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
 ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ```
+## Setting (rather than adjusting) volume
+
+The mechanisms described above all involve multiplicative adjustments,
+making it possible to freely layer adjustments.
+However, in some cases you might want to explicitly set note volumes.
+To allow this, the functions ```vol_adjust_pft()```, ```vol_adjust()``` and ```vol_adjust_func()```
+take an optional boolean ```vol_set``` parameter.
+If ```True```, the adjustment value (of the PFT, argument, or function value respectively)
+is assigned to the note volume
+(after dividing by two to map the 0..2 range to 0..1).
+
+If the adjustment value is negative, the note volume is not changed.
+This lets you define PFTs that set note volumes during some time periods,
+and leave other notes unchanged.
+
+Setting note volumes in this way is typically (but not necessarily)
+done after multiplicative changes.
 
 ## Random volume perturbation
 
@@ -156,17 +173,6 @@ For ```v_random_uniform()```, the scale factor is chosen from a uniform distribu
 For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean one
 and the given standard deviation.
 Factors with sigma > max_sigma are not used.
-
-## Explicitly setting volume
-
-The mechanisms described above all involve multiplicative adjustments,
-making it possible to freely layer adjustments.
-However, in some cases you might want to explicitly set note volumes.
-To allow this, the functions ```vol_adjust_pft()```, ```vol_adjust()``` and ```vol_adjust_func()```
-all take an optional boolean ```vol_set``` parameter.
-If set, the adjustment value (of the PFT, argument, or function value respectively)
-is assigned to the note volume
-(after dividing by two to map the 0..2 range to 0..1).
 
 ## Redefining volume constants
 
