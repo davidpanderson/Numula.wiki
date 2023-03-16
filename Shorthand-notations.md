@@ -138,6 +138,7 @@ ns = n(' meas4/4 \
 ')
 ```
 This represents a score with a 3/4 measure between two 4/4 measures.
+Note: each new measure duration (e.g. ```meas3/4```) must be immediately preceded by a ```|n```.
 
 A shorthand can have items before the first measure boundary, e.g. upbeats.
 For example:
