@@ -22,7 +22,7 @@ The default tempo is 60 quarters per second.
 these and other note attributes can be used used by nuance functions to [select groups of notes](Note-selectors).
 
 If you're entering a score, you typically don't create Note objects directly.
-Instead, use a [textual notation](https://github.com/davidpanderson/music/wiki/Notate.py) that
+Instead, use a [textual notation](Shorthand-notations) that
 creates them for you.
 
 # class Score
@@ -34,7 +34,7 @@ ns = Score(scores = [], tempo=60)
 Creates a Score.  The given scores are inserted into it, all starting at time 0.
 ```tempo``` is a tempo in beats per minute.
 To vary the tempo within the piece,
-use the [timing control functions](https://github.com/davidpanderson/music/wiki/Nuance.py).
+use the [timing control functions](Timing-control).
 
 ```python
 ns.insert_note(Note)
