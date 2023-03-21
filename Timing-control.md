@@ -18,7 +18,6 @@ n.perf_dur
 The computation of note timing involves these steps:
 
  * Make adjustments in score time
- * Call ```ns.done()``` (ns is the Score object)
  * Make adjustments in performance time.
 
 ## Adjusting tempo with a PFT
