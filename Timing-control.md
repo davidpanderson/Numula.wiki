@@ -15,7 +15,7 @@ n.perf_time        # performance time
 n.perf_dur
 ```
 
-Numula supports three classes of timing adjustment:
+Numula supports three classes of timing adjustment, with different musical uses.
 
 * **Tempo control**: the performance times of note starts and ends are
 changed according to a 'tempo function,
