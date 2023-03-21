@@ -15,10 +15,35 @@ n.perf_time        # performance time
 n.perf_dur
 ```
 
-The computation of note timing involves these steps:
+Numula supports three classes of timing adjustment:
 
- * Make adjustments in score time
- * Make adjustments in performance time.
+* **Tempo control**: the performance times of note starts and ends are
+changed according to a 'tempo function,
+which can vary linearly or exponentially.
+The tempo function can include pauses before and/or after particular times.
+Tempo functions are represented as PFTs.
+
+* **Articulation control**:
+Note durations (in either score time or performance time)
+can be scaled or set to particular values,
+to express legato, portamento, and staccato.
+You can do this in various ways,
+including continuous variation of articulation using a PFT.
+
+* **Time shifting**.
+Notes can be shifted - moved earlier or later - in performance time.
+Generally the duration is changed so that the end time of the note remains fixed.
+Other notes are not changed.
+There are various functions for doing this.
+For example, you can "roll" a chord with specified shifts for each chord note.
+You can specify, using a PFT, a pattern of shifts for creating
+"agogic accents" in which melody notes are played slightly after accompaniment notes.
+
+These adjustments can be layered.
+For example, you could use several layers of tempo adjustment,
+followed by time shifting.
+The only constraint is that adjustments to score time
+must precede adjustments to performance time.
 
 ## Adjusting tempo with a PFT
 
