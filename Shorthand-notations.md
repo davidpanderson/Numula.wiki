@@ -17,7 +17,7 @@ you can write
 ```python
 ns = n('c d 1/2 e')
 ```
-These produce identical ```Score``` objects.
+These produce identical ```Score``` objects: quarter note C5 and D5, followed by half note E5.
 
 Numula provides shorthand notations for:
 
