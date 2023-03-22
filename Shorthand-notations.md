@@ -41,7 +41,7 @@ This construct can be nested.
 
 ## Substitution
 
-Python has two ways to do substitution in strings.
+Python has [several ways to do substitution in strings](https://docs.python.org/3/tutorial/inputoutput.html#fancier-output-formatting).
 These are handy for shorthand strings;
 they let you "factor out" parts of shorthand strings that occur repeatedly.
 
@@ -172,6 +172,7 @@ or no measure duration is specified, it is treated as a comment and is ignored.
 Each shorthand notation is like a mini programming language,
 and there can be syntax errors.
 Such an error produces output like
+
 ```
 error in shorthand: - 1/4 + 1/8 + * 1/4 - 4/4 
 Traceback (most recent call last):
