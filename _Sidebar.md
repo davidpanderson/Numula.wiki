@@ -10,7 +10,7 @@
     *  [Shorthand notation](Shorthand-timing-notation)
 * [Pedal control](Pedal-control)
     *  [Shorthand notation](Shorthand-pedal-notation)
-* [PianoTeq](Pianoteq)
+* [Pianoteq](Pianoteq)
 * [Spatialization](Spatialization)
 * [Importing MIDI files](Importing-midi-files)
 * [Numula tips](Numula-tips)
