@@ -22,7 +22,7 @@ def top_eighths(note):
 
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
-Given a ```Score``` ns,
+Given a ```Score``` ```ns```,
 you could change the performed duration of these notes to .3 seconds by calling
 
 ```python
