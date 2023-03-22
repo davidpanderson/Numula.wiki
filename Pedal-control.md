@@ -11,7 +11,7 @@ at the time the pedal is depressed.
 
 * The soft pedal lowers the volume and/or softens the timbre of all notes.
 
-Some synthesizers (including PianoTeq) support partially lowering a pedal;
+Some synthesizers (including Pianoteq) support partially lowering a pedal;
 for example, a half-lowered sustain pedal only partly damps the strings.
 
 The MIDI pedal types are represented by:
