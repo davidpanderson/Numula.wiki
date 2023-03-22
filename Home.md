@@ -33,27 +33,26 @@ Numula lets you:
 * Insert pauses and shift notes forward or backwards in time.
 * Emphasize and de-emphasize notes.
 * Vary articulation.
-* Add random "jitter" to the timing or volume of notes.
+* Add random jitter to the timing or volume of notes.
 * Layer these adjustments to an arbitrary depth.
 
 ... and so on.
-Adjustments can be layered to an arbitrary depth.
+The adjustments can be layered to an arbitrary depth.
 Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
 chord position, offset within a measure,
 or "tags" that you can associate with notes - e.g. to accentuate a particular fugue voice,
 or to define right-hand rubato.
 
-These adjustments are specified separately from the score (analogous to CSS and HTML).
+The adjustments are specified separately from the score (analogous to CSS and HTML).
 They can be expressed either in Python or in a compact textual shorthand.
 Numula's nuance features are based on a model called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
 
-
 ## Prerequisites
 
 Install Python 3 if you don't already have it.
-Some Numula features require numpy:
+Features involving random numbers require numpy:
 ```
 pip3 install numpy
 ```
@@ -89,7 +88,8 @@ If you find a bug in Numula please create an issue in this repo.
 I've found that each time I make a new piece with Numula,
 I need new features.
 You'll probably find this too.
-If so, please create an issue explaining what you need.
+If so, please create an issue explaining what you need,
+and I'll try to provide it.
 
 ## Notes
 
