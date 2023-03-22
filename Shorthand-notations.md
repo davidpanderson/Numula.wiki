@@ -72,7 +72,7 @@ ns = n(
     f'{cmaj} f e {cmaj} a b {cmaj}'
 )
 ```
-denotes 3 C major chords, separated by different notes.
+denotes 3 C major chords, separated by single notes.
 
 ## Measure numbers
 
