@@ -1,4 +1,6 @@
-Numula provides a shorthand notation for controlling timing.
+Numula provides a shorthand notation for adjusting timing:
+accelerandi, ritarandi, pauses, and so on.
+These adjustments are represented as piecewise functions of time (PFTs).
 
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and measure-number checking](Shorthand-notations).
@@ -17,10 +19,10 @@ This returns a PFT that you can apply to a score using ```tempo_adjust_pft()```:
 ns = Score()
 ...
 pft = tempo('60 8/4 80 4/4 60')
-ns.tempo_adjust_pft(pft, 0)
+ns.tempo_adjust_pft(pft)
 ```
 
-The tempo function can have discontinuities:
+A tempo function can have discontinuities:
 ```python
 tempo('60 8/4 80 90 4/4 60')
 ```
@@ -59,3 +61,19 @@ tempo('.2p 4/4 . . p.1 .')
 
 This defines a PFT consisting of a .2-second pause,
 two 4/4 measures of no change, a .1-second pause, and another measure of no change.
+
+## Time shifts
+
+A performer can bring out a note by playing it slightly before or after its notated time;
+this is called an 'agogic accent'.
+Numula lets you notate such shifts as follows:
+
+```python
+s = shift('.2 2/4 .1 2/4')
+ns.time_shift_pft(s, pred=lambda n: 'melody' in n.tags)
+```
+This specifies a pattern in which the note on the downbeat is delayed by .2 sec
+and the note on the 3rd beat is delayed by .1 sec.
+This pattern is then applied to the notes tagged as 'melody'.
+
+Note: this is different from pauses because subsequent notes are not shifted.
