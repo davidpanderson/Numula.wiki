@@ -117,6 +117,8 @@ the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3)
 
 ## Pauses
 
+You can also add pauses explicitly.
+
 ```python
 ns.pause_before(t, dt, connect=True)
 ```
@@ -137,10 +139,20 @@ Notes that start at t are elongated.
 ns.pause_before_list(ts, dts)
 ```
 
-```ts``` is a list times, and ```dts``` is a same-sized list of gap durations.
+```ts``` is a list of score times, and ```dts``` is a same-sized list of gap durations.
 Insert gaps of those durations before those times.
-This is the same as a sequence of ```pause_before(... connect=False``` calls,
+This is the same as a sequence of ```pause_before(... connect=False)``` calls,
 but it's more efficient because the score is traversed just once.
+
+## Time shifts
+
+You can move notes earlier or later in time according to the value of a PFT
+usings:
+
+```python
+ns.time_shift_pft(pft, pred)
+```
+where ```pred``` is a selector function.
 
 ## Rolled chords
 
