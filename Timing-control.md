@@ -45,6 +45,10 @@ followed by time shifting.
 The only constraint is that adjustments to score time
 must precede adjustments to performance time.
 
+In most cases these adjustments can be described by
+[shorthand notations](Shorthand-timing-notation).
+Use these in preference to the lower-level interfaces described here.
+
 ## Adjusting tempo with a PFT
 
 You can vary the tempo of some or all notes in a ```Score``` using a PFT.
