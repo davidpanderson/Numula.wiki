@@ -50,8 +50,8 @@ For example, consider
 vol('pp 2/4 mf 2/4 pp 4/4 mf 4/4 pp')
 ```
 This defines a pair of swells from pp to mf and back, over 4 and 8 beats.
-Suppose you want to have it go from ppp instead of pp.
-You'd have to manually change the 3 occurrences of pp.
+Suppose you want to start from ppp instead of pp.
+You'd have to manually change the 3 occurrences of 'pp'.
 
 Instead, you can use Python's f-string mechanism:
 ```python
@@ -63,7 +63,7 @@ vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
 This lets you change the limits of the swells all at once.
 
 Note: the text within {} is interpreted as Python code.
-It can have expressions, function calls, etc.
+It can have expressions, function calls, etc. as well as variables.
 
 You can also use substitution to reduce typing, e.g.
 ```python
