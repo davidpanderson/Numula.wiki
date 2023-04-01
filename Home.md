@@ -5,7 +5,7 @@ Numula* is a Python library for making computer-rendered music with
 complex variations in dynamics, timing, articulation and pedaling, as are typical in human performance.
 Numula can be used to render existing compositions
 (what I call [prepared performance](http://continuum-hypothesis.com/prep_perf.php)).
-You can specify the scores in Numula (using a powerful textual notation)
+You can specify the scores using a powerful textual notation,
 or you can use Numula to add nuance to existing MIDI files.
 You can also use Numula for algorithmic composition.
 
@@ -37,7 +37,7 @@ Numula lets you:
 * Layer these adjustments to an arbitrary depth.
 
 ... and so on.
-The adjustments can be layered to an arbitrary depth.
+The adjustments can be layered to any depth.
 Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
 chord position, offset within a measure,
@@ -56,12 +56,12 @@ Features involving random numbers require numpy:
 ```
 pip3 install numpy
 ```
-Many of the examples assume you have Pianoteq, but in general you don't need it;
-you can generate MIDI files and play them by other means.
+Many of the examples assume you have Pianoteq,
+but you can generate MIDI files and play them by other means.
 
 ## Installing Numula
 
-You can install Numula using
+To install Numula:
 
 ```
 pip3 install numula
