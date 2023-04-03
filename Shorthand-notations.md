@@ -62,7 +62,7 @@ vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
 
 This lets you change the limits of the swells all at once.
 
-Note: the text within {} is interpreted as Python code.
+The text within ```{}``` is interpreted as Python code.
 It can have expressions, function calls, etc. as well as variables.
 
 You can also use substitution to reduce typing, e.g.
