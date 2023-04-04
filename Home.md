@@ -9,7 +9,7 @@ You can specify the scores using a powerful textual notation,
 or you can use Numula to add nuance to existing MIDI files.
 You can also use Numula for algorithmic composition.
 
-The output of a Numula program is a MIDI file that you can render
+The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 Numula has additional features that let you process the resulting .WAV files,
 positioning and moving voices independently in the stereo soundfield.
