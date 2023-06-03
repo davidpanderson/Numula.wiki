@@ -29,7 +29,7 @@ Examples (piano pieces rendered with Numula, using Pianoteq to generate the audi
 
 ## Describing nuance
 
-Numula lets you:
+With Numula, you can:
 
 * Define fluctuations in tempo and dynamics using linear and exponential primitives.
 * Insert pauses and shift notes forward or backwards in time.
@@ -39,7 +39,6 @@ Numula lets you:
 * Layer these adjustments to an arbitrary depth.
 
 ... and so on.
-The adjustments can be layered to any depth.
 Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
 chord position, offset within a measure,
@@ -59,7 +58,7 @@ Features involving random numbers require numpy:
 pip3 install numpy
 ```
 Many of the examples assume you have Pianoteq,
-but you can generate MIDI files and play them by other means.
+but you can also generate MIDI files and play them by other means.
 
 ## Installing Numula
 
