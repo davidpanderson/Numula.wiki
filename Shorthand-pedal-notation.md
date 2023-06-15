@@ -21,6 +21,7 @@ pft = pedal('- 1/4 + 1/8 + 1/4 - 4/4')
 returns a PFT representing a pedal that's
 off for 1 beat, on for half a beat, momentarily lifted,
 on for 1 beat, then off for 4 beats.
+(You can omit the 2nd '+' if you want).
 
 You can apply this PFT as a virtual sustain pedal using
 ```python
