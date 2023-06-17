@@ -17,7 +17,8 @@ positioning and moving voices independently in the stereo soundfield.
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
 but not (for example) the attack type or variation within a note.
-It doesn't currently handle multiple instruments or MIDI channels.
+It doesn't currently handle multiple instruments or MIDI channels;
+if you want this, let me know.
 
 Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
 * Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
