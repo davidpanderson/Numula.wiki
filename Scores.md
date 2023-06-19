@@ -103,6 +103,11 @@ ns.tag(t)
 Add the given tag to all notes in the score.
 
 ```python
+ns.trim(t0, t1)
+```
+Trim the score to the time range [t0...t1].
+
+```python
 print(ns)
 ```
 prints the score's notes,pedals, and measure boundaries in human-readable form.
