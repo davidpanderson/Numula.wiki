@@ -9,17 +9,25 @@ This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
 Initially, the volume of all notes is 0.5.
 
-Adjustments to volume levels are represented by multiplicative factors;
-.5 reduces the volume by half.
-Using factors >1 can result in levels > 1;
+There are three "modes" of volume adjustment.
+In each case there is an adjustment factor X, which may vary continuously over time.
+
+'''VOL_MULT''': the note volume is multiplied by X,
+which typically is in the 0..2 (mapping the original volume .5 to the full range 0..1).
+Adjustments that use this mode can be applied in any order.
+
+'''VOL_ADD''': X is added to the note volume.
+This is useful for bringing out melody notes when the overall volume is low.
+This can be combined with multiplicative adjustment, but the order matters.
+
+'''VOL_SET''': the note volume is set to X (which is in 0..1).
+
+
+Adjustments can result in levels > 1;
 if this happens you get a warning message
 and the volume is capped at 127 on conversion to MIDI.
 
-Because adjustments are multiplicative,
-you can freely use multiple layers of adjustment,
-and the order doesn't matter.
-
-These constants are defined; you can change them if you like (see below).
+These constants can be used as multiplicative factors; you can change them if you like (see below).
 
 ```python
 pppp    = .05
@@ -58,15 +66,15 @@ Volume control typically involves multiple "layers" of adjustment:
 to the (0 .. 1) range.
 
 * Subsequent layers adjust the volume.
-For example,
+For example, a multiplicative adjustment by
 ```mf``` adds a slight accent and ```mp``` a slight attenuation,
 regardless of the note's current volume.
 ```mm``` leaves the volume fixed.
 
 ## Varying volume over time
 
-You can scale the volume of some or all notes in a ```Score``` using a PFT.
-The value of the PFT is a multiplicative factor as described above.
+You can adjust the volume of some or all notes in a ```Score``` using a PFT.
+The value of the PFT is a the factor X as described above.
 The PFT segments are typically ```Linear``` or ```ExpCurve```.
 An additional PFT primitive is available:
 
@@ -85,11 +93,11 @@ This is usually more convenient than the function calls described here.
 To apply a volume PFT to a ```Score```:
 
 ```python
-ns.vol_adjust_pft(pft, t0=0, pred=None)
+ns.vol_adjust_pft(pft, t0=0, pred=None, mode=VOL_MULT)
 ```
 
-This scales the volume of the selected notes starting at t0;
-i.e. the scale factor for note N is the value of PFT at (N.time - t0).
+This adjusts the volume of the selected notes starting at t0;
+i.e. the factor X for note N is the value of PFT at (N.time - t0).
 
 For example:
 
