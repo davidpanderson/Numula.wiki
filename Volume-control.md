@@ -119,10 +119,10 @@ then f to p over another measure.
 To adjust the volume of a set of notes:
 
 ```python
-ns.vol_adjust(factor, selector=None)
+ns.vol_adjust(factor, selector=None, mode=VOL_MULT)
 ```
 
-where ```factor``` is a multiplicative adjustment factor
+where ```factor``` is a adjustment factor
 and ```selector"``` is a note selector function.
 
 For example, the following "voices" to the top and bottom:
@@ -136,11 +136,11 @@ ns.vol_adjust(.9, lambda n: 'bottom' in n.tags)
 In some cases you might want the scale factor to depend on the note.
 
 ```python
-ns.vol_adjust_func(func, selector)
+ns.vol_adjust_func(func, selector=None, mode=VOL_MULT)
 ```
 
 In this case ```func``` is a function (possibly a lambda function) that
-takes a ```Note``` argument and returns a scale factor.
+takes a ```Note``` argument and returns an adjustment factor.
 
 ### Example: metric emphasis
 
