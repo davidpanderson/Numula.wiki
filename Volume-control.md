@@ -12,15 +12,15 @@ Initially, the volume of all notes is 0.5.
 There are three "modes" of volume adjustment.
 In each case there is an adjustment factor X, which may vary continuously over time.
 
-'''VOL_MULT''': the note volume is multiplied by X,
+```VOL_MULT```: the note volume is multiplied by X,
 which typically is in the 0..2 (mapping the original volume .5 to the full range 0..1).
 Adjustments that use this mode can be applied in any order.
 
-'''VOL_ADD''': X is added to the note volume.
+```VOL_ADD```: X is added to the note volume.
 This is useful for bringing out melody notes when the overall volume is low.
 This can be combined with multiplicative adjustment, but the order matters.
 
-'''VOL_SET''': the note volume is set to X (which is in 0..1).
+```VOL_SET```: the note volume is set to X (which is in 0..1).
 
 
 Adjustments can result in levels > 1;
