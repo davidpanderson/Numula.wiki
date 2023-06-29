@@ -161,15 +161,15 @@ where ```pred``` is a selector function.
 ## Rolled chords
 
 ```python
-ns.roll(t, offsets, is_up=True, is_delay=False)
+ns.roll(t, offsets, is_up=True, is_delay=False, pred=None)
 ```
 
-```offsets``` is a list of time offsets (typically negative).
-These offsets are added to the performance start times of notes that start at score time t.
+```offsets``` is a list of time offsets.
+These offsets are added to the performance start times of selected notes that start at score time t.
 If ```is_up``` is true, they are applied from bottom pitch upwards;
 otherwise from top pitch downward.
-If ```is_delay``` is True, the range of the offsets is added to
-subsequent notes, so that the roll adds a delay.
+If ```is_delay``` is True, the largest positive offset is added to the start time of
+subsequent notes, so that the rolled chord doesn't run into these notes.
 
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
 
