@@ -167,7 +167,9 @@ ns.roll(t, offsets, is_up=True, pred=None)
 
 ```offsets``` is a list of time offsets.
 These offsets are added to the performance start times of selected notes that start at score time ```t```.
-If ```is_up``` is true, they are applied from bottom pitch upwards;
+Note durations are modified so that their end times remain the same.
+
+If ```is_up``` is true, offsets are applied from bottom pitch upwards;
 otherwise from top pitch downward.
 
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
