@@ -121,13 +121,14 @@ the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3)
 
 ## Pauses
 
-You can also add pauses explicitly.
+To add individual pauses:
 
 ```python
 ns.pause_before(t, dt, connect=True)
 ```
 
 Add a pause of ```dt``` seconds before score time ```t```.
+In other words, add ```dt``` to the start time of notes at or after ```t```.
 If ```connect``` is true,
 earlier notes that end at or after ```t``` are elongated;
 e.g. legato is preserved.
@@ -161,15 +162,13 @@ where ```pred``` is a selector function.
 ## Rolled chords
 
 ```python
-ns.roll(t, offsets, is_up=True, is_delay=False, pred=None)
+ns.roll(t, offsets, is_up=True, pred=None)
 ```
 
 ```offsets``` is a list of time offsets.
-These offsets are added to the performance start times of selected notes that start at score time t.
+These offsets are added to the performance start times of selected notes that start at score time ```t```.
 If ```is_up``` is true, they are applied from bottom pitch upwards;
 otherwise from top pitch downward.
-If ```is_delay``` is True, the largest positive offset is added to the start time of
-subsequent notes, so that the rolled chord doesn't run into these notes.
 
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
 
@@ -180,7 +179,10 @@ ns.roll(t, np.linspace(-.5, .1, 6))
 
 does a roll with 6 offsets ranging from -.5 to .1.
 
-## General functions
+Rolling a chord may cause it to collide with adjacent notes.
+You can prevent this with ```pause_before()``` or ```pause_after()```.
+
+## General timing functions
 
 ```python
 ns.t_adjust_list(offsets, selector)
