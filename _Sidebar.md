@@ -10,6 +10,7 @@
     *  [Shorthand notation](Shorthand-timing-notation)
 * [Pedal control](Pedal-control)
     *  [Shorthand notation](Shorthand-pedal-notation)
+* [Algorithmic composition tools](Algorithmic-composition-tools)
 * [Pianoteq](Pianoteq)
 * [Spatialization](Spatialization)
 * [Importing MIDI files](Importing-midi-files)
