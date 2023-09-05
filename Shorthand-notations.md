@@ -97,7 +97,7 @@ this makes it easy to find it in the string.
 
 Measure numbers can also be used to check timing correctness.
 Consider the following shorthand description of a volume function:
-```
+```python
 rhv = vol(' meas2/4 \
     |20 *2 *3 ppp 3/4 p 1/4 ppp * 2/4 p 2/4 ppp * \
     |36 *2 [ pp 8/4 p * \
