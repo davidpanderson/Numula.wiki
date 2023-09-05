@@ -15,7 +15,7 @@ Creates a ```Note``` object.  Parameters:
 in which 1 is the duration of a 4/4 measure;
 i.e. a beat is 0.25 score units.
 The default tempo is 60 beats per minute.
- * ```dur```: The note's duration (i.e. the time it sounds) in score units.
+ * ```dur```: The note's duration (i.e. the amount of time it sounds) in score units.
  * ```pitch```: The note's pitch in the MIDI scale (0..127, 60 = middle C).
  * ```vol```: The note's volume, 0..1
  * ```tags```: An optional list of text "tags";
