@@ -1,7 +1,7 @@
 If you have [Pianoteq](https://www.modartt.com/) installed,
 you can access it from Numula.
 
-On Windows and Mac, Modula looks for the Pianoteq executable
+On Windows and Mac, Numula looks for the Pianoteq executable
 where the installer puts it by default.
 On Linux, it looks for it in the current directory.
 It looks for version 8, then version 7.
@@ -23,7 +23,7 @@ If ```preset``` is present, it specifies a Pianoteq [preset](https://github.com/
 You can also play a ```Score``` directly:
 
 ```python
-pianoteq.play_score(ns)
+pianoteq.play_score(ns, preset=None)
 ```
 
 This writes the Score to a temp MIDI file, then plays it.
@@ -42,3 +42,21 @@ If ```mono``` is True, the file is stereo,
 but its L and R signals are (almost) the same.
 Otherwise Pianoteq generates a stereo soundfield with
 bass to the left and treble to the right.
+
+## Controlling Pianoteq via RPC
+
+Starting with version 7.5, Pianoteq can be controlled programmatically
+using network RPCs.
+Numula provides a Python API for this.
+Do the following to run Pianoteq as a server:
+```python
+import pianoteq_rpc
+pianoteq_rpc.start_server()
+```
+You can then do:
+```
+pianoteq_rpc.loadMidiFile(filename)
+pianoteq_rpc.midiPlay()
+pianoteq_rpc.midiSeek(seconds)
+pianotrq_rpc.midiStop()
+```
