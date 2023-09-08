@@ -25,7 +25,7 @@ This can be combined with multiplicative adjustment, but the order matters.
 
 Adjustments can result in levels > 1;
 if this happens you get a warning message
-and the volume is capped at 127 on conversion to MIDI.
+and the volume is capped at 1.
 
 These constants can be used as multiplicative factors; you can change them if you like (see below).
 
