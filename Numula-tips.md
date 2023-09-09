@@ -1,24 +1,33 @@
+Using Numula to create a rendition that approximates a human performance
+(or has a similar level of complexity)
+takes a lot of thought, work, and time.
+Here are some general guidelines.
+
+## Maintain a mental model
+
+Start with a clear idea of how you want the piece to sound.
+Perhaps you already have this.
+Try listening to multiple recordings -
+not to copy them, but to get ideas.
+
+You'll try to approximate your mental model using Numula.
+This is an iterative process.
+At any given point you'll have
+
+1. The mental model
+1. The current Numula output
+
+The mental model may change over time;
+the important thing is to maintain it.
+Avoid the mode in which you lose track of the mental model
+and just fiddle around with the Numula version.
 
 ## Structuring nuance specifications
 
-If you try to make a rendition that approximates a human performance
-(or has a similar level of complexity)
-you'll find that it takes a lot of thought, work, and time.
-Here are some general guidelines:
+### Using multiple layers
 
-### Tag notes based on nuance
-
-For piano pieces, you'll probably want to tag the LH and RH.
-You can also tag particular themes or motifs,
-or any other grouping that you want to target.
-The shorthand notation provides a ```<tag ... tag)``` feature for this purpose.
-
-### Use multiple layers
-
-It's a good idea to factor nuance into separate pieces;
+It's useful to factor nuance into separate pieces;
 this makes it easier to adjust things.
-Numula's tempo and volume primitives are multiplicative,
-so they layer naturally.
 It doesn't hurt to have lots of layers - they don't have to be active all the time.
 The important thing is have a framework where each nuance has a logical place,
 and where you don't combine conceptually different nuances into one specification
@@ -56,6 +65,13 @@ For pedal:
 
 * A shorthand PFT for the MIDI sustain pedal.
 * For each hand, a PFT for virtual sustain pedal.
+
+### Tag notes based on nuance
+
+For piano pieces, you'll probably want to tag the LH and RH.
+You can also tag particular themes or motifs,
+or any other grouping that you want to target.
+The shorthand notation provides a ```<tag ... tag)``` feature for this purpose.
 
 ## Efficiency
 
