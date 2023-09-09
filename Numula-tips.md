@@ -1,7 +1,7 @@
 Using Numula to create a rendition that approximates a human performance
 (or has a similar level of complexity)
 takes a lot of thought, work, and time.
-Here are some general guidelines.
+Here are some suggestions.
 
 ## Maintain a mental model
 
@@ -24,58 +24,84 @@ and just fiddle around with the Numula version.
 
 ## Structuring nuance specifications
 
-### Using multiple layers
+### Use layers (but not too many)
 
-It's useful to factor nuance into separate pieces;
+It can be useful to factor nuance into separate pieces;
 this makes it easier to adjust things.
-It doesn't hurt to have lots of layers - they don't have to be active all the time.
-The important thing is have a framework where each nuance has a logical place,
-and where you don't combine conceptually different nuances into one specification
+For example, you could factor timing control into
+
+1. Pauses, e.g. between phrases
+1. Tempo fluctuation at the scale of a measure or less
+1. Tempo fluctuation at the phrase level (8+ measures)
+
+... and specify each of these in a separate PFT.
+
+The goal is that when you want to change something,
+it's clear which layer is involved.
+Each nuance should have a logical place.
+Avoid combining conceptually different nuances into one specification
 (e.g. combining 1-measure swells with an 8-measure crescendo).
 
-For example, the [Appassionata example](wiki/Example%3A-Appassionata) uses
-the following layers (each layers is a PFT, described using shorthand).
+Try to avoid situations where one layer bleeds into another.
+For example, if you use too many little pauses,
+they can add up to a tempo change.
 
-For volume:
+You might use a similar structure for volume control:
 
-* A PFT that varies the volume of both LH and RH over
-8 to 32-measure time scales.
-You can think of this as defining the overall volume:
-```mf``` means the volume is centered at mf.
+1. Accents
+1. Short-term fluctuation
+1. Long-term fluctuation
 
-* A PFT that varies both LH and RH over shorter time scales (1-4 measures).
-This can be used, for example, to add a "hairpin" to a phrase.
-It's a volume adjustment: mp means softer than the overall volume, mf means louder.
+You may, depending on the piece, want these to
+apply only to a subset of the notes -
+for example, to have separate short-term dynamics for the LH and RH notes
+in a piano piece.
+There are two ways to do this:
 
-* For each hand, a PFT that defines volume fluctuations,
-generally on short time scales, that are specific to that hand.
+1. Define the LH and RH as separate ```Score```s.
+Apply the relevant dynamic changes to each,
+then combine them into a single ```Score```.
+1. Tag the LH and RH notes, and use selector functions.
 
-* For each hand, an accent PFT that emphasizes notes.
+For articulation, you can use
 
-For timing:
+* A PFT for the MIDI sustain pedal, which affects all notes
+* PFTs for virtual sustain pedals affecting only
+some voices (e.g. LH and RH).
 
-* A PFT that defines overall tempo,
-usually at the time scale of 2+ measures.
-* A PFT that defines fluctuations:
-pauses (before and after beats)
-and accel/rit at the 1 measure time scale.
-These is where you would specify phrase endings.
+... or both, as needed.
 
-For pedal:
+## Work strategy
 
-* A shorthand PFT for the MIDI sustain pedal.
-* For each hand, a PFT for virtual sustain pedal.
+Adding complex nuance to a complex piece can be daunting,
+and it's easy to become paralyzed.
+Here are some ways to avoid this:
 
-### Tag notes based on nuance
+1. Work on one small part of the piece at a time - say, the first 1 measure.
+Use ```Score.trim()``` so that only that part of the piece plays.
+1. Work on one voice at a time - say, the RH.
+Play only this voice if that's helpful.
+1. Work on one nuance layer at a time.
+For example, if you're working on dynamics, disable timing control
+and set the tempo to a reasonable average value.
 
-For piano pieces, you'll probably want to tag the LH and RH.
-You can also tag particular themes or motifs,
-or any other grouping that you want to target.
-The shorthand notation provides a ```<tag ... tag)``` feature for this purpose.
+It's important to minimize clicks in the work cycle:
 
-## Efficiency
+1. Press Fn-F5 to play the current piece.
+(this brings the Idle shell window to the front - is there a way to prevent this?)
+1. If you want to hear it again, click the play button in Pianoteq.
+1. Click on the Idle source window to bring it to the front.
+1. Make the change you want.
+1. Repeat
 
-PFTs are inherently efficient.
+In an ideal world, we'd have a GUI for Numula,
+and the work cycle would be much more intuitive and streamlined.
+
+## Computational efficiency
+
+Modern computers are fast, so efficiency is not normally an issue.
+But if the time to run a Numula program becomes excessive,
+keep in mind that PFTs are inherently efficient.
 When you apply a PFT (say, with ```tempo_adjust_pft()```),
 Numula scans the score until it reaches the start time of the PFT;
 then it traverses the score and the PFT in parallel.
@@ -85,10 +111,6 @@ For example, ```pause_after()``` scans the score until it reaches the time of th
 then adjusts the start times of all the subsequent notes.
 If the score has lots of notes and you use lots of nuance functions,
 it's possible that performance could become an issue
-(although modern computers are so fast that this is unlikely).
 
-
-
-Another possible way to increase efficiency (not currently implemented)
-would be to let you apply nuance
-to separate sections of a score, then combine them.
+Also, it may help to apply nuance separate sections of a score, then combine them
+(as described above).
