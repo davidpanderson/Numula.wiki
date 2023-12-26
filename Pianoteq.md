@@ -60,3 +60,6 @@ pianoteq_rpc.midiPlay()
 pianoteq_rpc.midiSeek(seconds)
 pianotrq_rpc.midiStop()
 ```
+
+This has the advantage that when you're working on a piece,
+you don't have to repeatedly close Pianoteq windows.
