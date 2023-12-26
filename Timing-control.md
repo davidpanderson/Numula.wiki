@@ -227,6 +227,8 @@ In other words, the default is perfect legato.
 You can add articulation - staccato, portamento, etc. -
 by adjusting note durations, in either score or performance time.
 
+### Adjusting the durations of selected notes by a constant factor
+
 The following functions let you change note durations:
 
 ```python
@@ -237,12 +239,16 @@ ns.perf_dur_rel(factor, selector)
 ```perf_dur_abs()``` sets the duration of the selected notes to the given value;
 ```pref_dur_rel()``` multiplies the duration by the given factor.
 
+### Adjusting the durations of selected notes by a function
+
 ```python
 ns.perf_dur_func(func, selector)
 ```
 
 This calls the given function to compute
 the duration based on note attributes.
+
+### Adjusting the durations of selected notes with a PFT
 
 You can adjust the articulation of a set of notes using a PFT.
 
@@ -269,6 +275,8 @@ ns.perf_dur_pft([
 varies the articulation of right-hand notes linearly from
 staccato to legato over a 4/4 measure, starting at the beginning of the score.
 
+### Adjusting the score-time durations of selected notes
+
 The above primitives adjust performance time.
 You can adjust note durations in score time using:
 
@@ -294,3 +302,12 @@ ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
+
+### Setting note score-time durations with a repeating pattern
+
+```python
+ns.dur_pattern(dur_array, t0, t1)
+```
+sets the duration of notes with score times in [t0, t1)
+to the values in ```dur_array```,
+cycling through these values indefinitely.

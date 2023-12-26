@@ -151,6 +151,15 @@ ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
 ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
 ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ```
+## Scaling volume
+
+```python
+ns.vol_scale(v0, v1)
+
+```
+Linearly scale the volume of all notes so that
+[0, 1] is mapped to [v0, v1].
+
 ## Setting (rather than adjusting) volume
 
 The mechanisms described above all involve multiplicative adjustments,
