@@ -110,7 +110,7 @@ synching up with other notes at the end.
 
 As an example, consider the following from Chopin's 1st Nocturne:
 
-![](https://github.com/davidpanderson/Numula/blob/main/doc/chopin.png?raw=true)
+[[images/chopin.png]]
 
 We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
 Instead, we use ```tempo_adjust_pft()``` with normalize=True to speed up and then slow down the RH notes,
