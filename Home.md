@@ -80,7 +80,8 @@ numula/
 ```
 To run the example programs, you can either
 
-* Make a symbolic link ```examples/numula``` pointing to the ```numula/numula``` directory.
+* Make a symbolic link ```examples/numula``` pointing to the ```numula/numula``` directory
+ (Windows: make a shortcut: right click, New, Shortcut).
 * Add the (inner) numula directory to your PYTHONPATH environment variable.
 
 ## Bugs and feature requests
