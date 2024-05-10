@@ -80,9 +80,11 @@ numula/
 ```
 To run the example programs, you can either
 
-* Make a symbolic link ```examples/numula``` pointing to the ```numula/numula``` directory
- (Windows: make a shortcut: right click, New, Shortcut).
+* Make a symbolic link ```examples/numula``` pointing to the ```numula/numula``` directory.
+ Note: on Windows you need to create a 'junction' in a command window using ```mklink /J```; a shortcut doesn't cut it.
 * Add the (inner) numula directory to your PYTHONPATH environment variable.
+
+To use the algorithmic composition modules you'll need to do this for 'comp' as well.
 
 ## Bugs and feature requests
 
