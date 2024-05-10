@@ -81,33 +81,33 @@ Examples:
 [[images/exp5.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_5.wav) &middot;
-[Volume](https://continuum-hypothesis.com/numula/exp_tempo_5.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_vol_5.wav)
 
 ***
 
 [[images/exp2.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_2.wav) &middot;
-[Volume](https://continuum-hypothesis.com/numula/exp_tempo_2.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_vol_2.wav)
 
 ***
 
 Curvature zero (linear):
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_0.wav) &middot;
-[Volume](https://continuum-hypothesis.com/numula/exp_tempo_0.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_vol_0.wav)
 
 ***
 
 [[images/exp-2.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav) &middot;
-[Volume](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_vol_-2.wav)
 
 ***
 
 [[images/exp-5.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav) &middot;
-[Volume](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav)
+[Volume](https://continuum-hypothesis.com/numula/exp_vol_-5.wav)
 
