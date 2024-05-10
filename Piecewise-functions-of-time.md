@@ -78,14 +78,14 @@ If ```curvature``` is zero, it's the same as ```Linear```.
 
 Examples:
 
-![](https://github.com/davidpanderson/Numula/blob/main/doc/exp5.png?raw=true)
+[[images/exp5.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_5.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_5.wav)
 
 ***
 
-![](https://github.com/davidpanderson/Numula/blob/main/doc/exp2.png?raw=true)
+[[images/exp2.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_2.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_2.wav)
@@ -99,14 +99,14 @@ Curvature zero (linear):
 
 ***
 
-![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-2.png?raw=true)
+[[images/exp-2.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_-2.wav)
 
 ***
 
-![](https://github.com/davidpanderson/Numula/blob/main/doc/exp-5.png?raw=true)
+[[images/exp-5.png]]
 
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav)
