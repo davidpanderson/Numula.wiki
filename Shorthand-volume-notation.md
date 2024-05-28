@@ -4,7 +4,7 @@ one for continuous change, and one for accents.
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and comments](Shorthand-notations).
 
-## Notating continuous volume change
+## Notating piecewise continuous volume change
 
 ```python
 from numula.notate_nuance import *
