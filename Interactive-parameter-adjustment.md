@@ -23,15 +23,10 @@ The process of adjusting a parameter, and hearing the result,
 involves the following cycle:
 
 * Bring the source code window to the front.
-
 * Delete the old value.
-
 * Enter the new value.
-
 * Press Ctrl-s to save the file.
-
 * Press Fn-F5 to run the program.
-
 * Click on the Pianoteq timeline to go to
 the desired starting point.
 
@@ -39,20 +34,19 @@ This cycle is cumbersome;
 it involves numerous keystrokes, mouse movements, and mouse clicks.
 
 Numula offers a system called
-Interactive Parameter Adjustment (IPA) that shortens the cycle.
-With IPA, the cycle is:
+Interactive Parameter Adjustment (IPA) that shortens the cycle to:
 
-* Press the up or down arrow to change the parameter value.
+* Press the up or down arrow key to change the parameter value.
 * Press Space to hear the relevant segment of the piece
 
 Notes:
 
 * The current version of IPA can be used only
-for editing parameters, not timing.
+for editing parameters, not timing values.
 * Ideally, Numula should offer a GUI that's integrated
 with a score editor like MuseScore,
-and you should be able to edit nuance using sliders.
-IPA is a stop-gap measure.
+and you should be able to edit nuance using things like sliders.
+IPA is a stop-gap measure until such a GUI is developed.
 
 ## IPA-enabling a Numula program
 
@@ -64,7 +58,6 @@ import ipa
 ```
 
 Decide what variables you want to adjust.
-To start, this might be just a few.
 To declare an adjustable variable:
 ```python
 ipa.var(
@@ -87,7 +80,7 @@ ipa.name
 The program must define a function ```main()```
 that returns a Nebula ```Score``` object.
 
-It should do other things - such as playing the score -
+The program should do other things - such as playing the score -
 only if invoked as a script:
 ```python
 if __name__ == '__main__':
