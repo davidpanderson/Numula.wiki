@@ -10,6 +10,7 @@
     *  [Shorthand notation](Shorthand-timing-notation)
 * [Pedal control](Pedal-control)
     *  [Shorthand notation](Shorthand-pedal-notation)
+* [Interactive parameter adjustment]
 * [Algorithmic composition tools](Algorithmic-composition-tools)
 * [Pianoteq](Pianoteq)
 * [Spatialization](Spatialization)
