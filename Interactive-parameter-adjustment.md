@@ -61,13 +61,13 @@ Decide what variables you want to adjust.
 To declare an adjustable variable:
 ```python
 ipa.var(
-    name,       # variable name
-    value,      # initial value
-    increment,  # amount to increment or decrement by
-    min,        # min value
-    max,        # max value
-    description=None,    # (string) description of the variable
-    can_edit = True      # whether variable can be edited
+    name,               # variable name
+    value,              # initial value
+    increment,          # amount to increment or decrement by
+    min,                # min value
+    max,                # max value
+    adjustable = True,  # whether variable can be adjusted
+    desc = None         # (string) description of the variable
 )
 ```
 
