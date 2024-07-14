@@ -201,21 +201,22 @@ This lets you save your work.
 In general it's easier to work on one short section at a time.
 Here's a strategy for developing nuance for a long piece.
 
-* Name the different nuance layers.
+* Name the nuance layers.
 For example, ```ltt``` could refer to the long-term tempo layer.
-* Name the different sections of the piece.
+* Name the sections of the piece.
 For example ```8to11``` could mean measures 8 through 11.
 * Name adjustable variables in a systematic way:
 for example ```L_S_n``` where ```L``` is the layer name,
 ```S``` is the section name,
 and ```n``` (1,2,...) identifies the particular variable.
-* Define variables that enable editing of particular layers and/or sections,
+* Define Boolean variables that enable or disable
+editing of particular layers and/or sections,
 for example ```edit_ltt``` and ```edit_8to11```.
 Use these in variable declarations, e.g.
 ```python
 edit_ltt = True
 edit_8to11 = True
-ipa.var('ltt_8to11_1', .2, .05, can_edit=edit_ltt|edit_8to11)
+ipa.var('ltt_8to11_1', .2, .05, adjustable=edit_ltt|edit_8to11)
 ```
 
 Enable editing for (say) the first section.
@@ -227,3 +228,7 @@ you can take the final parameter values
 (from the .vars file) and hardwire them into your program.
 But you might as well leave them as adjustable variables,
 so that you can come back to them in the future.
+
+Then move on to the next section;
+set the flags for the first-section variables to False
+so that they don't clutter up the interface.
