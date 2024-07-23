@@ -20,7 +20,7 @@ returns a ```Score``` object consisting of quarter-note (middle) C, D and E.
 
 The notation is designed for sequential notes and chords.
 For pieces with multiple parallel parts,
-you can encode each part separately, then combine them in parallel.
+you can notate each part separately, then combine them in parallel.
 
 The notation is as follows:
 
@@ -40,12 +40,13 @@ You could notate this as
 ```
 3/16 a 1/16 b 3/16 c 1/16 d
 ```
-and so on; this is cumbersome.
+and so on.
+This is cumbersome.
 Instead, you can do
 ```
 <3/16 1/16> a b c d
 ```
-The ```<>``` notation repeats the given sequence until
+The ```<>``` construct repeats the given duration sequence until
 another duration is given.
 
 More generally, you can use a Python iterator to generate
@@ -126,7 +127,7 @@ _
 ```
 (Underscore): Subtract the current duration from the current time;
 i.e. back up by that amount.
-This is handy for cases where notes overlap.
+This is useful for cases where notes overlap.
 
 
 ## Tags
