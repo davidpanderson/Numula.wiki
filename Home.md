@@ -93,7 +93,11 @@ There are two ways to do this:
 * Make a symbolic link ```examples/numula```  pointing to the ```numula/numula```  directory,
  and a link ```examples/comp``` pointing to ```numula/comp```.
  Do this in ```test``` as well.
- Note: on Windows you need to create a 'junction' in a command window using ```mklink /J```; a shortcut doesn't cut it.
+ Note: on Windows you need to create a 'junction' in a command (cmd) window using
+```
+mklink /J
+```
+A shortcut doesn't cut it.
 * Add ```comp``` and the (inner) ```numula``` directory to your PYTHONPATH environment variable.
 
 There may be an easier to organize Python code into directories;

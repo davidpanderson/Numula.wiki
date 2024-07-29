@@ -46,44 +46,30 @@ IPA is a stop-gap measure until such a GUI is developed.
 To use a Numula program with IPA, you'll need make some minor changes.
 First, import the IPA module:
 ```python
-import ipa
+from numula.ipa import *
 ```
 
 Decide what variables you want to adjust.
 To declare an adjustable variable:
 ```python
-ipa.var(
-    name,               # variable name
-    value,              # initial value
-                        # next 3 relevant only to numeric variables
-    increment,          # amount to increment or decrement by
-    min,                # min value
-    max,                # max value
-    adjustable = True,  # whether variable can be adjusted
-    numeric = True,     # whether the variable is numeric
-    desc = None         # (string) description of the variable
+var('v1', VOL, .2)
 )
 ```
+This declares a variable ```v1``` that represents a volume
+multiplier, typically in the range 0 ... 2.
+The name must be legal Python;
+i.e. it must include only alpha, numeric, and _ characters,
+and it must start with an alpha.
 
-The program can then refer to the variable as
+IPA supports several variable types:
 
-```python
-ipa.name
-```
-
-There are shortcuts for declaring specific types of variables:
-
-```python
-ipa.vvar(name, value)
-ipa.tvar(name, value)
-ipa.ivar(name, value)
-```
-
-```vvar()``` is for volume levels.  The range is 0..2 and the step is 0.1.
-
-```tvar()``` is for tempi.  The range is 10..200 and the step is 3.
-
-```ivar()``` is for time intervals (or any textual variable).
+| IPA type | data type | default step size | range |
+| --- | --- | --- | --- |
+| VOL | float | .03 | 0 ... 2 |
+| TEMPO | float | 3 | 10 ... 200 |
+| PAUSE | float | .02 | 0 ... 1 |
+| DUR | string | - | - |
+| BOOL | boolean | - | - |
 
 The program must define a function ```main()```
 that returns a Nebula ```Score``` object.
@@ -101,19 +87,25 @@ The start, middle and end volumes (v1, v2, v3) are adjustable,
 as are the durations of the crescendo (i1) and the diminuendo (i2).
 
 ```python
-import ipa
+from numula.ipa import *
 from numula.notate_score import *
 from numula.notate_nuance import *
 
+var('pvol', BOOL, True)
+var('v1', VOL, .2, ['pvol'])
+var('v2', VOL, .6, ['pvol'])
+var('v3', VOL, .2)
+var('i1', DUR, '1/2')
+var('i2', DUR, '1/2')
+
+if __name__ == '__main__':
+    read_vars('test_ipa')
+
+from numula.ipa import *
 def main():
-    ipa.vvar('v1', .2)
-    ipa.vvar('v2', .6)
-    ipa.vvar('v3', .2)
-    ipa.ivar('i1', '1/2')
-    ipa.ivar('i2', '1/2')
-    ns = n('1/8 c5 d e f g a b c 1/2 -c')
+    ns = n('1/32 *4 c5 d e f g a b c * 1/4 -c')
     ns.vol_adjust_pft(
-        vol(f'{ipa.v1} {ipa.i1} {ipa.v2} {ipa.i2} {ipa.v3}'),
+        vol(f'{v1} {i1} {v2} {i2} {v3}'),
         mode=VOL_SET
     )
     return ns
@@ -121,10 +113,15 @@ def main():
 if __name__ == '__main__':
     import numula.pianoteq
     ns = main()
-    fname = 'data/nsh_test.midi'
+    fname = 'data/test_ipa.midi'
     ns.write_midi(fname)
     numula.pianoteq.play(fname)
 ```
+
+In this example, ```v1``` and ```v2``` are "tagged"
+with the boolean variable ```pvol```.
+If ```pvol``` is false, ```v1``` and ```v2``` are hidden
+in the DIPA interface.
 
 You can run this program directly:
 ```python
@@ -142,10 +139,17 @@ with the streamlined interface described above.
 To use it with the above example:
 
 ```python
-python dipa.py test_ipa
+python numula/dipa.py test_ipa
 ```
 
-This shows you a list of your program's adjustable variables
+Note: on Windows, ```dipa.py``` doesn't work in IDLE,
+because of how IDLE handles keyboard input.
+Instead, you must run it from either cmd or PowerShell.
+Tip: if you shift-right-click on a folder,
+you'll get a menu item to open PowerShell in that folder.
+
+When it starts,
+DIPA shows you a list of your program's adjustable variables
 and their values.
 At any point one of the numeric variables is the 'current variable';
 initially it's the first one.
@@ -154,22 +158,24 @@ Also, at any point there is a playback start time and duration,
 in units of score time.
 Initially start time is 0 and duration is 1 (i.e. 4 beats).
 
-You can now issue the following commands:
+You can issue the following commands:
 
 ```
-:t start dur
+:p start dur
 ```
 Set the playback start time and duration.
 
 ```
-:v name
+:<i>
 ```
-Set the current variable (must be a numeric variable).
+Select variable i as the current variable for adjustment
+with arrow keys (must be a numeric variable).
 
 ```
-:v name value
+:<i> value
 ```
-Set the value of the given non-numeric variable
+Set the value of the given variable.
+For boolean variables, 'value' is t or f.
 
 ```
 up arrow / down arrow
@@ -196,39 +202,67 @@ If this file exists when you run your program under IPA,
 variable values will be read from it.
 This lets you save your work.
 
-## Working with IPA
+```
+:q
+```
+Exit DIPA.
 
-In general it's easier to work on one short section at a time.
-Here's a strategy for developing nuance for a long piece.
+## Using IPA with long, complex pieces
+
+A piece may have many sections and many nuance layers,
+potentially leading to hundreds of nuance parameters.
+When working with IPA it's easiest to focus on a few (say 10-20)
+parameters at a time.
+
+A strategy for doing this:
 
 * Name the nuance layers.
 For example, ```ltt``` could refer to the long-term tempo layer.
-* Name the sections of the piece.
+* Name the sections.
 For example ```8to11``` could mean measures 8 through 11.
 * Name adjustable variables in a systematic way:
 for example ```L_S_n``` where ```L``` is the layer name,
 ```S``` is the section name,
 and ```n``` (1,2,...) identifies the particular variable.
-* Define Boolean variables that enable or disable
-editing of particular layers and/or sections,
-for example ```edit_ltt``` and ```edit_8to11```.
-Use these in variable declarations, e.g.
+
+When you're working on a particular layer/section combination,
+you might want to have DIPA show only the relevant variables.
+You can do this as follows:
+
+Create boolean variables for section and layer, e.g.
+
 ```python
-edit_ltt = True
-edit_8to11 = True
-ipa.var('ltt_8to11_1', .2, .05, adjustable=edit_ltt|edit_8to11)
+var('ltt', BOOL, True)
+var('m8x11', BOOL, True)
 ```
 
-Enable editing for (say) the first section.
-Use IPA to find values you like for its adjustable variables.
-Remember to save these using ```:w```.
+Then use these as 'tags' for nuance variables:
 
-When you're done with the first section,
+```python
+var('ltt_m8x11_1', TEMPO, 60, ['ltt', 'm8x11'])
+```
+
+If a variable has tags, DIPA will show it only if
+all the tags are True.
+So in this case you'll see the variable
+only if ```ltt``` and ```m8x11``` are True.
+
+In addition, you may want to turn layers off completely,
+e.g. so that you can concentrate on one layer in isolation.
+You can do this by using Boolean variables, e.g.
+```python
+var('enable_ltt', BOOL, True)
+...
+if enable_ltt:
+    ns.tempo_adjust_pft(tempo('40 4/4 60'))
+```
+
+If you like, you can use a single Boolean variable
+to both disable a layer and to hide its variables.
+Or you can use 2 variables to control these separately.
+
+When you're done with a section,
 you can take the final parameter values
 (from the .vars file) and hardwire them into your program.
 But you might as well leave them as adjustable variables,
 so that you can come back to them in the future.
-
-Then move on to the next section;
-set the flags for the first-section variables to False
-so that they don't clutter up the interface.
