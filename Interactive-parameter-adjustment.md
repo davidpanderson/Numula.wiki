@@ -63,12 +63,13 @@ and it must start with an alpha.
 
 IPA supports several variable types:
 
-| IPA type | data type | default step size | range |
+| IPA type | data type | purpose | default step size | range |
 | --- | --- | --- | --- |
-| VOL | float | .03 | 0 ... 2 |
-| TEMPO | float | 3 | 10 ... 200 |
-| PAUSE | float | .02 | 0 ... 1 |
-| DUR | string | - | - |
+| IPA_VOL | float | volume level | .02 | 0..1 |
+| IPA_VOL_MULT | float | volume multiplier | .04 | 0..2 |
+| TEMPO | float | tempo (or multiplier) | 2 | 10..200 |
+| IP_DT_SCORE | string | score time interval | - | - |
+| IP_DT_SEC | float | real time interval | .01 | -1..1 |
 | BOOL | boolean | - | - |
 
 The program must define a function ```main()```
@@ -91,17 +92,18 @@ from numula.ipa import *
 from numula.notate_score import *
 from numula.notate_nuance import *
 
-var('pvol', BOOL, True)
-var('v1', VOL, .2, ['pvol'])
-var('v2', VOL, .6, ['pvol'])
-var('v3', VOL, .2)
-var('i1', DUR, '1/2')
-var('i2', DUR, '1/2')
+var('pvol', IPA_BOOL, True)
+var('v1', IPA_VOL, .2, ['pvol'])
+var('v2', IPA_VOL, .6, ['pvol'])
+var('v3', IPA_VOL, .2)
+var('i1', IPA_DT_SCORE, '1/2')
+var('i2', IPA_DT_SCORE, '1/2')
 
 if __name__ == '__main__':
     read_vars('test_ipa')
 
 from numula.ipa import *
+
 def main():
     ns = n('1/32 *4 c5 d e f g a b c * 1/4 -c')
     ns.vol_adjust_pft(
@@ -135,7 +137,7 @@ If you've edited the parameters and saved the values
 
 The program ```dipa.py``` lets you vary parameters
 in an IPA-enabled program - and hear the result -
-with the streamlined interface described above.
+with a streamlined interface as described above.
 To use it with the above example:
 
 ```python
@@ -145,12 +147,16 @@ python numula/dipa.py test_ipa
 Note: on Windows, ```dipa.py``` doesn't work in IDLE,
 because of how IDLE handles keyboard input.
 Instead, you must run it from either cmd or PowerShell.
-Tip: if you shift-right-click on a folder,
-you'll get a menu item to open PowerShell in that folder.
+(Tip: if you shift-right-click on a folder,
+you'll get a menu item to open PowerShell in that folder.)
 
 When it starts,
-DIPA shows you a list of your program's adjustable variables
+DIPA shows you a list of the program's adjustable variables
 and their values.
+The list is numbered,
+and in the following commands variables are identified
+by their number (not their name).
+
 At any point one of the numeric variables is the 'current variable';
 initially it's the first one.
 
@@ -174,30 +180,30 @@ with arrow keys (must be a numeric variable).
 ```
 :<i> value
 ```
-Set the value of the given variable.
+Set the value of the specified variable.
 For boolean variables, 'value' is t or f.
 
 ```
 up arrow / down arrow
 ```
 Increment or decrement the current variable
-by the amount specified in its declaration.
+by its step size.
 
 ```
 <space>
 ```
 Recompute the score using current variable values,
-and play it with the current start time / duration.
+and play it with the current start time and duration.
 
 ```
 :s
 ```
-Show variable values and start time / duration.
+Show variable values, start time, and duration.
 
 ```
 :w
 ```
-Write variable values to a file, e.g. ```ipa_test.vars```.
+Write variable values to a file named e.g. ```data/ipa_test.vars```.
 If this file exists when you run your program under IPA,
 variable values will be read from it.
 This lets you save your work.
@@ -211,15 +217,14 @@ Exit DIPA.
 
 A piece may have many sections and many nuance layers,
 potentially leading to hundreds of nuance parameters.
-When working with IPA it's easiest to focus on a few (say 10-20)
-parameters at a time.
+It's easiest to focus on a few (maybe 10 to 20) parameters at a time.
 
 A strategy for doing this:
 
 * Name the nuance layers.
 For example, ```ltt``` could refer to the long-term tempo layer.
 * Name the sections.
-For example ```8to11``` could mean measures 8 through 11.
+For example ```8x11``` could mean measures 8 through 11.
 * Name adjustable variables in a systematic way:
 for example ```L_S_n``` where ```L``` is the layer name,
 ```S``` is the section name,
@@ -232,8 +237,8 @@ You can do this as follows:
 Create boolean variables for section and layer, e.g.
 
 ```python
-var('ltt', BOOL, True)
-var('m8x11', BOOL, True)
+var('ltt', BOOL, True)      # show long-term tempo variables
+var('m8x11', BOOL, True)    # show variables for m. 8-11
 ```
 
 Then use these as 'tags' for nuance variables:
@@ -242,12 +247,11 @@ Then use these as 'tags' for nuance variables:
 var('ltt_m8x11_1', TEMPO, 60, ['ltt', 'm8x11'])
 ```
 
-If a variable has tags, DIPA will show it only if
-all the tags are True.
+DIPA will show a variable only if all the tags are ```True```.
 So in this case you'll see the variable
-only if ```ltt``` and ```m8x11``` are True.
+only if both ```ltt``` and ```m8x11``` are True.
 
-In addition, you may want to turn layers off completely,
+In addition, you may want to disable layers,
 e.g. so that you can concentrate on one layer in isolation.
 You can do this by using Boolean variables, e.g.
 ```python
@@ -264,5 +268,5 @@ Or you can use 2 variables to control these separately.
 When you're done with a section,
 you can take the final parameter values
 (from the .vars file) and hardwire them into your program.
-But you might as well leave them as adjustable variables,
+But you may as well leave them as adjustable variables,
 so that you can come back to them in the future.
