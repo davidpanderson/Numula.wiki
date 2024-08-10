@@ -3,11 +3,14 @@
 Numula* is a Python library for making computer-rendered music with
 [nuance](http://continuum-hypothesis.com/nuance.php):
 complex variations in dynamics, timing, articulation and pedaling, as are typical in human performance.
-Numula can be used to render existing compositions
+Numula is designed to create music like you hear in concert halls, not in video games.
+
+Numula can be used in several ways:
+* To render existing compositions
 (known as [virtual performance](http://continuum-hypothesis.com/prep_perf.php)).
-You can specify the scores using a powerful textual notation,
-or you can use Numula to add nuance to existing MIDI files.
-You can also use Numula for algorithmic composition.
+You can specify the scores using a powerful textual notation.
+* To add nuance to existing MIDI files.
+* To create algorithmic composition.
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
