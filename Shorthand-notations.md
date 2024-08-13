@@ -15,7 +15,7 @@ ns.append_note(Note(64, .5, .5))
 ```
 you can write
 ```python
-ns = n('c d 1/2 e')
+ns = sh_score('c d 1/2 e')
 ```
 These produce identical ```Score``` objects: quarter note C5 and D5, followed by half note E5.
 
@@ -47,7 +47,7 @@ they let you "factor out" parts of shorthand strings that occur repeatedly.
 
 For example, consider
 ```python
-vol('pp 2/4 mf 2/4 pp 4/4 mf 4/4 pp')
+sh_vol('pp 2/4 mf 2/4 pp 4/4 mf 4/4 pp')
 ```
 This defines a pair of swells from pp to mf and back, over 4 and 8 beats.
 Suppose you want to start from ppp instead of pp.
@@ -57,7 +57,7 @@ Instead, you can use Python's f-string mechanism:
 ```python
 v0 = 'pp'
 v1 = 'mf'
-vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
+sh_vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
 ```
 
 This lets you change the limits of the swells all at once.
@@ -68,7 +68,7 @@ It can have expressions, function calls, etc. as well as variables.
 You can also use substitution to reduce typing, e.g.
 ```python
 cmaj = '[c5 e g]'
-ns = n(
+ns = sh_score(
     f'{cmaj} f e {cmaj} a b {cmaj}'
 )
 ```
@@ -83,7 +83,7 @@ which are denoted
 ```
 For example:
 ```python
-ns = n(' \
+ns = sh_score(' \
     |1 1/8 c d e f e d c e \
     |2 a g f e d e f g \
     |3 ... \
@@ -98,7 +98,7 @@ this makes it easy to find it in the string.
 Measure numbers can also be used to check timing correctness.
 Consider the following shorthand description of a volume function:
 ```python
-rhv = vol(' meas2/4 \
+rhv = sh_vol(' meas2/4 \
     |20 *2 *3 ppp 3/4 p 1/4 ppp * 2/4 p 2/4 ppp * \
     |36 *2 [ pp 8/4 p * \
     |44 [ pp 6/4 p 2/4 pp 4/4 pp \
@@ -131,7 +131,7 @@ Measure duration can change.
 For example:
 
 ```python
-ns = n(' meas4/4 \
+ns = sh_score(' meas4/4 \
     |1 1/4 c d e f \
     |2 meas3/4 c d e \
     |3 meas4/4 c d e f \
@@ -144,7 +144,7 @@ A shorthand can have items before the first measure boundary, e.g. upbeats.
 For example:
 
 ```python
-ns = n(' meas4/4 \
+ns = sh_score(' meas4/4 \
     1/4 b
     |1 c d e f \
 ')
@@ -179,7 +179,7 @@ Traceback (most recent call last):
   File "C:\Users\davea\Documents\Personal\Music\Numula\test_nuance.py", line 127, in <module>
     test_ped()
   File "C:\Users\davea\Documents\Personal\Music\Numula\test_nuance.py", line 123, in test_ped
-    ns.pedal_pft(pedal('- 1/4 + 1/8 + * 1/4 - 4/4'))
+    ns.pedal_pft(sh_pedal('- 1/4 + 1/8 + * 1/4 - 4/4'))
   File "C:\Users\davea\Documents\Personal\Music\Numula\notate_nuance.py", line 241, in pedal
     items = expand_iter(items)
   File "C:\Users\davea\Documents\Personal\Music\Numula\notate.py", line 52, in expand_iter
