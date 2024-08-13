@@ -1,12 +1,12 @@
 Numula provides a shorthand notation for describing pedal changes over time.
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and comments](Shorthand-notations).
-This shorthand is implemented in a function ```pedal()```:
+This shorthand is implemented in a function ```sh_pedal()```:
 
 ```python
 from numula.notate_nuance import *
 
-pedal(string, mdur=None, pedal_type=pedal_sustain);
+sh_pedal(string, mdur=None, pedal_type=pedal_sustain);
 ```
 ```mdur```: measure duration, for [timing correctness checking](Shorthand-notations#measure-number-checking).
 
@@ -16,7 +16,7 @@ For example,
 ```python
 from notate_nuance import *
 
-pft = pedal('- 1/4 + 1/8 + 1/4 - 4/4')
+pft = sh_pedal('- 1/4 + 1/8 + 1/4 - 4/4')
 ```
 returns a PFT representing a pedal that's
 off for 1 beat, on for half a beat, momentarily lifted,

@@ -10,7 +10,7 @@ As with Numula's other shorthand notations, you can use
 from numula.notate_nuance import *
 from numula.vol_names import *
 
-vol('pp 2/4 mf 4/4 pp')
+sh_vol('pp 2/4 mf 4/4 pp')
 ```
 denotes a volume change from pp to mf over 2 beats, them back to pp over 4 beats.
 It's equivalent to
@@ -56,23 +56,23 @@ ffff    = 1.99
 
 Alternatively, you can specify levels directly; for example,
 ```python
-vol('pp 2/4 mf 4/4 pp')
-vol('.45 2/4 1.1 4/4 .45')
+sh_vol('pp 2/4 mf 4/4 pp')
+sh_vol('.45 2/4 1.1 4/4 .45')
 ```
 are equivalent.
 
-```vol()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
+```sh_vol()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
 ```python
 ns = Score()
 ...
-pft = vol('pp 2/4 mf 4/4 pp')
+pft = sh_vol('pp 2/4 mf 4/4 pp')
 ns.vol_adjust_pft(pft, 0)
 ```
 
 Discontinuities are notated as
 
 ```python
-vol('pp 2/4 mf ] mp 4/4 pp')
+sh_vol('pp 2/4 mf ] mp 4/4 pp')
 ```
 This means: go from pp to mf over 2 beats,
 then from mp to pp over 4 beats.
@@ -87,11 +87,11 @@ So the above is equivalent to
 ]
 ```
 
-By default, ```vol()``` generates linear segments.
+By default, ```sh_vol()``` generates linear segments.
 You can also use exponential curves:
 
 ```python
-vol('exp3.0 pp 2/4 mf linear 4/4 pp')
+sh_vol('exp3.0 pp 2/4 mf linear 4/4 pp')
 ```
 is equivalent to
 ```python
@@ -105,7 +105,7 @@ is equivalent to
 
 You can create a PFT to accent (or attenuate) notes at particular times as follow:
 ```python
-accents('f 3/4 mf 1/4')
+sh_accents('f 3/4 mf 1/4')
 ```
 This accents the downbeat of a 4/4 measure,
 and adds a smaller accent to the 4th beat.
@@ -119,7 +119,10 @@ It's equivalent to
 ]
 ```
 
-```accents()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```.
+```sh_accents()``` returns a PFT that you can apply to a score
+using ```vol_adjust_pft()```.
 
-Accents (like other volume adjustments) are multiplicative.
-A ```f``` accent multiplies the volume by 1.33; it doesn't set the volume to 1.33.
+The default mode is ```VOL_MULT```:
+a ```f``` accent multiplies the volume by 1.33;
+it doesn't set the volume to 1.33.
+You can also use ```VOL_ADD``` or ```VOL_SET```.

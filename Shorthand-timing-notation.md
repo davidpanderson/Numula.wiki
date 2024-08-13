@@ -10,7 +10,7 @@ For example:
 ```python
 from numula.notate_nuance import *
 
-tempo('60 8/4 80 4/4 60')
+sh_tempo('60 8/4 80 4/4 60')
 ```
 defines a tempo that varies linearly from 60 to 80 BPM (beats per minute) over 8 beats,
 then back to 60 over 4 beats.
@@ -18,22 +18,22 @@ This returns a PFT that you can apply to a score using ```tempo_adjust_pft()```:
 ```python
 ns = Score()
 ...
-pft = tempo('60 8/4 80 4/4 60')
+pft = sh_tempo('60 8/4 80 4/4 60')
 ns.tempo_adjust_pft(pft)
 ```
 
 A tempo function can have discontinuities:
 ```python
-tempo('60 8/4 80 90 4/4 60')
+sh_tempo('60 8/4 80 90 4/4 60')
 ```
 defines a tempo that varies linearly from 60 to 80 BPM over 8 beats,
 then from 90 to 60 over 4 beats.
 Unlike volume, closure is irrelevant.
 
-By default, ```tempo()``` uses linear segments.
+By default, ```sh_tempo()``` uses linear segments.
 You can also use [exponential curves](Piecewise-functions-of-time#exponential-primitives):
 ```python
-tempo('exp3.0 60 8/4 80 linear 4/4 60'
+sh_tempo('exp3.0 60 8/4 80 linear 4/4 60'
 ```
 specifies a exponential with curvature 3, followed by a linear change.
 
@@ -41,7 +41,7 @@ specifies a exponential with curvature 3, followed by a linear change.
 
 You can add pauses (Dirac deltas in the PFT):
 ```python
-tempo('60 8/4 80 .03p 4/4 60')
+sh_tempo('60 8/4 80 .03p 4/4 60')
 ```
 The ```.03p``` adds a pause of .03 seconds at the 8-beat mark.
 The pause goes before notes that start then.
@@ -56,7 +56,7 @@ with no continuous changes (i.e. a constant tempo of 60).
 This can be notated compactly as follows:
 
 ```python
-tempo('.2p 4/4 . . p.1 .')
+sh_tempo('.2p 4/4 . . p.1 .')
 ```
 
 This defines a PFT consisting of a .2-second pause,
@@ -69,7 +69,7 @@ this is called an 'agogic accent'.
 Numula lets you notate such shifts as follows:
 
 ```python
-s = shift('.2 2/4 .1 2/4')
+s = sh_shift('.2 2/4 .1 2/4')
 ns.time_shift_pft(s, pred=lambda n: 'melody' in n.tags)
 ```
 This specifies a pattern in which the note on the downbeat is delayed by .2 sec
