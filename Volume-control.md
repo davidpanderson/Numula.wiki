@@ -7,27 +7,32 @@ from numula.vol_names import *
 In Numula, the volume (loudness) of a note is represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
-Initially, the volume of all notes is 0.5.
 
 There are three "modes" of volume adjustment.
-In each case there is an adjustment factor X, which may vary continuously over time.
+In each case there is an adjustment factor X,
+which may vary continuously over time.
 
 ```VOL_MULT```: the note volume is multiplied by X,
-which typically is in 0..2 (mapping the original volume .5 to the full range 0..1).
+which typically is in [0, 2].
+This the default volume 0.5 to the full range [0, 1].
 Adjustments that use this mode can be applied in any order.
 
-```VOL_ADD```: X (typically around .1 or .2) is added to the note volume.
+```VOL_ADD```: X (typically around .1 or .2, can be negative)
+is added to the note volume.
 This is useful for bringing out melody notes when the overall volume is low.
 This can be combined with multiplicative adjustment, but the order matters.
 
-```VOL_SET```: the note volume is set to X (which is in 0..1).
+```VOL_SET```: the note volume is set to X/2.  X is in [0, 2].
+(The division by 2 means that you use the same scale as for ```VOL_MULT```).
 
-
-Adjustments can result in levels > 1;
+Multiple adjustments can result in levels > 1;
 if this happens you get a warning message
 and the volume is capped at 1.
 
-These constants can be used as multiplicative factors; you can change them if you like (see below).
+The default volume of a note is 0.5.
+The following constants are intended for use as multiplicative factors;
+they map the default value to the full 0..1 range.
+You can change them if you like (see below).
 
 ```python
 pppp    = .05
@@ -62,10 +67,12 @@ ffff    = 1.99
 ```
 Volume control typically involves multiple "layers" of adjustment:
 
-* The first layer maps note volumes from their initial value of .5
-to the (0 .. 1) range.
+* The first layer does long-term volume change,
+mapping note volumes from their initial value of .5
+to the [0, 1] range.
 
-* Subsequent layers adjust the volume.
+* Subsequent layers adjust the volume on shorter time scales,
+either by multiplication or addition.
 For example, a multiplicative adjustment by
 ```mf``` adds a slight accent and ```mp``` a slight attenuation,
 regardless of the note's current volume.
@@ -74,7 +81,7 @@ regardless of the note's current volume.
 ## Varying volume over time
 
 You can adjust the volume of some or all notes in a ```Score``` using a PFT.
-The value of the PFT is a the factor X as described above.
+The value of the PFT is the factor X as described above.
 The PFT segments are typically ```Linear``` or ```ExpCurve```.
 An additional PFT primitive is available:
 
@@ -144,14 +151,15 @@ takes a ```Note``` argument and returns an adjustment factor.
 
 ### Example: metric emphasis
 
-The following emphasizes the strong beats of 4/4 measures:
+The following de-emphasizes the weak beats of 4/4 measures:
 
 ```python
 ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
 ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
 ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ```
-## Scaling volume
+
+## Globally scaling volume
 
 ```python
 ns.vol_scale(v0, v1)
@@ -159,24 +167,28 @@ ns.vol_scale(v0, v1)
 ```
 Linearly scale the volume of all notes so that
 [0, 1] is mapped to [v0, v1].
+This can be useful if your synthesizer has a limited
+range of useful velocities.
 
-## Setting (rather than adjusting) volume
+## Other adjustment modes
 
-The mechanisms described above all involve multiplicative adjustments,
-making it possible to freely layer adjustments.
-However, in some cases you might want to explicitly set note volumes.
-To allow this, the functions ```vol_adjust_pft()```, ```vol_adjust()``` and ```vol_adjust_func()```
-take an optional boolean ```vol_set``` parameter.
-If ```True```, the adjustment value (of the PFT, argument, or function value respectively)
-is assigned to the note volume
-(after dividing by two to map the 0..2 range to 0..1).
+The examples above use the ```VOL_MULT``` mode:
+volumes are multiplied by a scale factor in [0, 2].
 
-If the adjustment value is negative, the note volume is not changed.
-This lets you define PFTs that set note volumes during some time periods,
-and leave other notes unchanged.
+You can also use two other modes:
 
-Setting note volumes in this way is typically (but not necessarily)
-done after multiplicative changes.
+```VOL_ADD```: the adjustment factor is added to note volumes.
+This can be used to to emphasize or de-emphasize individual notes.
+You might find it more useful that ```VOL_MULT``` at low volume levels,
+where the effects of multiplication may be hard to hear.
+The offsets are typically small (.05 - 0.2 or so).
+
+```VOL_SET```: the adjustment factor is divided by two
+(so that you can use the same ```pppp``` - ```ffff``` range
+as ```VOL_MULT``` and assigned to the note volume.
+If the adjustment factor is negative, the note volume is not changed;
+this lets you define PFTs that set note volumes during some time periods
+and not others.
 
 ## Random volume perturbation
 
@@ -187,9 +199,12 @@ ns.v_random_normal(stddev, max_sigma, pred=None):
 
 These functions scale the volumes of selected notes by a random amount.
 For ```v_random_uniform()```, the scale factor is chosen from a uniform distribution between ```min``` and ```max```.
-For ```v_random_normal()```, the scale factor is chosen from a normal distribution with mean one
+For ```v_random_normal()```,
+the scale factor is chosen from a normal distribution with mean one
 and the given standard deviation.
 Factors with sigma > max_sigma are not used.
+
+You might find this useful for adding human-like imperfection.
 
 ## Redefining volume constants
 
