@@ -6,11 +6,11 @@ This shorthand is implemented in a function ```sh_pedal()```:
 ```python
 from numula.notate_nuance import *
 
-sh_pedal(string, mdur=None, pedal_type=pedal_sustain);
+sh_pedal(string, mdur=None, pedal_type=PEDAL_SUSTAIN);
 ```
 ```mdur```: measure duration, for [timing correctness checking](Shorthand-notations#measure-number-checking).
 
-```pedal_type```: sustain, sostenuto, soft
+```pedal_type```: ```PEDAL_SUSTAIN```, ```PEDAL_SOSTENUTO```, or ```PEDAL_SOFT```.
 
 For example,
 ```python
@@ -23,7 +23,8 @@ off for 1 beat, on for half a beat, momentarily lifted,
 on for 1 beat, then off for 4 beats.
 (You can omit the 2nd '+' if you want).
 
-You can apply this PFT as a virtual sustain pedal using
+You can apply this PFT as a
+[virtual sustain pedal](Pedal-control#virtual-sustain-pedal) using
 ```python
 ns.vsustain_pft(pft, t0=0, pred=None)
 ```

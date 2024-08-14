@@ -45,7 +45,7 @@ ns.insert_pedal(pedal)
 
 In addition, Numula provides a "virtual sustain pedal" feature
 that is like the MIDI sustain pedal except that affects only a subset of notes.
-For example, you can pedal the LH but not the RH.
+For example, the pedal can apply to the LH but not the RH.
 
 To use a virtual sustain pedal:
 
