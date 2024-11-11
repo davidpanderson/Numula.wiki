@@ -17,6 +17,8 @@ Once the server is running,
 you can play a `Score` using:
 
 ```python
+import numula.pianoteq as pianoteq
+
 pianoteq.play_score(ns, preset=None)
 ```
 If ```preset``` is present, it specifies a Pianoteq [preset](https://github.com/davidpanderson/Numula/blob/main/pianoteq_presets.txt)
@@ -30,8 +32,6 @@ If you want to hang onto this, rename it.
 ### Play a MIDI file in a new Pianoteq instance
 
 ```python
-import numula.pianoteq
-
 pianoteq.play_midi_file(filename, preset=None)
 ```
 
@@ -63,8 +63,6 @@ bass to the left and treble to the right.
 Numula provides an API for controlling a Pianoteq server
 programmatically using network RPCs:
 ```
-import numula.pianoteq as pianoteq
-
 pianoteq.loadMidiFile(filename)
 pianoteq.midiPlay()
 pianoteq.midiSeek(seconds)
