@@ -10,18 +10,18 @@ Numula can be used in several ways:
 (known as [virtual performance](http://continuum-hypothesis.com/prep_perf.php)).
 You can specify the scores using a powerful textual notation.
 * To add nuance to existing MIDI files.
-* To create algorithmic composition.
+* To create algorithmic compositions.
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
-Numula has additional features that let you process the resulting .WAV files,
+Numula has features that let you process the resulting .WAV files,
 positioning and moving voices independently in the stereo soundfield.
 
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
-but not (for example) the attack type or variation within a note.
-It doesn't currently handle multiple instruments or MIDI channels;
-if you want this, let me know.
+but not (for example) the attack parameters or variation within a note.
+It doesn't currently handle multiple instruments or MIDI channels
+(if you want this, let me know).
 
 Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
 * Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
@@ -35,7 +35,7 @@ Examples (piano pieces rendered with Numula, using Pianoteq to generate the audi
 
 With Numula, you can:
 
-* Define fluctuations in tempo and dynamics using linear and exponential primitives.
+* Define variations in tempo and dynamics using linear and exponential primitives.
 * Insert pauses and shift notes forward or backwards in time.
 * Emphasize and de-emphasize notes.
 * Vary articulation.
@@ -46,10 +46,12 @@ With Numula, you can:
 Each adjustment can affect all notes
 or subsets of notes selected on the basis of time, pitch,
 chord position, offset within a measure,
-or "tags" that you can associate with notes - e.g. to accentuate a particular fugue voice,
-or to define right-hand rubato.
+or "tags" that you can associate with notes.
+For example, you can accentuate a particular fugue voice,
+or to define a rubato that's applied only to the right hand.
 
-The adjustments are specified separately from the score (analogous to CSS and HTML).
+The adjustments are specified separately from the score
+(analogous to CSS and HTML).
 They can be expressed either in Python or in a compact textual shorthand.
 Numula's nuance features are based on a model called
 [MNS](http://continuum-hypothesis.com/nuance_mns.php).
@@ -66,14 +68,8 @@ but you can also generate MIDI files and play them by other means.
 
 ## Installing Numula
 
-To install Numula:
-
-```
-pip3 install numula
-```
-
-Alternatively you can clone this repository.
-This will create this directory structure:
+Clone this repository.
+This will create a directory structure:
 ```
 numula/
    numula/
@@ -89,22 +85,31 @@ numula/
       (tests programs)
       test.py etc.
 ```
-To run the programs in ```examples``` and ```test```,
-you need to connect them to the modules in ```numula``` and ```comp```.
+To run the programs in ```examples/``` and ```test/```,
+you need to connect them to the modules in ```numula/``` and ```comp/```.
 There are two ways to do this:
 
-* Make a symbolic link ```examples/numula```  pointing to the ```numula/numula```  directory,
- and a link ```examples/comp``` pointing to ```numula/comp```.
+* Make a symbolic link ```examples/numula```  pointing to ```numula/numula/```,
+ and a link ```examples/comp``` pointing to ```numula/comp/```.
  Do this in ```test``` as well.
  Note: on Windows you need to create a 'junction' in a command (cmd) window using
 ```
 mklink /J
 ```
-A shortcut doesn't cut it.
-* Add ```comp``` and the (inner) ```numula``` directory to your PYTHONPATH environment variable.
+A shortcut doesn't suffice.
+
+* Add ```/.../numula/comp/``` and ```/.../numula/numula/``` to your PYTHONPATH environment variable.
 
 There may be an easier to organize Python code into directories;
 I don't know what it is.
+
+There is also a Numula package on PyPi, which you can install with
+
+```
+pip3 install numula
+```
+
+This is an old version, and I don't maintain the package.
 
 ## Bugs and feature requests
 
