@@ -1,34 +1,49 @@
 If you have [Pianoteq](https://www.modartt.com/) installed,
-you can access it from Numula.
+you can use it to play Numula scores.
 
-On Windows and Mac, Numula looks for the Pianoteq executable
-where the installer puts it by default.
-On Linux, it looks for it in the current directory.
-It looks for version 8, then version 7.
+Numula looks for Pianoteq version 8, then version 7.
+On Windows and Mac, it looks for the Pianoteq executables
+where the installer puts them by default.
+On Linux, it looks in the current directory.
 
-## Playing a MIDI file
+The easiest way to use Pianoteq is to run it as a server.
+This way playing scores starts faster,
+and you won't end up with multiple Pianoteq windows.
 
-```python
-import numula.pianoteq as pianoteq
+To start Pianoteq as a server, run the program
+`examples/pianoteq_server.py`.
 
-pianoteq.play(midi_filename, preset=None)
-```
-
-plays the given MIDI file.
-If ```preset``` is present, it specifies a Pianoteq [preset](https://github.com/davidpanderson/Numula/blob/main/pianoteq_presets.txt)
- (e.g., "NY Steinway Model D").
-
-## Playing a Score
-
-You can also play a ```Score``` directly:
+Once the server is running,
+you can play a `Score` using:
 
 ```python
 pianoteq.play_score(ns, preset=None)
 ```
+If ```preset``` is present, it specifies a Pianoteq [preset](https://github.com/davidpanderson/Numula/blob/main/pianoteq_presets.txt)
+ (e.g., "NY Steinway Model D").
 
-This writes the Score to a temp MIDI file, then plays it.
+Note: this creates a file `data/temp.midi`.
+If you want to hang onto this, rename it.
 
-## Rendering to a .WAV file
+## Other interfaces
+
+### Play a MIDI file in a new Pianoteq instance
+
+```python
+import numula.pianoteq
+
+pianoteq.play_midi_file(filename, preset=None)
+```
+
+plays the given MIDI file in a new Pianoteq instance.
+
+### Play a Score in a new Pianoteq instance
+
+```python
+pianoteq.play_score_aux(ns, preset=None)
+```
+
+## Render a MIDI file  to a .WAV file
 
 To render a MIDI file to a .WAV file:
 
@@ -45,21 +60,15 @@ bass to the left and treble to the right.
 
 ## Controlling Pianoteq via RPC
 
-Starting with version 7.5, Pianoteq can be controlled programmatically
-using network RPCs.
-Numula provides a Python API for this.
-Do the following to run Pianoteq as a server:
-```python
-import pianoteq_rpc
-pianoteq_rpc.start_server()
+Numula provides an API for controlling a Pianoteq server
+programmatically using network RPCs:
 ```
-You can then do:
-```
-pianoteq_rpc.loadMidiFile(filename)
-pianoteq_rpc.midiPlay()
-pianoteq_rpc.midiSeek(seconds)
-pianotrq_rpc.midiStop()
-```
+import numula.pianoteq as pianoteq
 
-This has the advantage that when you're working on a piece,
-you don't have to repeatedly close Pianoteq windows.
+pianoteq.loadMidiFile(filename)
+pianoteq.midiPlay()
+pianoteq.midiSeek(seconds)
+pianoteq.midiStop()
+pianoteq.midiPause()
+pianoteq.LoadPreset(name)
+```
