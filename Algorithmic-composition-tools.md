@@ -1,52 +1,60 @@
 ## Pitch sets
 
-A 'pitch set' is a set of pitches that's invariant
+A 'pitch set' is a set of pitches
+(i.e. MIDI pitch numbers) that's invariant
 under shifting by an octave.
 Examples include scales and chords.
-This is implemented by two classes.
-Class ```PitchOffs``` represents a set of pitch offsets (0.11)
-and an optional set of 'weights'.
-```
-p = PitchOffs(offsets, weights=None)
-```
-For example,
-```
-maj_triad = PitchOffs([0, 4, 7])
-```
-represents a major triad.
 
-Class ```PitchSet``` represents
-the set of pitches of the form
+Class ```PitchSet``` represents a pitch set.
+Its constructor is:
 ```
-root + offset + n*12
+PitchSet(
+    pitch_offsets: list[int],
+    root: int,
+    probs: list[float] = None
+)
 ```
-where ```offset``` is an element of a given ```PitchOffs``` object
-and ```n``` is an integer.
+`pitch_offsets` is a list of pitch offsets (0..11).
+For example, the offsets for a major scale are `[0,2,4,5,7,9,11]`.
 
-For example:
-```
-c_maj_triad = PitchSet(maj_triad, 60)
-```
-is the set of all pitches that are part of a C major triad.
+`root` is a pitch corresponding to offset 0.
+
+`probs` is a list of relative probabilities
+of choosing each of the pitch offsets
+in the random note selections described below.
+If not specified, weights are identical.
 
 ```
-PitchSet.rnd_uniform(lo, hi)
+PitchSet.rnd_uniform(self, lo: int, hi: int)
 ```
 returns a pitch in the given set
-between ```lo``` and ```hi``` inclusive
-(or -1 if there are none).
-The note is chosen randomly from this set,
-with probabilities proportional to the ```weight``` values
-of the underlying ```PitchOffs``` object.
+between `lo` and `hi` inclusive, or -1 if there are none.
+The pitch is chosen randomly,
+with probabilities proportional to the `probs` values.
 
 ```
-PitchSet.next_above(p)
+PitchSet.rnd_normal(mean: float, stddev: float, maxsigma: float)
 ```
-returns the lowest pitch in the set that is greater than ```p```
-(or -1 if there is none).
+return a random pitch in the given set from a distribution
+with the given mean and stddev,
+truncated to the given max stddev,
+with probabilities proportional to the `probs` values.
 
 ```
-PitchSet.next_below(p)
+PitchSet.gt(p: int, index: int = -1)
 ```
-returns the lowest pitch in the set that is less than ```p```
-(or -1 if there is none).
+returns the lowest pitch in the set that is greater than `p`
+and has the given offset index (if it is specified).
+Return -1 if there is none.
+```
+PitchSet.ge(p: int, index: int = -1)
+```
+Same, but greater than or equal.
+```
+PitchSet.lt(p: int, index: int = -1)
+```
+Same, but less than.
+```
+PitchSet.le(p: int, index: int = -1)
+```
+Same, but less than or equal.
