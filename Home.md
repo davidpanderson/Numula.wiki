@@ -58,10 +58,11 @@ Numula's nuance features are based on a model called
 
 ## Prerequisites
 
-Install Python 3 if you don't already have it.
-Features involving random numbers require numpy:
+Install Python 3.10+ if you don't already have it.
+Install a couple of modules:
 ```
-pip3 install numpy
+pip install requests
+pip install numpy
 ```
 Many of the examples assume you have Pianoteq,
 but you can also generate MIDI files and play them by other means.
@@ -106,7 +107,7 @@ I don't know what it is.
 There is also a Numula package on PyPi, which you can install with
 
 ```
-pip3 install numula
+pip install numula
 ```
 
 This is an old version, and I don't maintain the package.
