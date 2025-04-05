@@ -47,5 +47,5 @@ I divided the piece into sections to avoid duplicate text.
 
 * Almost everything (score and nuance) are encoded using shorthand notations; in fact I developed these notations to make it feasible to do this piece.
 
-* The nuance specifications are structured as described [here](wiki/Numula-tips).
+* The nuance specifications are structured as described [here](/wiki/Numula-tips).
 
