@@ -10,7 +10,7 @@ Numula can be used in several ways:
 (known as [virtual performance](http://continuum-hypothesis.com/prep_perf.php)).
 You can specify the scores using a powerful textual notation.
 * To add nuance to existing MIDI files.
-* To create algorithmic compositions.
+* To create compositions that are partly or entirely algorithmic.
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
