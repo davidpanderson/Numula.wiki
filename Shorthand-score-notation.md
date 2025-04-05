@@ -1,4 +1,5 @@
-The `notate_score` module lets you specify notes and chords in a compact textual format.
+The `notate_score` module lets you specify notes and chords
+in a compact textual format.
 ```python
 from numula.notate_score import *
 ```
@@ -14,9 +15,9 @@ with all the notes optionally tagged.
 
 For example,
 ```python
-sh_score('1/4 c d e')
+sh_score('1/4 c5 d e')
 ```
-returns a `Score` object consisting of quarter-note (middle) C, D and E.
+returns a `Score` object consisting of quarter-note middle C, D and E.
 
 The notation is designed for sequential notes and chords.
 For pieces with multiple parallel parts,
@@ -33,7 +34,8 @@ Sets the "current duration" to the given fraction of a 4/4 measure.
 I.e. 1/4 is a quarter note.
 In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
-You can change the sounding time later using [articulation functions](https://github.com/davidpanderson/Numula/wiki/Nuance.py#articulation).
+You can change the sounding time later using
+[articulation functions](wiki/Nuance.py#articulation).
 
 Suppose there's a repeating rhythmic pattern - say, dotted eighth and sixteenth.
 You could notate this as

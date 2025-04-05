@@ -1,9 +1,11 @@
-Describing a substantial piece of music - the score and the nuance - can involve lots of information.
+Describing a substantial piece of music - the score and the nuance -
+can involve lots of information.
 Numula lets you represent this information as Python
 function calls and data structure declarations,
 but this can involve huge amounts of typing.
 
-To reduce typing, Numula lets you encode the same information in several "shorthand" notations -
+To reduce typing, Numula lets you encode the same information in several
+"shorthand" notations -
 character strings that are parsed and converted to data structures.
 
 For example, instead of
@@ -17,7 +19,8 @@ you can write
 ```python
 ns = sh_score('c d 1/2 e')
 ```
-These produce identical `Score` objects: quarter note C5 and D5, followed by half note E5.
+These produce identical `Score` objects:
+quarter note C5 and D5, followed by half note E5.
 
 Numula provides shorthand notations for:
 
@@ -186,7 +189,8 @@ Traceback (most recent call last):
     raise Exception('unmatched *')
 Exception: unmatched *
 ```
-The first line shows the token where the error happened (in red, not shown here),
+The first line shows the token where the error happened
+(in red, not shown here)
 and 5 tokens on either side.
 This is hopefully sufficient for locating it in the notation string.
 The stack trace shows where the error happened in the code.

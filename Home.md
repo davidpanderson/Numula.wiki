@@ -58,11 +58,12 @@ Numula's nuance features are based on a model called
 
 ## Prerequisites
 
-Install Python 3.10+ if you don't already have it.
+Install Python 3.10 or later.
 Install a couple of modules:
 ```
 pip install requests
 pip install numpy
+pip install scipy
 ```
 Many of the examples assume you have Pianoteq,
 but you can also generate MIDI files and play them by other means.
@@ -93,7 +94,7 @@ There is also a Numula package on PyPi, which you can install with
 pip install numula
 ```
 
-This is an old version, and I don't maintain the package.
+But don't do this; it's an old version, and I don't maintain the package.
 
 ## Bugs and feature requests
 
