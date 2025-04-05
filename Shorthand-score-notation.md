@@ -35,7 +35,7 @@ I.e. 1/4 is a quarter note.
 In this context, "duration" is both the sounding time of the note
 and the interval to the next note.
 You can change the sounding time later using
-[articulation functions](wiki/Timing-control).
+[articulation functions](Timing-control).
 
 Suppose there's a repeating rhythmic pattern - say, dotted eighth and sixteenth.
 You could notate this as
