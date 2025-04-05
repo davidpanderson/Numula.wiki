@@ -9,9 +9,9 @@ vol('p 1/2 f 1/2 p')
 ```
 in which the parameters are
 
-* volume levels ```p``` and ```f```,
+* volume levels `p` and `f`,
 which are shorthand for floating-point numbers, namely .67 and 1.33.
-* ```1/2```, specifying the durations of the cresc. and dim.
+* `1/2`, specifying the durations of the cresc. and dim.
 
 The process of adjusting a parameter, and hearing the result,
 involves the following cycle:
@@ -55,7 +55,7 @@ To declare an adjustable variable:
 var('v1', VOL, .2)
 )
 ```
-This declares a variable ```v1``` that represents a volume
+This declares a variable `v1` that represents a volume
 multiplier, typically in the range 0 ... 2.
 The name must be legal Python;
 i.e. it must include only alpha, numeric, and _ characters,
@@ -72,8 +72,8 @@ IPA supports several variable types:
 | IP_DT_SEC | float | real time interval | .01 | -1..1 |
 | BOOL | boolean | - | - |
 
-The program must define a function ```main()```
-that returns a Nebula ```Score``` object.
+The program must define a function `main()`
+that returns a Nebula `Score` object.
 
 The program should do other things - such as playing the score -
 only if invoked as a script:
@@ -120,9 +120,9 @@ if __name__ == '__main__':
     numula.pianoteq.play(fname)
 ```
 
-In this example, ```v1``` and ```v2``` are "tagged"
-with the boolean variable ```pvol```.
-If ```pvol``` is false, ```v1``` and ```v2``` are hidden
+In this example, `v1` and `v2` are "tagged"
+with the boolean variable `pvol`.
+If `pvol` is false, `v1` and `v2` are hidden
 in the DIPA interface.
 
 You can run this program directly:
@@ -135,7 +135,7 @@ If you've edited the parameters and saved the values
 
 ## Adjusting parameters
 
-The program ```dipa.py``` lets you vary parameters
+The program `dipa.py` lets you vary parameters
 in an IPA-enabled program - and hear the result -
 with a streamlined interface as described above.
 To use it with the above example:
@@ -144,7 +144,7 @@ To use it with the above example:
 python numula/dipa.py test_ipa
 ```
 
-Note: on Windows, ```dipa.py``` doesn't work in IDLE,
+Note: on Windows, `dipa.py` doesn't work in IDLE,
 because of how IDLE handles keyboard input.
 Instead, you must run it from either cmd or PowerShell.
 (Tip: if you shift-right-click on a folder,
@@ -203,7 +203,7 @@ Show variable values, start time, and duration.
 ```
 :w
 ```
-Write variable values to a file named e.g. ```data/ipa_test.vars```.
+Write variable values to a file named e.g. `data/ipa_test.vars`.
 If this file exists when you run your program under IPA,
 variable values will be read from it.
 This lets you save your work.
@@ -222,13 +222,13 @@ It's easiest to focus on a few (maybe 10 to 20) parameters at a time.
 A strategy for doing this:
 
 * Name the nuance layers.
-For example, ```ltt``` could refer to the long-term tempo layer.
+For example, `ltt` could refer to the long-term tempo layer.
 * Name the sections.
-For example ```8x11``` could mean measures 8 through 11.
+For example `8x11` could mean measures 8 through 11.
 * Name adjustable variables in a systematic way:
-for example ```L_S_n``` where ```L``` is the layer name,
-```S``` is the section name,
-and ```n``` (1,2,...) identifies the particular variable.
+for example `L_S_n` where `L` is the layer name,
+`S` is the section name,
+and `n` (1,2,...) identifies the particular variable.
 
 When you're working on a particular layer/section combination,
 you might want to have DIPA show only the relevant variables.
@@ -247,9 +247,9 @@ Then use these as 'tags' for nuance variables:
 var('ltt_m8x11_1', TEMPO, 60, ['ltt', 'm8x11'])
 ```
 
-DIPA will show a variable only if all the tags are ```True```.
+DIPA will show a variable only if all the tags are `True`.
 So in this case you'll see the variable
-only if both ```ltt``` and ```m8x11``` are True.
+only if both `ltt` and `m8x11` are True.
 
 In addition, you may want to disable layers,
 e.g. so that you can concentrate on one layer in isolation.

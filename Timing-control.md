@@ -51,9 +51,9 @@ Use these in preference to the lower-level interfaces described here.
 
 ## Adjusting tempo with a PFT
 
-You can vary the tempo of some or all notes in a ```Score``` using a PFT.
+You can vary the tempo of some or all notes in a `Score` using a PFT.
 The value of the PFT is a multiplicative factor that can be thought of as beats per minute.
-The PFT segments are typically ```Linear``` or ```ExpCurve```.
+The PFT segments are typically `Linear` or `ExpCurve`.
 An additional PFT primitive is available:
 
 ```python
@@ -62,8 +62,8 @@ from numula.nuance import *
 Delta(dt, after=False)
 ```
 
-This inserts a pause of ```dt``` seconds at the current PFT time.
-If ```after``` is True, the pause occurs after notes that begin at this time.
+This inserts a pause of `dt` seconds at the current PFT time.
+If `after` is True, the pause occurs after notes that begin at this time.
 
 
 To adjust the tempo of a set of notes:
@@ -113,7 +113,7 @@ As an example, consider the following from Chopin's 1st Nocturne:
 [[images/chopin.png]]
 
 We can use Numula to play the 11 against 6 precisely, but that sounds robotic.
-Instead, we use ```tempo_adjust_pft()``` with normalize=True to speed up and then slow down the RH notes,
+Instead, we use `tempo_adjust_pft()` with normalize=True to speed up and then slow down the RH notes,
 and add some small pauses,
 while not changing the LH.
 The source code is [here](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py);
@@ -127,26 +127,26 @@ To add individual pauses:
 ns.pause_before(t, dt, connect=True)
 ```
 
-Add a pause of ```dt``` seconds before score time ```t```.
-In other words, add ```dt``` to the start time of notes at or after ```t```.
-If ```connect``` is true,
-earlier notes that end at or after ```t``` are elongated;
+Add a pause of `dt` seconds before score time `t`.
+In other words, add `dt` to the start time of notes at or after `t`.
+If `connect` is true,
+earlier notes that end at or after `t` are elongated;
 e.g. legato is preserved.
 
 ```python
 ns.pause_after(t, dt)
 ```
 
-Add a pause of ```dt``` seconds after score time ```t```.
+Add a pause of `dt` seconds after score time `t`.
 Notes that start at t are elongated.
 
 ```python
 ns.pause_before_list(ts, dts)
 ```
 
-```ts``` is a list of score times, and ```dts``` is a same-sized list of gap durations.
+`ts` is a list of score times, and `dts` is a same-sized list of gap durations.
 Insert gaps of those durations before those times.
-This is the same as a sequence of ```pause_before(... connect=False)``` calls,
+This is the same as a sequence of `pause_before(... connect=False)` calls,
 but it's more efficient because the score is traversed just once.
 
 ## Time shifts
@@ -157,7 +157,7 @@ usings:
 ```python
 ns.time_shift_pft(pft, pred)
 ```
-where ```pred``` is a selector function.
+where `pred` is a selector function.
 
 ## Rolled chords
 
@@ -165,11 +165,11 @@ where ```pred``` is a selector function.
 ns.roll(t, offsets, is_up=True, pred=None)
 ```
 
-```offsets``` is a list of time offsets.
-These offsets are added to the performance start times of selected notes that start at score time ```t```.
+`offsets` is a list of time offsets.
+These offsets are added to the performance start times of selected notes that start at score time `t`.
 Note durations are modified so that their end times remain the same.
 
-If ```is_up``` is true, offsets are applied from bottom pitch upwards;
+If `is_up` is true, offsets are applied from bottom pitch upwards;
 otherwise from top pitch downward.
 
 You can use the NumPy linspace() function to generate evenly-spaced lists, e.g.
@@ -182,7 +182,7 @@ ns.roll(t, np.linspace(-.5, .1, 6))
 does a roll with 6 offsets ranging from -.5 to .1.
 
 Rolling a chord may cause it to collide with adjacent notes.
-You can prevent this with ```pause_before()``` or ```pause_after()```.
+You can prevent this with `pause_before()` or `pause_after()`.
 
 ## General timing functions
 
@@ -190,7 +190,7 @@ You can prevent this with ```pause_before()``` or ```pause_after()```.
 ns.t_adjust_list(offsets, selector)
 ```
 
-```offsets``` is a list of time offsets (seconds).
+`offsets` is a list of time offsets (seconds).
 They are added to the start times of notes satisfying the selector, in time order.
 
 ```python
@@ -215,8 +215,8 @@ ns.t_random_uniform(min, max, pred=None):
 ns.t_random_normal(stddev, max_sigma=2, pred=None):
 ```
 These functions change the start time of selected notes by a random amount; the end time is not changed.
-For ```t_random_uniform()```, the offset is chosen from a uniform distribution between ```min``` and ```max```.
-For ```t_random_normal()```, the offset is chosen from a normal distribution with mean zero
+For `t_random_uniform()`, the offset is chosen from a uniform distribution between `min` and `max`.
+For `t_random_normal()`, the offset is chosen from a normal distribution with mean zero
 and the given standard deviation.  Offsets with sigma > max_sigma are not used.
 
 ## Articulation
@@ -236,8 +236,8 @@ ns.perf_dur_abs(dur, selector)
 ns.perf_dur_rel(factor, selector)
 ```
 
-```perf_dur_abs()``` sets the duration of the selected notes to the given value;
-```pref_dur_rel()``` multiplies the duration by the given factor.
+`perf_dur_abs()` sets the duration of the selected notes to the given value;
+`pref_dur_rel()` multiplies the duration by the given factor.
 
 ### Adjusting the durations of selected notes by a function
 
@@ -256,10 +256,10 @@ You can adjust the articulation of a set of notes using a PFT.
 ns.perf_dur_pft(pft, t0, selector=None, rel=True)
 ```
 
-* ```pft``` is a PFT that describes time-varying articulation according to ```rel```
-* ```t0```: the score time when the adjustment begins
-* ```selector```: an optional selector
-* ```rel```: if True, the duration of a note at time T is multiplied
+* `pft` is a PFT that describes time-varying articulation according to `rel`
+* `t0`: the score time when the adjustment begins
+* `selector`: an optional selector
+* `rel`: if True, the duration of a note at time T is multiplied
   by the value of the PFT at T.
   If False, the duration is set to the value of the PFT.
 
@@ -285,8 +285,8 @@ ns.score_dur_abs(dur, selector)
 ns.score_dur_rel(factor, selector)
 ```
 
-```score_dur_abs()``` sets the duration of the selected notes to the given value;
-```score_dur_rel()``` multiplies the duration by the given factor.
+`score_dur_abs()` sets the duration of the selected notes to the given value;
+`score_dur_rel()` multiplies the duration by the given factor.
 
 ```python
 ns.score_dur_func(func, selector)
@@ -309,5 +309,5 @@ i.e. it leaves a small gap until the next note.
 ns.dur_pattern(dur_array, t0, t1)
 ```
 sets the duration of notes with score times in [t0, t1)
-to the values in ```dur_array```,
+to the values in `dur_array`,
 cycling through these values indefinitely.

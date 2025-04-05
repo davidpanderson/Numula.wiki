@@ -1,16 +1,16 @@
 Numula provides a shorthand notation for describing pedal changes over time.
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and comments](Shorthand-notations).
-This shorthand is implemented in a function ```sh_pedal()```:
+This shorthand is implemented in a function `sh_pedal()`:
 
 ```python
 from numula.notate_nuance import *
 
 sh_pedal(string, mdur=None, pedal_type=PEDAL_SUSTAIN);
 ```
-```mdur```: measure duration, for [timing correctness checking](Shorthand-notations#measure-number-checking).
+`mdur`: measure duration, for [timing correctness checking](Shorthand-notations#measure-number-checking).
 
-```pedal_type```: ```PEDAL_SUSTAIN```, ```PEDAL_SOSTENUTO```, or ```PEDAL_SOFT```.
+`pedal_type`: `PEDAL_SUSTAIN`, `PEDAL_SOSTENUTO`, or `PEDAL_SOFT`.
 
 For example,
 ```python

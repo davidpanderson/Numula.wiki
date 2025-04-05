@@ -1,4 +1,4 @@
-The ```notate_score``` module lets you specify notes and chords in a compact textual format.
+The `notate_score` module lets you specify notes and chords in a compact textual format.
 ```python
 from numula.notate_score import *
 ```
@@ -9,14 +9,14 @@ As with Numula's other shorthand notations, you can use
 ```python
 sh_score(string, tags=None)
 ```
-returns a ```Score``` specified by the given string,
+returns a `Score` specified by the given string,
 with all the notes optionally tagged.
 
 For example,
 ```python
 sh_score('1/4 c d e')
 ```
-returns a ```Score``` object consisting of quarter-note (middle) C, D and E.
+returns a `Score` object consisting of quarter-note (middle) C, D and E.
 
 The notation is designed for sequential notes and chords.
 For pieces with multiple parallel parts,
@@ -46,7 +46,7 @@ Instead, you can do
 ```
 <3/16 1/16> a b c d
 ```
-The ```<>``` construct repeats the given duration sequence until
+The `<...>` construct repeats the given duration sequence until
 another duration is given.
 
 More generally, you can use a Python iterator to generate
@@ -55,7 +55,7 @@ a sequence of durations:
 dur_iter = iter([1/4, 2/4, 1/4])
 ns = sh_score('<durs> a b c <durs> f e d 1/4 c', durs=dur_iter)
 ```
-The string within ```<>``` is the name of a keyword argument passed to ```sh_score()```.
+The string within `<>` is the name of a keyword argument passed to `sh_score()`.
 If you use an iterator multiple times (as in this example) it will start from the beginning each time.
 Going past the end of an iterator will raise an exception.
 
@@ -163,9 +163,9 @@ The additional notes don't change the "current pitch".
 +p ... -p
 ```
 
-A "virtual sustain pedal" will be applied to the notes between ```+p``` and ```-p```.
-They will continue to sound (at least) until the time of the ```-p```.
-This applies only to notes in this ```sh_score()``` call.
+A "virtual sustain pedal" will be applied to the notes between `+p` and `-p`.
+They will continue to sound (at least) until the time of the `-p`.
+This applies only to notes in this `sh_score()` call.
 The construct cannot be nested.
 
 # Entering long scores
@@ -174,18 +174,18 @@ Entering long scores can be tedious and error-prone.
 Some tips:
 
 * Break the piece up vertically in a systematic way,
-and encode each part in a different ```sh_score()``` call.
+and encode each part in a different `sh_score()` call.
 For a piano piece this might be the left and right hands.
 If there's a little non-sequential stuff,
-use ```_``` (move backward in time) to represent it.
+use `_` (move backward in time) to represent it.
 If there's a lot (e.g. multiple fugue voices per hand)
-use multiple ```sh_score()``` calls.
+use multiple `sh_score()` calls.
 
-* Use frequent comments marking the measures, e.g. ```|100``` for measure 100.
+* Use frequent comments marking the measures, e.g. `|100` for measure 100.
 This will make it easier to find problem notes.
 
 * Break the piece up horizontally into sections,
-with each section in different ```sh_score()``` calls.
+with each section in different `sh_score()` calls.
 This is especially useful if there are repeats.
 
 * As you enter the notes in each section,

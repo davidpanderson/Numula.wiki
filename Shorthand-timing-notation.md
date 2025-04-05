@@ -14,7 +14,7 @@ sh_tempo('60 8/4 80 4/4 60')
 ```
 defines a tempo that varies linearly from 60 to 80 BPM (beats per minute) over 8 beats,
 then back to 60 over 4 beats.
-This returns a PFT that you can apply to a score using ```tempo_adjust_pft()```:
+This returns a PFT that you can apply to a score using `tempo_adjust_pft()`:
 ```python
 ns = Score()
 ...
@@ -31,7 +31,7 @@ defines a tempo that varies linearly from 60 to 80 BPM over 8 beats,
 then from 90 to 60 over 4 beats.
 Unlike volume, closure is irrelevant.
 
-By default, ```sh_tempo()``` uses linear segments.
+By default, `sh_tempo()` uses linear segments.
 You can also use [exponential curves](Piecewise-functions-of-time#exponential-primitives):
 ```python
 sh_tempo('exp3.0 60 8/4 80 linear 4/4 60'
@@ -45,12 +45,12 @@ You can add pauses
 ```python
 sh_tempo('60 8/4 80 .03p 4/4 60')
 ```
-The ```.03p``` adds a pause of .03 seconds at the 8-beat mark.
+The `.03p` adds a pause of .03 seconds at the 8-beat mark.
 The pause goes before notes that start then.
-To put the pause after these notes, use ```p.03```.
+To put the pause after these notes, use `p.03`.
 
 You can have pauses both before and after the beat;
-this is denoted ```.02p.03```.
+this is denoted `.02p.03`.
 
 A tempo PFT may contain a mixture of continuous changes and pauses.
 It may be convenient to put all the pauses in a separate PFT,

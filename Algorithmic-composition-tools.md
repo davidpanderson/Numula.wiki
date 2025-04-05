@@ -5,7 +5,7 @@ A 'pitch set' is a set of pitches
 under shifting by an octave.
 Examples include scales and chords.
 
-Class ```PitchSet``` represents a pitch set.
+Class `PitchSet` represents a pitch set.
 Its constructor is:
 ```
 PitchSet(

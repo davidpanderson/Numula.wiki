@@ -12,18 +12,18 @@ There are three "modes" of volume adjustment.
 In each case there is an adjustment factor X,
 which may vary continuously over time.
 
-```VOL_MULT```: the note volume is multiplied by X,
+`VOL_MULT`: the note volume is multiplied by X,
 which typically is in [0, 2].
 This the default volume 0.5 to the full range [0, 1].
 Adjustments that use this mode can be applied in any order.
 
-```VOL_ADD```: X (typically around .1 or .2, can be negative)
+`VOL_ADD`: X (typically around .1 or .2, can be negative)
 is added to the note volume.
 This is useful for bringing out melody notes when the overall volume is low.
 This can be combined with multiplicative adjustment, but the order matters.
 
-```VOL_SET```: the note volume is set to X/2.  X is in [0, 2].
-(The division by 2 means that you use the same scale as for ```VOL_MULT```).
+`VOL_SET`: the note volume is set to X/2.  X is in [0, 2].
+(The division by 2 means that you use the same scale as for `VOL_MULT`).
 
 Multiple adjustments can result in levels > 1;
 if this happens you get a warning message
@@ -74,15 +74,15 @@ to the [0, 1] range.
 * Subsequent layers adjust the volume on shorter time scales,
 either by multiplication or addition.
 For example, a multiplicative adjustment by
-```mf``` adds a slight accent and ```mp``` a slight attenuation,
+`mf` adds a slight accent and `mp` a slight attenuation,
 regardless of the note's current volume.
-```mm``` leaves the volume fixed.
+`mm` leaves the volume fixed.
 
 ## Varying volume over time
 
-You can adjust the volume of some or all notes in a ```Score``` using a PFT.
+You can adjust the volume of some or all notes in a `Score` using a PFT.
 The value of the PFT is the factor X as described above.
-The PFT segments are typically ```Linear``` or ```ExpCurve```.
+The PFT segments are typically `Linear` or `ExpCurve`.
 An additional PFT primitive is available:
 
 ```python
@@ -97,7 +97,7 @@ Note: Numula provides a
 for defining volume-control PFTs.
 This is usually more convenient than the function calls described here.
 
-To apply a volume PFT to a ```Score```:
+To apply a volume PFT to a `Score`:
 
 ```python
 ns.vol_adjust_pft(pft, t0=0, pred=None, mode=VOL_MULT)
@@ -129,8 +129,8 @@ To adjust the volume of a set of notes:
 ns.vol_adjust(factor, selector=None, mode=VOL_MULT)
 ```
 
-where ```factor``` is a adjustment factor
-and ```selector"``` is a note selector function.
+where `factor` is a adjustment factor
+and `selector"` is a note selector function.
 
 For example, the following "voices" to the top and bottom:
 it scales middle notes by .7 and bottom notes by .9.
@@ -146,8 +146,8 @@ In some cases you might want the scale factor to depend on the note.
 ns.vol_adjust_func(func, selector=None, mode=VOL_MULT)
 ```
 
-In this case ```func``` is a function (possibly a lambda function) that
-takes a ```Note``` argument and returns an adjustment factor.
+In this case `func` is a function (possibly a lambda function) that
+takes a `Note` argument and returns an adjustment factor.
 
 ### Example: metric emphasis
 
@@ -163,7 +163,6 @@ ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 
 ```python
 ns.vol_scale(v0, v1)
-
 ```
 Linearly scale the volume of all notes so that
 [0, 1] is mapped to [v0, v1].
@@ -172,20 +171,20 @@ range of useful velocities.
 
 ## Other adjustment modes
 
-The examples above use the ```VOL_MULT``` mode:
+The examples above use the `VOL_MULT` mode:
 volumes are multiplied by a scale factor in [0, 2].
 
 You can also use two other modes:
 
-```VOL_ADD```: the adjustment factor is added to note volumes.
+`VOL_ADD`: the adjustment factor is added to note volumes.
 This can be used to to emphasize or de-emphasize individual notes.
-You might find it more useful that ```VOL_MULT``` at low volume levels,
+You might find it more useful that `VOL_MULT` at low volume levels,
 where the effects of multiplication may be hard to hear.
 The offsets are typically small (.05 - 0.2 or so).
 
-```VOL_SET```: the adjustment factor is divided by two
-(so that you can use the same ```pppp``` - ```ffff``` range
-as ```VOL_MULT``` and assigned to the note volume.
+`VOL_SET`: the adjustment factor is divided by two
+(so that you can use the same `pppp` - `ffff` range
+as `VOL_MULT` and assigned to the note volume.
 If the adjustment factor is negative, the note volume is not changed;
 this lets you define PFTs that set note volumes during some time periods
 and not others.
@@ -198,8 +197,8 @@ ns.v_random_normal(stddev, max_sigma, pred=None):
 ```
 
 These functions scale the volumes of selected notes by a random amount.
-For ```v_random_uniform()```, the scale factor is chosen from a uniform distribution between ```min``` and ```max```.
-For ```v_random_normal()```,
+For `v_random_uniform()`, the scale factor is chosen from a uniform distribution between `min` and `max`.
+For `v_random_normal()`,
 the scale factor is chosen from a normal distribution with mean one
 and the given standard deviation.
 Factors with sigma > max_sigma are not used.
@@ -214,4 +213,4 @@ import numula.vol_name
 numula.vol_name.mp = .85
 ```
 
-Do this before importing ```notate_nuance```.
+Do this before importing `notate_nuance`.

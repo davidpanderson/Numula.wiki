@@ -21,7 +21,7 @@ pedal_sustain = 64
 pedal_sostenuto = 66
 pedal_soft = 67
 ```
-The class ```PedalUse``` represents an application of a pedal.
+The class `PedalUse` represents an application of a pedal.
 
 ```python
 from numula.nscore import *
@@ -35,7 +35,7 @@ Parameters:
  * **level**: the level of pedal depression (0 to 1).  Lets you specify half-pedaling.
  * **pedal_type**: specifies the pedal type.
 
-To add a pedal application to a ```Score```:
+To add a pedal application to a `Score`:
 
 ```python
 ns.insert_pedal(pedal)
@@ -53,9 +53,9 @@ To use a virtual sustain pedal:
 ns.sustain(t0, t1, pred)
 ```
 
-For each selected note starting at ```t0``` or later:
-if the end time is before ```t1```,
-change the duration so that the end time is ```t1```.
+For each selected note starting at `t0` or later:
+if the end time is before `t1`,
+change the duration so that the end time is `t1`.
 
 ## Pedal control with a PFT
 
@@ -64,7 +64,7 @@ The segments of such a PFT are of the class
 ```python
 PedalSeg(dur, level=1, pedal_type=pedal_sustain)
 ```
-The parameters are the same as for ```PedalUse```;
+The parameters are the same as for `PedalUse`;
 the start time is not specified.
 
 When a segment ends, the corresponding pedal is lifted.
@@ -79,16 +79,16 @@ Note: these PFTs can be created using a
 which is usually the easiest way.
 
 When such a PFT is used to control the virtual sustain pedal,
-```pedal_type``` is ignored and ```level``` is 0 or 1.
-To apply such a PFT to a ```Score```:
+`pedal_type` is ignored and `level` is 0 or 1.
+To apply such a PFT to a `Score`:
 ```python
 ns.vsustain_pft(pft, t0=0, pred=None)
 ```
-```t0``` is the score start time, and ```pred``` selects affected notes.
+`t0` is the score start time, and `pred` selects affected notes.
 
-To apply a PFT for MIDI pedal to a ```Score```:
+To apply a PFT for MIDI pedal to a `Score`:
 ```python
 ns.pedal_pft(pft, t0=0)
 ```
 
-Pedal operations on a ```Score``` must precede any timing adjustments.
+Pedal operations on a `Score` must precede any timing adjustments.

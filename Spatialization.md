@@ -1,4 +1,4 @@
-Numula's ```spatialize``` module has basic functions for manipulating audio signals.
+Numula's `spatialize` module has basic functions for manipulating audio signals.
 The goal is to let you "spatialize" music; that is, to
 
 * divide a piece into separate voices;
@@ -65,8 +65,8 @@ Multiply the samples by the given value.
 ```python
 pan_signal(isig, framerate, ang, pos_array, osig)
 ```
-Add the input signal ```isig``` to the output signal ```osig```,
-spatializing it according to the per-sample list of stereo positions ```pos_array```.
+Add the input signal `isig` to the output signal `osig`,
+spatializing it according to the per-sample list of stereo positions `pos_array`.
 Each value is from -1 (left) to +1 (right).
 "ang" is the separation (0..1) between the left and right input channels;
 if 0, the channels are summed (i.e. treated as mono).
@@ -78,7 +78,7 @@ osig must be at least as long as isig.
 
 ## Specifying stereo position in score time
 
-The ```pos_array``` argument to ```pan_signal()``` is in terms of
+The `pos_array` argument to `pan_signal()` is in terms of
 seconds, i.e. performance time.
 But to be musically useful we need two things:
 
@@ -94,7 +94,7 @@ This takes a PFT describing a stereo position trajectory (over score time).
 It returns a per-frame list of stereo positions as required by pan_signal().
 Call this after all timing adjustments have been done.
 
-```get_pos_array()``` works by constructing a monotonic linear map from performance time to score time,
+`get_pos_array()` works by constructing a monotonic linear map from performance time to score time,
 then looping over frames and evaluating the PFT at the corresponding score time.
 
 ## Example

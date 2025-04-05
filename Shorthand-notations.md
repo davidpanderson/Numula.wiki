@@ -17,7 +17,7 @@ you can write
 ```python
 ns = sh_score('c d 1/2 e')
 ```
-These produce identical ```Score``` objects: quarter note C5 and D5, followed by half note E5.
+These produce identical `Score` objects: quarter note C5 and D5, followed by half note E5.
 
 Numula provides shorthand notations for:
 
@@ -62,7 +62,7 @@ sh_vol(f'{v0} 2/4 {v1} 2/4 {v0} 4/4 {v0} 4/4 {v1}')
 
 This lets you change the limits of the swells all at once.
 
-The text within ```{}``` is interpreted as Python code.
+The text within `{}` is interpreted as Python code.
 It can have expressions, function calls, etc. as well as variables.
 
 You can also use substitution to reduce typing, e.g.
@@ -114,7 +114,7 @@ To help locate such errors, Numula keeps track of the sum of the time intervals.
 Each time it sees a measure number it checks that the sum of times
 matches the number of measures.
 To do this it needs to know the duration of a measure;
-this is specified by the ```meas2/4```.
+this is specified by the `meas2/4`.
 
 Timing errors are reported as:
 ```
@@ -138,7 +138,7 @@ ns = sh_score(' meas4/4 \
 ')
 ```
 This represents a score with a 3/4 measure between two 4/4 measures.
-Note: each new measure duration (e.g. ```meas3/4```) must be immediately preceded by a ```|n```.
+Note: each new measure duration (e.g. `meas3/4`) must be immediately preceded by a `|n`.
 
 A shorthand can have items before the first measure boundary, e.g. upbeats.
 For example:
@@ -158,7 +158,7 @@ measure_duration(4/4)
 ```
 
 This duration will be used for subsequent shorthands
-(and you can omit the ```meas``` items from them).
+(and you can omit the `meas` items from them).
 
 To error-check time intervals in the last measure,
 include a final measure number, following the last time interval.

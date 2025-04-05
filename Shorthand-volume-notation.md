@@ -61,7 +61,7 @@ sh_vol('.45 2/4 1.1 4/4 .45')
 ```
 are equivalent.
 
-```sh_vol()``` returns a PFT that you can apply to a score using ```vol_adjust_pft()```:
+`sh_vol()` returns a PFT that you can apply to a score using `vol_adjust_pft()`:
 ```python
 ns = Score()
 ...
@@ -76,9 +76,9 @@ sh_vol('pp 2/4 mf ] mp 4/4 pp')
 ```
 This means: go from pp to mf over 2 beats,
 then from mp to pp over 4 beats.
-The ```]``` means the volume at the boundary is
-that of the first segment, i.e. ```mf```.
-```[``` means use the volume of the second segment.
+The `]` means the volume at the boundary is
+that of the first segment, i.e. `mf`.
+`[` means use the volume of the second segment.
 So the above is equivalent to
 ```python
 [
@@ -87,7 +87,7 @@ So the above is equivalent to
 ]
 ```
 
-By default, ```sh_vol()``` generates linear segments.
+By default, `sh_vol()` generates linear segments.
 You can also use exponential curves:
 
 ```python
@@ -119,10 +119,10 @@ It's equivalent to
 ]
 ```
 
-```sh_accents()``` returns a PFT that you can apply to a score
-using ```vol_adjust_pft()```.
+`sh_accents()` returns a PFT that you can apply to a score
+using `vol_adjust_pft()`.
 
-The default mode is ```VOL_MULT```:
-a ```f``` accent multiplies the volume by 1.33;
+The default mode is `VOL_MULT`:
+a `f` accent multiplies the volume by 1.33;
 it doesn't set the volume to 1.33.
-You can also use ```VOL_ADD``` or ```VOL_SET```.
+You can also use `VOL_ADD` or `VOL_SET`.

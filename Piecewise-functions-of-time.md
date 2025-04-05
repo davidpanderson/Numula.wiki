@@ -34,7 +34,7 @@ so the value at segment boundaries doesn't matter.
 When a PFT is used for other purposes, these values do matter.
 Segments can be "closed" or "open" at their endpoints.
 By default a segment is closed at the start and open at the end;
-you can specify this with optional ```closed_start``` and ```closed_end``` arguments.
+you can specify this with optional `closed_start` and `closed_end` arguments.
 For example,
 
 ```python
@@ -72,9 +72,9 @@ ExpCurve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
 ```
 
 This specifies an exponential function going from y0 to y1 over a time dt.
-If ```curvature``` is positive, the change is mostly at the end of the interval;
+If `curvature` is positive, the change is mostly at the end of the interval;
 if it's negative it's mostly at the beginning.
-If ```curvature``` is zero, it's the same as ```Linear```.
+If `curvature` is zero, it's the same as `Linear`.
 
 Examples:
 

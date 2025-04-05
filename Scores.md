@@ -1,48 +1,56 @@
-The ```nscore``` module lets you create data structures representing musical scores.
+The `nscore` module lets you create data structures representing musical scores.
 ```python
 from numula.nscore import *
 ```
 
-# class ```Note```
+# class `Note`
 
 Represents a note, with a specified start time, duration, pitch, and volume.
 ```python
-n = Note(time, dur, pitch, vol, tags=[])
+= Note(
+    time: float,
+    dur: float,
+    pitch: int,
+    vol: float,
+    tags: list[str]=[]
+)
 ```
-Creates a ```Note``` object.  Parameters:
+Creates a `Note` object.  Parameters:
 
- * ```time```: The note's start time in "score units"
+ * `time`: The note's start time in "score units"
 in which 1 is the duration of a 4/4 measure;
-i.e. a beat is 0.25 score units.
+i.e. a 'beat' is 0.25 score units.
 The default tempo is 60 beats per minute.
- * ```dur```: The note's duration (i.e. the amount of time it sounds) in score units.
- * ```pitch```: The note's pitch in the MIDI scale (0..127, 60 = middle C).
- * ```vol```: The note's volume, 0..1
- * ```tags```: An optional list of text "tags";
-these and other note attributes can be used used by nuance functions to [select groups of notes](Note-selectors).
+ * `dur`: The note's duration (i.e. the amount of time it sounds) in score units.
+ * `pitch`: The note's pitch in the MIDI scale (0..127, 60 = middle C).
+ * `vol`: The note's volume, 0..1
+ * `tags`: An optional list of text "tags";
+these and other note attributes can be used used by nuance functions to
+[select groups of notes](Note-selectors).
 
-If you're entering a score, you typically don't create ```Note``` objects directly.
+If you're entering a score,
+you typically don't create `Note` objects directly.
 Instead, use a [textual notation](Shorthand-notations) that
 creates them for you.
 
-# class ```Score```
+# class `Score`
 
 Represents a set of notes, pedal applications, and measures.
 ```python
-ns = Score(scores = [], tempo=60)
+Score(tempo: float=60)
 ```
-Creates a ```Score```.  The given scores are inserted into it, all starting at time 0.
-```tempo``` is a tempo in beats per minute.
+Creates a `Score`.
+`tempo` is in beats per minute.
 To vary the tempo within the piece,
 use the [timing control functions](Timing-control).
 
 ```python
-ns.insert_note(Note)
+Score.insert_note(Note)
 ```
 Add the given note to the score.
 
 ```python
-ns.write_midi(filename)
+Score.write_midi(filename)
 ```
 Generate a MIDI file for the score.
 
@@ -52,9 +60,9 @@ import random
 
 ns = Score()
 for i in range(200):
-    pitch = random.randrange(40, 80)
     time = random.uniform(0, 10)
     dur = random.uniform(.1, 1)
+    pitch = random.randrange(40, 80)
     vol = random.uniform(.1, .8)
     ns.insert_note(Note(time, dur, pitch, vol))
 ns.write_midi("random.midi")
@@ -65,45 +73,46 @@ with random duration, pitch, and volume.
 
 [Listen](https://continuum-hypothesis.com/numula/random.mp3)
 
-Other members of ```Score```:
+Other members of `Score`:
 ```python
-ns.append_note(note)
+Score.append_note(note)
 ```
-A ```Score``` has a "current time", initially zero.
-```append_note()``` adds a note starting at that time.
+A `Score` has a "current time", initially zero.
+`append_note()` adds a note starting at that time.
 It doesn't change the current time.
 ```python
-ns.advance_time(dt)
+Score.advance_time(dt)
 ```
-Adds ```dt``` to the current time.
-```dt``` may be positive or negative.
+Adds `dt` to the current time.
+`dt` may be positive or negative.
 ```python
-ns.insert_score(score, t=0, tag=None)
+Score.insert_score(score, t=0, tag=None)
 ```
-Merge another ```Score``` into this one, starting at time t.
-The notes, pedals, and measure boundaries are added to this ```Score```,
+Merge another `Score` into this one, starting at time t.
+The notes, pedals, and measure boundaries are added to this `Score`,
 with t added to their start times.
-If "tag" is specified, tag the added notes.
+If `tag` is specified, tag the added notes.
+
 ```python
-noteset.append_score(score, tag=None)
+Score.append_score(score, tag=None)
 ```
 
-Append the given ```Score``` to this one.
-If "tag" is specified, tag the added notes.
+Append the given `Score` to this one.
+If `tag` is specified, tag the added notes.
 
-If "score" is a list of ```Score``` objects,
+If "score" is a list of `Score` objects,
 insert all them into this Score,
 starting at the current time.
-Then advance the current time by the duration of the longest ```Score```.
+Then advance the current time by the duration of the longest `Score`.
 
 ```python
-ns.tag(t)
+Score.tag(tag: str)
 ```
 
 Add the given tag to all notes in the score.
 
 ```python
-ns.trim(t0, t1)
+Score.trim(t0, t1)
 ```
 Trim the score to the time range [t0...t1].
 
@@ -112,15 +121,15 @@ print(ns)
 ```
 prints the score's notes,pedals, and measure boundaries in human-readable form.
 
-# class ```Measure```
+# class `Measure`
 
 Represents a measure (i.e. a metric unit).
 ```python
-m = Measure(t, dur, type)
+Measure(t, dur: float, type: str)
 ```
- * ```t```: start time of the measure
- * ```dur```: duration of the measure
- * ```type```: a string of your choosing describing the metric structure of the measure.
+ * `t`: start time of the measure
+ * `dur`: duration of the measure
+ * `type`: a string of your choosing describing the metric structure of the measure.
 
 For example:
 ```python
@@ -132,8 +141,8 @@ Measures are optional.
 They provide a framework for nuance based on position in the measure.
 For example:
 ```python
-vol_adjust(ns, 0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
-vol_adjust(ns, 0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
+Score.vol_adjust(0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
+Score.vol_adjust(0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
 ```
 attenuates the volume of notes in 4/4 measures based on their position:
 
@@ -142,11 +151,11 @@ attenuates the volume of notes in 4/4 measures based on their position:
  * Other notes are attenuated by .8
 
 ```python
-ns.insert_measure(m)
+Score.insert_measure(m: Measure)
 ```
-Add a ```Measure``` object to a ```Score```.
+Add a `Measure` object to a `Score`.
 
 ```python
-ns.append_measure(duration, type)
+Score.append_measure(duration: float, type: str)
 ```
-Append a measure of the given duration and type to a ```Score```.
+Append a measure of the given duration and type to a `Score`.

@@ -58,9 +58,9 @@ for example, to have separate short-term dynamics for the LH and RH notes
 in a piano piece.
 There are two ways to do this:
 
-1. Define the LH and RH as separate ```Score```s.
+1. Define the LH and RH as separate `Score`s.
 Apply the relevant dynamic changes to each,
-then combine them into a single ```Score```.
+then combine them into a single `Score`.
 1. Tag the LH and RH notes, and use selector functions.
 
 For articulation, you can use
@@ -78,7 +78,7 @@ and it's easy to become paralyzed.
 Here are some ways to avoid this:
 
 1. Work on one small part of the piece at a time - say, the first 1 measure.
-Use ```Score.trim()``` so that only that part of the piece plays.
+Use `Score.trim()` so that only that part of the piece plays.
 1. Work on one voice at a time - say, the RH.
 Play only this voice if that's helpful.
 1. Work on one nuance layer at a time.
@@ -102,12 +102,12 @@ and the work cycle would be much more intuitive and streamlined.
 Modern computers are fast, so efficiency is not normally an issue.
 But if the time to run a Numula program becomes excessive,
 keep in mind that PFTs are inherently efficient.
-When you apply a PFT (say, with ```tempo_adjust_pft()```),
+When you apply a PFT (say, with `tempo_adjust_pft()`),
 Numula scans the score until it reaches the start time of the PFT;
 then it traverses the score and the PFT in parallel.
 
 Many of the non-PFT nuance functions do a traversal of the time-ordered notes in a score.
-For example, ```pause_after()``` scans the score until it reaches the time of the pause,
+For example, `pause_after()` scans the score until it reaches the time of the pause,
 then adjusts the start times of all the subsequent notes.
 If the score has lots of notes and you use lots of nuance functions,
 it's possible that performance could become an issue
