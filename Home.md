@@ -24,7 +24,7 @@ It doesn't currently handle multiple instruments or MIDI channels
 (if you want this, let me know).
 
 Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
-* Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
+* Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
 * Luciano Berio: "wasserklavier": [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py) |[Notes](wiki/Example:-wasserklavier)
 * Robert Helps:
    * Hommage a Faure: [Listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py)
