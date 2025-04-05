@@ -69,7 +69,7 @@ If `after` is True, the pause occurs after notes that begin at this time.
 To adjust the tempo of a set of notes:
 
 ```python
-ns.tempo_adjust_pft(pft, t0, pred=None, normalize=False, bpm=True)
+Score.tempo_adjust_pft(pft, t0, pred=None, normalize=False, bpm=True)
 ```
 
 This applies the tempo adjustment defined by the given PFT,
@@ -94,7 +94,7 @@ additional fluctuations, but their meaning is different:
 Example:
 
 ```python
-ns.tempo_adjust_pft(
+Score.tempo_adjust_pft(
     [
         Linear(60, 120, 4/4),
         Delta(.1),
@@ -124,7 +124,7 @@ the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3)
 To add individual pauses:
 
 ```python
-ns.pause_before(t, dt, connect=True)
+Score.pause_before(t, dt, connect=True)
 ```
 
 Add a pause of `dt` seconds before score time `t`.
@@ -134,14 +134,14 @@ earlier notes that end at or after `t` are elongated;
 e.g. legato is preserved.
 
 ```python
-ns.pause_after(t, dt)
+Score.pause_after(t, dt)
 ```
 
 Add a pause of `dt` seconds after score time `t`.
 Notes that start at t are elongated.
 
 ```python
-ns.pause_before_list(ts, dts)
+Score.pause_before_list(ts, dts)
 ```
 
 `ts` is a list of score times, and `dts` is a same-sized list of gap durations.
@@ -155,14 +155,14 @@ You can move notes earlier or later in time according to the value of a PFT
 usings:
 
 ```python
-ns.time_shift_pft(pft, pred)
+Score.time_shift_pft(pft, pred)
 ```
 where `pred` is a selector function.
 
 ## Rolled chords
 
 ```python
-ns.roll(t, offsets, is_up=True, pred=None)
+Score.roll(t, offsets, is_up=True, pred=None)
 ```
 
 `offsets` is a list of time offsets.
@@ -187,21 +187,21 @@ You can prevent this with `pause_before()` or `pause_after()`.
 ## General timing functions
 
 ```python
-ns.t_adjust_list(offsets, selector)
+Score.t_adjust_list(offsets, selector)
 ```
 
 `offsets` is a list of time offsets (seconds).
 They are added to the start times of notes satisfying the selector, in time order.
 
 ```python
-ns.t_adjust_notes(offset, selector)
+Score.t_adjust_notes(offset, selector)
 ```
 
 The given time offset (seconds) is added to the start times of all notes
 satisfying the selector.
 
 ```python
-ns.t_adjust_func(func, selector):
+Score.t_adjust_func(func, selector):
 ```
 
 For each note satisfying the selector,
@@ -211,8 +211,8 @@ and the result is added to the note's start time.
 ## Random time perturbation
 
 ```python
-ns.t_random_uniform(min, max, pred=None):
-ns.t_random_normal(stddev, max_sigma=2, pred=None):
+Score.t_random_uniform(min, max, pred=None):
+Score.t_random_normal(stddev, max_sigma=2, pred=None):
 ```
 These functions change the start time of selected notes by a random amount; the end time is not changed.
 For `t_random_uniform()`, the offset is chosen from a uniform distribution between `min` and `max`.
@@ -232,8 +232,8 @@ by adjusting note durations, in either score or performance time.
 The following functions let you change note durations:
 
 ```python
-ns.perf_dur_abs(dur, selector)
-ns.perf_dur_rel(factor, selector)
+Score.perf_dur_abs(dur, selector)
+Score.perf_dur_rel(factor, selector)
 ```
 
 `perf_dur_abs()` sets the duration of the selected notes to the given value;
@@ -242,7 +242,7 @@ ns.perf_dur_rel(factor, selector)
 ### Adjusting the durations of selected notes by a function
 
 ```python
-ns.perf_dur_func(func, selector)
+Score.perf_dur_func(func, selector)
 ```
 
 This calls the given function to compute
@@ -253,7 +253,7 @@ the duration based on note attributes.
 You can adjust the articulation of a set of notes using a PFT.
 
 ```python
-ns.perf_dur_pft(pft, t0, selector=None, rel=True)
+Score.perf_dur_pft(pft, t0, selector=None, rel=True)
 ```
 
 * `pft` is a PFT that describes time-varying articulation according to `rel`
@@ -266,7 +266,7 @@ ns.perf_dur_pft(pft, t0, selector=None, rel=True)
 For example:
 
 ```python
-ns.perf_dur_pft([
+Score.perf_dur_pft([
     Linear(.1, 1.2, 4/4)
     ], 0, lambda n: 'rh' in n.tags
 )
@@ -281,15 +281,15 @@ The above primitives adjust performance time.
 You can adjust note durations in score time using:
 
 ```python
-ns.score_dur_abs(dur, selector)
-ns.score_dur_rel(factor, selector)
+Score.score_dur_abs(dur, selector)
+Score.score_dur_rel(factor, selector)
 ```
 
 `score_dur_abs()` sets the duration of the selected notes to the given value;
 `score_dur_rel()` multiplies the duration by the given factor.
 
 ```python
-ns.score_dur_func(func, selector)
+Score.score_dur_func(func, selector)
 ```
 
 This calls the given function to compute
@@ -297,7 +297,7 @@ the duration based on note attributes.
 For example:
 
 ```python
-ns.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
+Score.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 ```
 
 shortens all notes longer than an eighth by a sixteenth;
@@ -306,7 +306,7 @@ i.e. it leaves a small gap until the next note.
 ### Setting note score-time durations with a repeating pattern
 
 ```python
-ns.dur_pattern(dur_array, t0, t1)
+Score.dur_pattern(dur_array, t0, t1)
 ```
 sets the duration of notes with score times in [t0, t1)
 to the values in `dur_array`,

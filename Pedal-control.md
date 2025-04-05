@@ -38,7 +38,7 @@ Parameters:
 To add a pedal application to a `Score`:
 
 ```python
-ns.insert_pedal(pedal)
+Score.insert_pedal(pedal: PedalUse)
 ```
 
 ## Virtual sustain pedal
@@ -50,7 +50,7 @@ For example, the pedal can apply to the LH but not the RH.
 To use a virtual sustain pedal:
 
 ```python
-ns.sustain(t0, t1, pred)
+Score.sustain(t0: float, t1: float, pred)
 ```
 
 For each selected note starting at `t0` or later:
@@ -82,13 +82,13 @@ When such a PFT is used to control the virtual sustain pedal,
 `pedal_type` is ignored and `level` is 0 or 1.
 To apply such a PFT to a `Score`:
 ```python
-ns.vsustain_pft(pft, t0=0, pred=None)
+Score.vsustain_pft(pft, t0: float = 0, pred=None)
 ```
 `t0` is the score start time, and `pred` selects affected notes.
 
 To apply a PFT for MIDI pedal to a `Score`:
 ```python
-ns.pedal_pft(pft, t0=0)
+Score.pedal_pft(pft, t0: float = 0)
 ```
 
 Pedal operations on a `Score` must precede any timing adjustments.
