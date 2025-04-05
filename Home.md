@@ -86,23 +86,6 @@ numula/
       (tests programs)
       test.py etc.
 ```
-To run the programs in ```examples/``` and ```test/```,
-you need to connect them to the modules in ```numula/``` and ```comp/```.
-There are two ways to do this:
-
-* Make a symbolic link ```examples/numula```  pointing to ```numula/numula/```,
- and a link ```examples/comp``` pointing to ```numula/comp/```.
- Do this in ```test``` as well.
- Note: on Windows you need to create a 'junction' in a command (cmd) window using
-```
-mklink /J
-```
-A shortcut doesn't suffice.
-
-* Add ```/.../numula/comp/``` and ```/.../numula/numula/``` to your PYTHONPATH environment variable.
-
-There may be an easier to organize Python code into directories;
-I don't know what it is.
 
 There is also a Numula package on PyPi, which you can install with
 
@@ -127,7 +110,8 @@ and I'll try to provide it.
 Numula could be implemented on top of [Music21](https://web.mit.edu/music21/),
 and this might be worth doing at some point,
 since Music21 provides many ways of importing scores.
-However, Music21 is gigantic, and for our purposes only a small part of it is needed.
+However, Music21 is gigantic,
+and for our purposes only a small part of it is needed.
 Numula implements this part in a clean and simple way.
 
 Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
