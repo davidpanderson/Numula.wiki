@@ -58,7 +58,7 @@ for example, to have separate short-term dynamics for the LH and RH notes
 in a piano piece.
 There are two ways to do this:
 
-1. Define the LH and RH as separate `Score`s.
+1. Define the LH and RH each as a separate `Score`.
 Apply the relevant dynamic changes to each,
 then combine them into a single `Score`.
 1. Tag the LH and RH notes, and use selector functions.
@@ -77,7 +77,7 @@ Adding complex nuance to a complex piece can be daunting,
 and it's easy to become paralyzed.
 Here are some ways to avoid this:
 
-1. Work on one small part of the piece at a time - say, the first 1 measure.
+1. Work on one small part of the piece at a time - say, the first measure or phrase.
 Use `Score.trim()` so that only that part of the piece plays.
 1. Work on one voice at a time - say, the RH.
 Play only this voice if that's helpful.
