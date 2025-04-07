@@ -73,7 +73,7 @@ Numula lets you notate such shifts as follows:
 
 ```python
 s = sh_shift('.2 2/4 .1 2/4')
-ns.time_shift_pft(s, pred=lambda n: 'melody' in n.tags)
+ns.time_shift_pft(s, selector=lambda n: 'melody' in n.tags)
 ```
 This specifies a pattern in which the note on the downbeat is delayed by .2 sec
 and the note on the 3rd beat is delayed by .1 sec.

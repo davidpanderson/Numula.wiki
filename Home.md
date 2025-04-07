@@ -24,12 +24,12 @@ It doesn't currently handle multiple instruments or MIDI channels
 (if you want this, let me know).
 
 Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
-* Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
-* Luciano Berio: "wasserklavier": [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py) |[Notes](wiki/Example:-wasserklavier)
 * Robert Helps:
    * Hommage a Faure: [Listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py)
    * Hommage a Rachmaninoff: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)
    * Hommage a Ravel: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_ravel.py)
+* Luciano Berio: "wasserklavier": [Listen](https://continuum-hypothesis.com/numula/wasserklavier.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py) |[Notes](wiki/Example:-wasserklavier)
+* Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
 
 ## Describing nuance
 
@@ -64,6 +64,7 @@ Install a couple of modules:
 pip install requests
 pip install numpy
 pip install scipy
+pip install readchar
 ```
 Many of the examples assume you have Pianoteq,
 but you can also generate MIDI files and play them by other means.
@@ -71,24 +72,24 @@ but you can also generate MIDI files and play them by other means.
 ## Installing Numula
 
 Clone this repository.
-This will create a directory structure:
+This creates a directory structure:
 ```
 numula/
    numula/
-      (basic modules: score specification, nuance)
+      basic modules: score specification, nuance:
       nscore.py etc.
    comp/
-      (modules for algorithmic composition)
+      modules for algorithmic composition:
       pitch.py etc.
    examples/
-      (pieces, both scored and algorithmic)
+      pieces, both scored and algorithmic:
       wasserklavier.py etc.
    test/
-      (tests programs)
+      tests programs:
       test.py etc.
 ```
 
-There is also a Numula package on PyPi, which you can install with
+There is a Numula package on PyPi, which you can install with
 
 ```
 pip install numula
@@ -100,8 +101,7 @@ But don't do this; it's an old version, and I don't maintain the package.
 
 If you find a bug in Numula please create an issue in this repo.
 
-I've found that each time I make a new piece with Numula,
-I need new features.
+Each time I make a new piece with Numula, I need new features.
 You'll probably find this too.
 If so, please create an issue explaining what you need,
 and I'll try to provide it.

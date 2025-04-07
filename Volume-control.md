@@ -26,8 +26,8 @@ This can be combined with multiplicative adjustment, but the order matters.
 (The division by 2 means that you use the same scale as for `VOL_MULT`).
 
 Multiple adjustments can result in levels > 1;
-if this happens you get a warning message
-and the volume is capped at 1.
+if this happens, a warning message is shown
+and the volume is set to 1.
 
 The default volume of a note is 0.5.
 The following constants are intended for use as multiplicative factors;
@@ -86,7 +86,7 @@ The PFT segments are typically `Linear` or `ExpCurve`.
 An additional PFT primitive is available:
 
 ```python
-Accent(value)
+Accent(value: float)
 ```
 
 This specifies the value of the PFT at the current time.
@@ -100,7 +100,7 @@ This is usually more convenient than the function calls described here.
 To apply a volume PFT to a `Score`:
 
 ```python
-Score.vol_adjust_pft(pft, t0: float = 0, pred=None, mode=VOL_MULT)
+Score.vol_adjust_pft(pft, t0: float = 0, selector=None, mode=VOL_MULT)
 ```
 
 This adjusts the volume of the selected notes starting at t0;
@@ -113,7 +113,7 @@ ns.vol_adjust_pft(
     [
         Linear(pp, ff, 4/4),
         Linear(f, p, 4/4, closed_start=False)
-    ], pred=lambda n: 'rh' in n.tags
+    ], selector=lambda n: 'rh' in n.tags
 )
 ```
 
@@ -192,8 +192,8 @@ and not others.
 ## Random volume perturbation
 
 ```python
-Score.v_random_uniform(min, max, pred=None):
-Score.v_random_normal(stddev, max_sigma, pred=None):
+Score.v_random_uniform(min, max, selector=None):
+Score.v_random_normal(stddev, max_sigma, selector=None):
 ```
 
 These functions scale the volumes of selected notes by a random amount.

@@ -13,7 +13,7 @@ For reference, a couple of human performances:
 Program notes:
 
 * The score has 6 lines, so for clarity I divided things into functions accordingly.
-I tagged notes with "line1", "line2" etc. so that I could select them in nuance predicate functions.
+I tagged notes with "line1", "line2" etc. so that I could select them in nuance selector functions.
 * The music divides pretty cleanly into left and right hands parts,
 each of which is mostly sequential (i.e. has no overlapping notes).
 I tagged the RH notes with "rh", using the "(rh" notation,

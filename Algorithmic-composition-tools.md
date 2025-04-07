@@ -21,13 +21,13 @@ For example, the offsets for a major scale are `[0,2,4,5,7,9,11]`.
 
 `probs` is a list of relative probabilities
 of choosing each of the pitch offsets
-in the random note selections described below.
+in the random note selection functions described below.
 If not specified, weights are identical.
 
 ```
 PitchSet.rnd_uniform(self, lo: int, hi: int)
 ```
-returns a pitch in the given set
+returns a pitch in the set
 between `lo` and `hi` inclusive, or -1 if there are none.
 The pitch is chosen randomly,
 with probabilities proportional to the `probs` values.
@@ -35,7 +35,7 @@ with probabilities proportional to the `probs` values.
 ```
 PitchSet.rnd_normal(mean: float, stddev: float, maxsigma: float)
 ```
-return a random pitch in the given set from a distribution
+return a random pitch in the set from a distribution
 with the given mean and stddev,
 truncated to the given max stddev,
 with probabilities proportional to the `probs` values.
@@ -44,8 +44,8 @@ with probabilities proportional to the `probs` values.
 PitchSet.gt(p: int, index: int = -1)
 ```
 returns the lowest pitch in the set that is greater than `p`
-and has the given offset index (if it is specified).
-Return -1 if there is none.
+and has the given offset index (if specified).
+Returns -1 if there is none.
 ```
 PitchSet.ge(p: int, index: int = -1)
 ```
