@@ -7,7 +7,7 @@ from numula.nscore import *
 
 Represents a note, with a specified start time, duration, pitch, and volume.
 ```python
-= Note(
+Note(
     time: float,
     dur: float,
     pitch: int,
@@ -80,13 +80,14 @@ Score.append_note(note)
 A `Score` has a "current time", initially zero.
 `append_note()` adds a note starting at that time.
 It doesn't change the current time.
+
 ```python
 Score.advance_time(dt)
 ```
-Adds `dt` to the current time.
+Add `dt` to the current time.
 `dt` may be positive or negative.
 ```python
-Score.insert_score(score, t=0, tag=None)
+Score.insert_score(score: Score, t: float=0, tag: str='')
 ```
 Merge another `Score` into this one, starting at time t.
 The notes, pedals, and measure boundaries are added to this `Score`,
