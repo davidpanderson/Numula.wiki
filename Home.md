@@ -25,7 +25,9 @@ but not (for example) the attack parameters or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels
 (if you want this, let me know).
 
-Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
+## Examples
+
+Piano pieces rendered with Numula, using Pianoteq to generate the audio):
 * Robert Helps:
    * Hommage a Faure: [Listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py)
    * Hommage a Rachmaninoff: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)
@@ -95,6 +97,8 @@ numula/
 Note: there's a Numula package on PyPi, but don't use it; it's not maintained.
 
 ## Running the examples
+
+Works on Windows; should work on other platforms.
 
 * Install Numula as described above.
 * Install the current version of Pianoteq.
