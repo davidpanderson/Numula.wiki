@@ -10,8 +10,7 @@ As with Numula's other shorthand notations, you can use
 ```python
 sh_score(s: str) -> Score
 ```
-returns a `Score` specified by the given string,
-with all the notes optionally tagged.
+returns a `Score` specified by the given string.
 
 For example,
 ```python
