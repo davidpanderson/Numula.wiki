@@ -99,8 +99,8 @@ Note: there's a Numula package on PyPi, but don't use it; it's not maintained.
 * Install Numula as described above.
 * Install the current version of Pianoteq.
 * Run Idle (the Python GUI).
-* In Idle, open 'numula/examples/pianoteq_server.py' and run it using F5.  A Pianoteq window should open.
-* Open one of the examples, say 'numula/examples/wasserklavier.py' and run it using F5.  It should play.
+* In Idle, open 'numula/examples/pianoteq_server.py' and run it by pressing Fn-F5.  A Pianoteq window should open.
+* Open one of the examples, say 'numula/examples/wasserklavier.py' and run it using Fn-F5.  It should play.
 
 ## Bugs and feature requests
 
