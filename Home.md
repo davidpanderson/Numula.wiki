@@ -58,8 +58,9 @@ Numula's nuance features are based on a model called
 
 ## Prerequisites
 
-Install Python 3.10 or later.
-Install a couple of modules:
+Install Python 3.12 or later.
+
+Install some modules:
 ```
 pip install requests
 pip install numpy
@@ -78,15 +79,15 @@ numula/
    numula/
       basic modules: score specification, nuance:
       nscore.py etc.
-   comp/
-      modules for algorithmic composition:
-      pitch.py etc.
    examples/
       pieces, both scored and algorithmic:
       wasserklavier.py etc.
    test/
       tests programs:
       test.py etc.
+   comp/
+      modules for algorithmic composition:
+      pitch.py etc.
 ```
 
 There is a Numula package on PyPi, which you can install with
@@ -108,15 +109,18 @@ and I'll try to provide it.
 
 ## Notes
 
+Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
+For simplicity this file is included with Numula.
+
+Numula uses Python type hints in its API, but not internally.
+For the most part, Numula passes static type checking with MyPy.
+
 Numula could be implemented on top of [Music21](https://web.mit.edu/music21/),
 and this might be worth doing at some point,
-since Music21 provides many ways of importing scores.
+since Music21 (for example) provides many ways of importing scores.
 However, Music21 is gigantic,
 and for our purposes only a small part of it is needed.
 Numula implements this part in a clean and simple way.
-
-Numula uses the [MIDIUtil](https://github.com/MarkCWirt/MIDIUtil) module to write MIDI files.
-For simplicity this file is included with Numula.
 
 ---
 \* NOOM-yoo-luh.  The name stands for Nuance Music Language,
