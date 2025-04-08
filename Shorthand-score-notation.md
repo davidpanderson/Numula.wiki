@@ -8,7 +8,7 @@ As with Numula's other shorthand notations, you can use
 [iteration, substition, and comments](Shorthand-notations).
 
 ```python
-sh_score(string, tags=None)
+sh_score(s: str) -> Score
 ```
 returns a `Score` specified by the given string,
 with all the notes optionally tagged.
@@ -59,7 +59,7 @@ ns = sh_score('<durs> a b c <durs> f e d 1/4 c', durs=dur_iter)
 ```
 The string within `<>` is the name of a keyword argument passed to `sh_score()`.
 If you use an iterator multiple times (as in this example) it will start from the beginning each time.
-Going past the end of an iterator will raise an exception.
+Going past the end of an iterator raises an exception.
 
 ## Notes: relative pitch
 
