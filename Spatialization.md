@@ -88,10 +88,10 @@ the same as volume and tempo changes.
 
 These capabilities are provided by the function
 ```python
-Score.get_pos_array(pos_pft, framerate)
+Score.get_pos_array(pos_pft: PFT, framerate: float) -> list[float]
 ```
 This takes a PFT describing a stereo position trajectory (over score time).
-It returns a per-frame list of stereo positions as required by pan_signal().
+It returns a per-frame list of stereo positions as required by `pan_signal()`.
 Call this after all timing adjustments have been done.
 
 `get_pos_array()` works by constructing a monotonic linear map from performance time to score time,

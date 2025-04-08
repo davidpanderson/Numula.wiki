@@ -6,7 +6,7 @@ For example,
 
 ```python
 from numula.nuance import *
-pft = [
+pft: PFT = [
     Linear(1, 2, 4/4),
     Linear(2, 0, 2/4)
 ]
@@ -17,9 +17,15 @@ then decreases to 0 over 2 beats.
 It uses a PFT primitive
 
 ```python
-Linear(y0, y1, dt, closed_start=True, closed_end=False)
+Linear(
+    y0: float,
+    y1: float,
+    dt: float,
+    closed_start=True,
+    closed_end=False
+)
 ```
-that defines a segment varying linearly from y0 to y1 over a time interval dt.
+that defines a segment varying linearly from `y0` to `y1` over a time interval `dt`.
 
 PFTs can be used for a variety of purposes:
 
@@ -44,7 +50,8 @@ For example,
 ]
 ```
 
-specifies a function whose value at time 4/4 (the start of the 2nd measure) is 2.
+specifies a function whose value at time 4/4
+(the start of the 2nd measure) is 2.
 Numula will complain if a PFT used for volume control
 has missing or inconsistent values at segment boundaries
 (it's OK if adjacent segments are both closed at their boundary
@@ -68,10 +75,17 @@ Linear(1, 1, dt)
 A more general PFT primitive is
 
 ```python
-ExpCurve(curvature, y0, y1, dt, closed_start=True, closed_end=False)
+ExpCurve(
+    curvature: float,
+    y0: float,
+    y1: float,
+    dt: float,
+    closed_start=True,
+    closed_end=False
+)
 ```
 
-This specifies an exponential function going from y0 to y1 over a time dt.
+This specifies an exponential function going from `y0` to `y1` over a time `dt`.
 If `curvature` is positive, the change is mostly at the end of the interval;
 if it's negative it's mostly at the beginning.
 If `curvature` is zero, it's the same as `Linear`.

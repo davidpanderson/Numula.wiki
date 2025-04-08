@@ -45,12 +45,12 @@ To vary the tempo within the piece,
 use the [timing control functions](Timing-control).
 
 ```python
-Score.insert_note(Note)
+Score.insert_note(note: Note)
 ```
 Add the given note to the score.
 
 ```python
-Score.write_midi(filename)
+Score.write_midi(filename: str)
 ```
 Generate a MIDI file for the score.
 
@@ -75,34 +75,38 @@ with random duration, pitch, and volume.
 
 Other members of `Score`:
 ```python
-Score.append_note(note)
+Score.append_note(note: Note)
 ```
 A `Score` has a "current time", initially zero.
 `append_note()` adds a note starting at that time.
 It doesn't change the current time.
 
 ```python
-Score.advance_time(dt)
+Score.advance_time(dt: float)
 ```
 Add `dt` to the current time.
 `dt` may be positive or negative.
 ```python
 Score.insert_score(score: Score, t: float=0, tag: str='')
 ```
-Merge another `Score` into this one, starting at time t.
-The notes, pedals, and measure boundaries are added to this `Score`,
-with t added to their start times.
+Merge another `Score` into this one, starting at time `t`.
+The other score's notes, pedals, and measure boundaries
+are added to this `Score`,
+with `t` added to their start times.
 If `tag` is specified, tag the added notes.
 
 ```python
-Score.append_score(score, tag=None)
+Score.append_score(score: Score, tag='')
 ```
 
 Append the given `Score` to this one.
 If `tag` is specified, tag the added notes.
 
-If "score" is a list of `Score` objects,
-insert all them into this Score,
+```python
+Score.append_scores(scores: list[Score], tag='')
+```
+
+Insert the given scores into this `Score`,
 starting at the current time.
 Then advance the current time by the duration of the longest `Score`.
 
@@ -113,7 +117,7 @@ Score.tag(tag: str)
 Add the given tag to all notes in the score.
 
 ```python
-Score.trim(t0, t1)
+Score.trim(t0: float, t1: float)
 ```
 Trim the score to the time range [t0...t1].
 
@@ -134,22 +138,9 @@ Measure(t, dur: float, type: str)
 
 For example:
 ```python
-Measure(0, '2+2+3/8')
+Measure(0., '2+2+3/8')
 ```
 could represent a measure of 2+2+3 eighth notes, starting at time 0.
-
-Measures are optional.
-They provide a framework for nuance based on position in the measure.
-For example:
-```python
-Score.vol_adjust(0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
-Score.vol_adjust(0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
-```
-attenuates the volume of notes in 4/4 measures based on their position:
-
- * The downbeat is not attenuated
- * The 2nd, 3rd, and 4th beats are attenuated by .9
- * Other notes are attenuated by .8
 
 ```python
 Score.insert_measure(m: Measure)
@@ -160,3 +151,17 @@ Add a `Measure` object to a `Score`.
 Score.append_measure(duration: float, type: str)
 ```
 Append a measure of the given duration and type to a `Score`.
+
+Measures are optional.
+They provide a framework for nuance based on position in the measure.
+For example, if you've added Measures to a score
+you can do things like:
+```python
+Score.vol_adjust(0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
+Score.vol_adjust(0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
+```
+attenuates the volume of notes in 4/4 measures based on their position:
+
+ * The downbeat is not attenuated
+ * The 2nd, 3rd, and 4th beats are attenuated by .9
+ * Other notes are attenuated by .8

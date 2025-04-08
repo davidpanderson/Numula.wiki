@@ -62,7 +62,7 @@ change the duration so that the end time is `t1`.
 You can control MIDI pedals or virtual sustain pedals using a PFT.
 The segments of such a PFT are of the class
 ```python
-PedalSeg(dur, level=1, pedal_type=pedal_sustain)
+PedalSeg(dur: float, level: float=1., pedal_type=pedal_sustain)
 ```
 The parameters are the same as for `PedalUse`;
 the start time is not specified.
@@ -82,13 +82,13 @@ When such a PFT is used to control the virtual sustain pedal,
 `pedal_type` is ignored and `level` is 0 or 1.
 To apply such a PFT to a `Score`:
 ```python
-Score.vsustain_pft(pft, t0: float = 0, selector:Selector=None)
+Score.vsustain_pft(pft: PFT, t0: float=0, selector:Selector=None)
 ```
 `t0` is the score start time, and `selector` selects affected notes.
 
 To apply a PFT for MIDI pedal to a `Score`:
 ```python
-Score.pedal_pft(pft, t0: float = 0)
+Score.pedal_pft(pft: PFT, t0: float=0)
 ```
 
 Pedal operations on a `Score` must precede any timing adjustments.

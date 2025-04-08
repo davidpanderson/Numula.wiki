@@ -1,6 +1,13 @@
 Many of the nuance functions let you select a set of notes using a "selector" function:
 a boolean-valued function taking a `Note` argument.
-These functions can refer to any of the `Note` attributes, including:
+
+Selectors have the type
+
+```python
+type Selector = Callable[[Note], bool] | None
+```
+
+Selectors can refer to any of the `Note` attributes, including:
 
  * `n.time`, `n.dur`: the note's start time and duration in score units.
  * `n.pitch`: the note's pitch
@@ -29,7 +36,7 @@ you could change the performed duration of these notes to .3 seconds by calling
 ns.perf_dur_abs(.3, top_eighths)
 ```
 
-For brevity, you could define the selector as a lambda function:
+For brevity, you can selectors as lambda functions:
 
 ```python
 ns.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
