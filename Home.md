@@ -92,13 +92,15 @@ numula/
       pitch.py etc.
 ```
 
-There is a Numula package on PyPi, which you can install with
+Note: there's a Numula package on PyPi, but don't use it; it's not maintained.
 
-```
-pip install numula
-```
+## Running the examples
 
-But don't do this; it's an old version, and I don't maintain the package.
+* Install Numula as described above.
+* Install the current version of Pianoteq.
+* Run Idle (the Python GUI).
+* In Idle, open 'numula/examples/pianoteq_server.py' and run it using F5.  A Pianoteq window should open.
+* Open one of the examples, say 'numula/examples/wasserklavier.py' and run it using F5.  It should play.
 
 ## Bugs and feature requests
 
