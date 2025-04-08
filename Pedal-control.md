@@ -17,16 +17,16 @@ for example, a half-lowered sustain pedal only partly damps the strings.
 The MIDI pedal types are represented by:
 
 ```python
-pedal_sustain = 64
-pedal_sostenuto = 66
-pedal_soft = 67
+PEDAL_SUSTAIN = 64
+PEDAL_SOSTENUTO = 66
+PEDAL_SOFT = 67
 ```
 The class `PedalUse` represents an application of a pedal.
 
 ```python
 from numula.nscore import *
 
-p = PedalUse(time, dur, level=1, pedal_type=pedal_sustain)
+p = PedalUse(time: float, dur: float, level=1, pedal_type=PEDAL_SUSTAIN)
 ```
 Parameters:
 
@@ -62,10 +62,11 @@ change the duration so that the end time is `t1`.
 You can control MIDI pedals or virtual sustain pedals using a PFT.
 The segments of such a PFT are of the class
 ```python
-PedalSeg(dur: float, level: float=1., pedal_type=pedal_sustain)
+PedalSeg(dur: float, level: float=1., pedal_type=PEDAL_SUSTAIN)
 ```
-The parameters are the same as for `PedalUse`;
-the start time is not specified.
+The parameters are the same as for `PedalUse`.
+Start times is not specified;
+they are the sum of previous durations.
 
 When a segment ends, the corresponding pedal is lifted.
 If there are consecutive sustain pedal segments,
