@@ -190,7 +190,7 @@ Traceback (most recent call last):
 Exception: unmatched *
 ```
 The first line shows the token where the error happened
-(in red, not shown here)
+(in Idle this is shown in red)
 and 5 tokens on either side.
 This is hopefully sufficient for locating it in the notation string.
 The stack trace shows where the error happened in the code.
