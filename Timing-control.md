@@ -59,23 +59,24 @@ An additional PFT primitive is available:
 ```python
 from numula.nuance import *
 
-Delta(dt, after=False)
+Delta(dt: float, after=False)
 ```
 
 This inserts a pause of `dt` seconds at the current PFT time.
-If `after` is True, the pause occurs after notes that begin at this time.
+If `after` is True, the pause occurs after notes that begin at this time;
+otherwise, before.
 
 
 To adjust the tempo of a set of notes:
 
 ```python
 Score.tempo_adjust_pft(
-    pft: PFT, t0: float, selector=None, normalize=False, bpm=True
+    pft: PFT, t0: float, selector: Selector=None, normalize=False, bpm=True
 )
 ```
 
 This applies the tempo adjustment defined by the given PFT,
-starting at score time t0,
+starting at score time `t0`,
 to the selected notes.
 If no selector is given, the adjustment is also applied to pedal events during
 the domain of the PFT.
@@ -101,7 +102,8 @@ Score.tempo_adjust_pft(
         Linear(60, 120, 4/4),
         Delta(.1),
         Linear(120, 60, 4/4)
-    ], normalize=True,
+    ],
+    normalize=True,
     selector=lambda n: 'rh' in n.tags
 )
 ```
@@ -126,7 +128,7 @@ the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3)
 To add individual pauses:
 
 ```python
-Score.pause_before(t, dt, connect=True)
+Score.pause_before(t: float, dt: float, connect=True)
 ```
 
 Add a pause of `dt` seconds before score time `t`.
@@ -136,14 +138,14 @@ earlier notes that end at or after `t` are elongated;
 e.g. legato is preserved.
 
 ```python
-Score.pause_after(t, dt)
+Score.pause_after(t: float, dt: float)
 ```
 
 Add a pause of `dt` seconds after score time `t`.
 Notes that start at t are elongated.
 
 ```python
-Score.pause_before_list(ts, dts)
+Score.pause_before_list(ts: list[float], dts: list[float])
 ```
 
 `ts` is a list of score times, and `dts` is a same-sized list of gap durations.

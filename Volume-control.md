@@ -166,7 +166,7 @@ ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ## Globally scaling volume
 
 ```python
-Score.vol_scale(v0, v1)
+Score.vol_scale(v0: float, v1: float)
 ```
 Linearly scale the volume of all notes so that
 [0, 1] is mapped to [v0, v1].
