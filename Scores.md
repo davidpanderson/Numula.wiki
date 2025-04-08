@@ -30,7 +30,7 @@ these and other note attributes can be used used by nuance functions to
 
 If you're entering a score,
 you typically don't create `Note` objects directly.
-Instead, use a [textual notation](Shorthand-notations) that
+Instead, use a [shorthand notation](Shorthand-notations) that
 creates them for you.
 
 # class `Score`
