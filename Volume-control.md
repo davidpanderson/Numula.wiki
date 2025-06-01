@@ -17,8 +17,8 @@ which typically is in [0, 2].
 This maps the default volume 0.5 to the full range [0, 1].
 Adjustments that use this mode can be applied in any order.
 
-`VOL_ADD`: X (typically around .1 or .2; can also be negative to de-emphasize notes)
-is added to the note volume.
+`VOL_ADD`: X is added to the note volume.
+X is typically around .1 or .2.
 This is useful for bringing out melody notes when the overall volume is low.
 This can be combined with multiplicative adjustment, but the order matters.
 
