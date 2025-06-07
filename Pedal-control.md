@@ -65,13 +65,15 @@ Score.insert_pedal(pedal: PedalSeg, type: int = PEDAL_SUSTAIN, t0: float)
 ```
 
 If P0 and P1 are adjacent `PedalSeg` objects
-and there are notes that start at the start of P1,
+and there are notes that start at P1.time,
 the semantics are:
 
-| P0.closed_end | P1.closed_start | result |
+
+P0.closed_end | P1.closed_start | result
+| --- | --- | --- |
 | false | false | release pedal, play notes, set pedal to p1.level0 |
-| true | false | play notes, set pedal to p1.level0 |
 | false | true | release pedal, set pedal to p1.level0, play notes |
+| true | false | play notes, set pedal to p1.level0 |
 | true | true | set pedal to p1.level0, play notes |
 
 If `P0.closed_end` is set, the pedal is momentarily released,
