@@ -1,15 +1,47 @@
 Numula provides a shorthand notation for describing pedal changes over time.
 As with Numula's other shorthand notations, you can use
 [iteration, substitution, and comments](Shorthand-notations).
-This shorthand is implemented in a function `sh_pedal()`:
+This shorthand is implemented by a function `sh_pedal()`:
 
 ```python
 from numula.notate_nuance import *
 
-sh_pedal(s:str, pedal_type=PEDAL_SUSTAIN);
+sh_pedal(s:str) -> PFT
 ```
 
-`pedal_type`: `PEDAL_SUSTAIN`, `PEDAL_SOSTENUTO`, or `PEDAL_SOFT`.
+The string consists of various components:
+
+```
+1/1
+```
+The pedal is off for 1 measure.
+```
+(1/1)
+```
+The pedal is on for 1 measure;
+the segment is open at both ends.
+```
+(.5 1/1)
+```
+The pedal is half depressed for 1 measure.
+```
+(0.2 1/1 1.0)
+```
+The pedal varies linearly from 0.2 to 1.0 over 1 measure.
+
+The order of values and durations doesn't matter.
+For example, the last example could be written
+```
+(1/1 0.2 1.0)
+(0.2 1.0 1/1)
+```
+In all cases, square brackets indicate closed endpoints.
+For example,
+```
+[1/1)
+```
+denotes a segment of pedal down,
+closed at the start and open at the end.
 
 For example,
 ```python
@@ -30,5 +62,5 @@ ns.vsustain_pft(pft: PFT, t0: float, selector: Selector=None)
 or as a MIDI pedal (soft, sostenuto, or sustain) using
 
 ```python
-ns.pedal_pft(pft: PFT, t0: float)
+ns.pedal_pft(pft: PFT, type: int = PEDAL_SUSTAIN, t0: float)
 ```
