@@ -12,7 +12,7 @@
     *  [Shorthand notation](Shorthand-pedal-notation)
 * [Interactive parameter adjustment](Interactive-parameter-adjustment)
 * [Algorithmic composition tools](Algorithmic-composition-tools)
-* [Pianoteq](Pianoteq)
+* [[Pianoteq integration]]
 * [Spatialization](Spatialization)
 * [Importing MIDI files](Importing-midi-files)
 * [Numula tips](Numula-tips)

@@ -6,7 +6,7 @@ For example,
 
 ```python
 from numula.nuance import *
-pft: PFT = [
+pft = [
     Linear(1, 2, 4/4),
     Linear(2, 0, 2/4)
 ]

@@ -15,8 +15,10 @@ You can specify the scores using a powerful textual notation.
 
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
-Numula has features that let you process the resulting .WAV files,
-positioning and moving voices independently in the stereo soundfield.
+
+Numula has [[spatialization]] features that let you use Pianoteq to create .WAV files,
+then process these files
+position and move voices independently in the stereo soundfield.
 
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
@@ -24,7 +26,9 @@ but not (for example) the attack parameters or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels
 (if you want this, let me know).
 
-Examples (piano pieces rendered with Numula, using Pianoteq to generate the audio):
+## Examples
+
+Piano pieces rendered with Numula, using Pianoteq to generate the audio):
 * Robert Helps:
    * Hommage a Faure: [Listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py)
    * Hommage a Rachmaninoff: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)
@@ -91,13 +95,17 @@ numula/
       pitch.py etc.
 ```
 
-There is a Numula package on PyPi, which you can install with
+Note: there's a Numula package on PyPi, but don't use it; it's not maintained.
 
-```
-pip install numula
-```
+## Running the examples
 
-But don't do this; it's an old version, and I don't maintain the package.
+Works on Windows; should work on other platforms.
+
+* Install Numula as described above.
+* Install the current version of Pianoteq.
+* Run Idle (the Python GUI).
+* In Idle, open 'numula/examples/pianoteq_server.py' and run it by pressing Fn-F5.  A Pianoteq window should open.
+* Open one of the examples, say 'numula/examples/wasserklavier.py' and run it using Fn-F5.  It should play.
 
 ## Bugs and feature requests
 

@@ -6,6 +6,8 @@ On Windows and Mac, it looks for the Pianoteq executables
 where the installer puts them by default.
 On Linux, it looks in the current directory.
 
+## Running Pianoteq as a server
+
 The easiest way to use Pianoteq is to run it as a server.
 This way playing scores starts faster,
 and you won't end up with multiple Pianoteq windows.
@@ -24,10 +26,12 @@ pianoteq.play_score(ns, preset=None)
 If `preset` is present, it specifies a Pianoteq [preset](https://github.com/davidpanderson/Numula/blob/main/pianoteq_presets.txt)
  (e.g., "NY Steinway Model D").
 
+Most of the Numula examples work this way.
+
 Note: this creates a file `data/temp.midi`.
 If you want to hang onto this, rename it.
 
-## Other interfaces
+## Other interfaces to Pianoteq
 
 ### Play a MIDI file in a new Pianoteq instance
 
