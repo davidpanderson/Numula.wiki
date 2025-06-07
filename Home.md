@@ -2,8 +2,9 @@
 
 Numula* is a Python library for making computer-rendered music with
 [nuance](http://continuum-hypothesis.com/nuance.php):
-complex variations in dynamics, timing, articulation and pedaling, as are typical in human performance.
-Numula is designed to create music like you hear in concert halls, not in video games.
+complex variations in dynamics, timing, articulation and pedaling,
+as are typical in human performance.
+It lets you create music like you hear in concert halls, not in video games.
 
 Numula can be used in several ways:
 * To render existing compositions
