@@ -62,15 +62,16 @@ and it must start with an alpha.
 
 IPA supports several variable types:
 
- | IPA type | data type | purpose | default step size | range |
- | --- | --- | --- | --- |
- | IPA_VOL | float | volume level | .02 | 0..1 |
- | IPA_VOL_MULT | float | volume multiplier | .04 | 0..2 |
+
+| IPA type | data type | purpose | default step size | range |
+| --- | --- | --- | --- | --- |
+| IPA_VOL | float | volume level | .02 | 0..1 |
+| IPA_VOL_MULT | float | volume multiplier | .04 | 0..2 |
 | IPA_TEMPO | float | tempo (or multiplier) | 2 | 10..200 |
 | IPA_DT_SCORE | string | score time interval | - | - |
 | IPA_DT_SEC | float | real time interval | .01 | -1..1 |
-| IPA_BOOL | boolean | - | - |
-| IPA_LAYER | layer control: on/off/hide | - | - |
+| IPA_BOOL | boolean | e.g. turn a voice on/off | - |
+| IPA_LAYER | layer control:<br>on: enable layer, show vars<br>off: disable layer, hide vars<br>hide: enable layer, hide vars| - | - |
 
 The program must define a function `main()`
 that returns a Nebula `Score` object.
