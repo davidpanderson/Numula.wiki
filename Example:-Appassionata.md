@@ -22,10 +22,8 @@ Nuances like ritardandi/pauses at phrase endings are necessary
 for 1) because they convey the structure and logic of the piece;
 they may also be necessary for 2)
 because of physical limitations of hands and fingers.
-Where the rendition has facile quality,
-I think it's because I haven't finished adding nuance.
-There are lots of places where the notes rush on without any pause
-,sounding mechanical and facile; the ear is very good at detecting this.
+There are lots of places where the notes rush on without any pause,
+sounding mechanical and facile; the ear is very good at detecting this.
 I need to go through and fix these.
 
 Numula has a feature for adding random

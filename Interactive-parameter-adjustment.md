@@ -31,15 +31,14 @@ To streamline this process, Numula offers a system called
 Interactive Parameter Adjustment (IPA)
 that shortens the cycle to:
 
-* Press the up or down arrow keys to change the parameter value
-(or for non-numeric parameters, type the new value).
+* Press the up or down arrow keys to change the parameter value.
 * Press Space to hear the relevant segment of the piece,
 with the new parameters.
 
-Ideally, Numula should have a GUI that's integrated
+Ideally, Numula would have a GUI that's integrated
 with a score editor like MuseScore,
-and you should be able to edit nuance using things like sliders.
-IPA is a stop-gap measure until such a GUI is developed.
+and you'd be able to edit nuance using things like sliders.
+IPA is a keyboard-only alternative.
 
 ## IPA-enabling a Numula program
 
@@ -52,7 +51,7 @@ from numula.ipa import *
 Decide what variables you want to adjust.
 To declare an adjustable variable:
 ```python
-var('v1', VOL, .2)
+var('v1', IPA_VOL, .2)
 )
 ```
 This declares a variable `v1` that represents a volume
@@ -63,14 +62,15 @@ and it must start with an alpha.
 
 IPA supports several variable types:
 
-| IPA type | data type | purpose | default step size | range |
-| --- | --- | --- | --- |
-| IPA_VOL | float | volume level | .02 | 0..1 |
-| IPA_VOL_MULT | float | volume multiplier | .04 | 0..2 |
-| TEMPO | float | tempo (or multiplier) | 2 | 10..200 |
-| IP_DT_SCORE | string | score time interval | - | - |
-| IP_DT_SEC | float | real time interval | .01 | -1..1 |
-| BOOL | boolean | - | - |
+ | IPA type | data type | purpose | default step size | range |
+ | --- | --- | --- | --- |
+ | IPA_VOL | float | volume level | .02 | 0..1 |
+ | IPA_VOL_MULT | float | volume multiplier | .04 | 0..2 |
+| IPA_TEMPO | float | tempo (or multiplier) | 2 | 10..200 |
+| IPA_DT_SCORE | string | score time interval | - | - |
+| IPA_DT_SEC | float | real time interval | .01 | -1..1 |
+| IPA_BOOL | boolean | - | - |
+| IPA_LAYER | layer control: on/off/hide | - | - |
 
 The program must define a function `main()`
 that returns a Nebula `Score` object.
@@ -164,54 +164,46 @@ Also, at any point there is a playback start time and duration,
 in units of score time.
 Initially start time is 0 and duration is 1 (i.e. 4 beats).
 
-You can issue the following commands:
+You can issue the following command lines (followed by Enter):
 
 ```
 :p start dur
-```
-Set the playback start time and duration.
+    Set the playback start time and duration, expressed as 1/4 or 0.25.
 
-```
 :<i>
-```
-Select variable i as the current variable for adjustment
-with arrow keys (must be a numeric variable).
+    Select variable i as the current variable for adjustment
+    with arrow keys (must be a numeric variable).
 
-```
 :<i> value
-```
-Set the value of the specified variable.
-For boolean variables, 'value' is t or f.
+    Set the value of the specified variable.
+    For boolean variables, 'value' is t or f.
+    For Layer variables, 'value' is on, off, or hide
 
+:s
+    Show variable values, start time, and duration.
+
+:w
+    Write variable values to a file named e.g. `data/ipa_test.vars`.
+    If this file exists when you run your program under IPA,
+    variable values will be read from it.
+    This lets you save your work.
+
+:h or :help or :?
+    Show list of commands
+
+:q
+    Exit DIPA
+```
+
+You can issue the following single-character commands:
 ```
 up arrow / down arrow
-```
-Increment or decrement the current variable
-by its step size.
+    Increment or decrement the current variable by its step size.
 
-```
 <space>
+    Render the score using current variable values,
+    and play it with the current start time and duration.
 ```
-Recompute the score using current variable values,
-and play it with the current start time and duration.
-
-```
-:s
-```
-Show variable values, start time, and duration.
-
-```
-:w
-```
-Write variable values to a file named e.g. `data/ipa_test.vars`.
-If this file exists when you run your program under IPA,
-variable values will be read from it.
-This lets you save your work.
-
-```
-:q
-```
-Exit DIPA.
 
 ## Using IPA with long, complex pieces
 
@@ -237,14 +229,14 @@ You can do this as follows:
 Create boolean variables for section and layer, e.g.
 
 ```python
-var('ltt', BOOL, True)      # show long-term tempo variables
-var('m8x11', BOOL, True)    # show variables for m. 8-11
+var('ltt', IPA_BOOL, True)      # show long-term tempo variables
+var('m8x11', IPA_BOOL, True)    # show variables for m. 8-11
 ```
 
 Then use these as 'tags' for nuance variables:
 
 ```python
-var('ltt_m8x11_1', TEMPO, 60, ['ltt', 'm8x11'])
+var('ltt_m8x11_1', IPA_TEMPO, 60, ['ltt', 'm8x11'])
 ```
 
 DIPA will show a variable only if all the tags are `True`.
@@ -255,15 +247,15 @@ In addition, you may want to disable layers,
 e.g. so that you can concentrate on one layer in isolation.
 You can do this by using Boolean variables, e.g.
 ```python
-var('enable_ltt', BOOL, True)
+var('enable_ltt', IPA_BOOL, True)
 ...
 if enable_ltt:
     ns.tempo_adjust_pft(tempo('40 4/4 60'))
 ```
 
-If you like, you can use a single Boolean variable
+If you like, you can use a single IPA_LAYER variable
 to both disable a layer and to hide its variables.
-Or you can use 2 variables to control these separately.
+Or you can use 2 IPA_BOOLEAN variables to control these separately.
 
 When you're done with a section,
 you can take the final parameter values
