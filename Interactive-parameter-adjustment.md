@@ -5,24 +5,23 @@ tempi, volume levels, pause durations, etc.
 For example, you might have a volume PFT like
 
 ```python
-vol('p 1/2 f 1/2 p')
+sh_vol('p 1/2 f 1/2 p')
 ```
 in which the parameters are
 
 * volume levels `p` and `f`,
 which are shorthand for floating-point numbers, namely .67 and 1.33.
-* `1/2`, specifying the durations of the cresc. and dim.
+* `1/2`, the durations of the crescendo and diminuendo.
 
-The process of adjusting a parameter, and hearing the result,
-involves the following cycle:
+The process of adjusting a parameter and hearing the result
+involves the following steps:
 
 * Bring the source code window to the front.
 * Delete the old value.
 * Enter the new value.
 * Press Ctrl-s to save the file.
 * Press Fn-F5 to run the program.
-* Click on the Pianoteq timeline to go to
-the desired starting point.
+* Click on the Pianoteq timeline to go to the desired starting point.
 
 This cycle is cumbersome;
 it involves numerous keystrokes, mouse movements, and mouse clicks.
@@ -47,15 +46,23 @@ First, import the IPA module:
 from numula.ipa import *
 ```
 
-Decide what variables you want to adjust.
-To declare an adjustable variable:
+Decide what parameters you might want to adjust,
+and make them into variables.
+In the example given above,
+you could make all the parameters variable:
+
 ```python
-var('v1', IPA_VOL, .2)
-)
+sh_vol(f'{v1} {i1} {v2} {i2} {v3}')
 ```
-This declares a variable `v1` that represents a volume multiplier,
-typically in the range [0..2].
-The name must be a legal Python variable name.
+
+You declare these as follows:
+```python
+var('v1', IPA_VOL_MULT, p)
+var('v2', IPA_VOL_MULT, f)
+var('v3', IPA_VOL_MULT, p)
+var('i1', IPA_DT_SCORE, '1/2')
+var('i2', IPA_DT_SCORE, '1/2')
+```
 
 IPA supports several variable types:
 
@@ -64,9 +71,9 @@ IPA supports several variable types:
 | --- | --- | --- | --- | --- |
 | IPA_VOL | float | volume level | .02 | 0..1 |
 | IPA_VOL_MULT | float | volume multiplier | .04 | 0..2 |
-| IPA_TEMPO | float | tempo (or multiplier) | 2 | 10..200 |
-| IPA_DT_SCORE | string | score time interval | - | - |
-| IPA_DT_SEC | float | real time interval | .01 | -1..1 |
+| IPA_TEMPO | float | tempo (or multiplier) | 2 | 1..1000 |
+| IPA_DT_SCORE | N/M | score time interval | - | - |
+| IPA_DT_SEC | float | real time interval | .01 | -10..10 |
 | IPA_TOGGLE | layer/section control:<br>on: enable, show vars<br>off: disable, hide vars<br>hide: enable, hide vars| - | - |
 
 The program must define a function `main()`
@@ -79,17 +86,17 @@ if __name__ == '__main__':
     numula.pianoteq.play_score(main())
 ```
 
-This way the program works both when run standalone and
-when run under IPA.
+This way the IPA-enabled program works both when run both standalone and
+under IPA.
 
 ## Running a program under IPA
 
-When you run a program under IPA,
+When you run an IPA-enabled program under IPA,
 you can adjust variable values using the up and down arrow keys,
 and hear the results immediately.
 
-To run the program test_ipa.py under IPA,
-cd into the test/ directory and type
+To run the program `test_ipa.py` under IPA,
+cd into the `test/` directory and type
 
 ```python
 python ../numula/dipa.py test_ipa
@@ -110,27 +117,29 @@ by their number (not their name).
 
 At any point one of the numeric variables is the 'current variable';
 initially it's the first one.
+The up/down arrow keys adjust this variable.
 
-Also, at any point there is a playback start time and duration,
-in units of score time.
+The following variables are pre-defined;
+you can adjust them using the commands below.
+
+* `start`, `dur` (Score time): the start time and duration
+of playback when space is pressed.
 Initially start time is 0 and duration is 1 (i.e. 4 beats).
+* `show` (Toggle): if 'on', the score is printed in text form on playback.
 
 You can issue the following command lines (followed by Enter):
 
 ```
-:p start dur
-    Set the playback start time and duration, expressed as 1/4 or 0.25.
-
 :<i>
-    Select variable i as the current variable for adjustment
-    with arrow keys (must be a numeric variable).
+    Select variable i as the current variable
+    (must be a numeric variable).
 
 :<i> value
     Set the value of the specified variable.
     For Toggle variables, 'value' is on, off, or hide
 
 :s
-    Show variable values, start time, and duration.
+    Show variable values, playback start time, and duration.
 
 :w
     Write variable values to a file named e.g. `data/ipa_test.vars`.
@@ -166,6 +175,7 @@ typically you want to focus on a few of these at a time,
 and not see the others.
 
 IPA's 'toggle' mechanism lets you do this.
+A toggle is a variable with values 'on', 'off', and 'hide'.
 A toggle can be associated with an 'item', which can be either
 
 * A nuance layer (e.g. long-term volume control)
@@ -173,9 +183,30 @@ A toggle can be associated with an 'item', which can be either
 of a piano piece)
 * A vertical section of the piece (e.g. a range of measures)
 
-A variable can be 'tagged' with the names of one or more toggles.
+For example, you could declare the following toggles:
+```python
+var('if_rh', IPA_TOGGLE, 'on')          # toggles the RH part
+var('if_lh', IPA_TOGGLE, 'on')          # toggles the LH part
+var('if_pauses', IPA_TOGGLE, 'on')      # toggles pauses
+```
+and enforce them as follows:
+```python
+ns = Score()
+if if_rh != 'off':
+    ns.insert_score(rh_score)
+if if_lh != 'off':
+    ns.insert_score(lh_score)
+...
+if if_pauses != 'off':
+    ns.tempo_adjust_pft(pauses)
+```
 
-A toggle can have the following values:
+An adjustable variable can be 'tagged' with the names of one or more toggles:
+```python
+var('p_start', IPA_DT_SEC, .04, ['if_pauses'])
+```
+
+The semantics of a toggle are as follows:
 
 * 'on': the item is enabled, and the tagged variables are shown in the IPA interface
 * 'off': the item is disabled, and the tagged variables are hidden
@@ -238,7 +269,7 @@ python test_ipa.py
 If you've edited the parameters and saved the values
 (see below) it will use the saved values.
 
-## Using IPA with long, complex pieces
+## Using IPA with long/complex pieces
 
 A piece may have many sections and many nuance layers,
 potentially leading to hundreds of nuance parameters.
