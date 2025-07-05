@@ -3,7 +3,10 @@ To read a MIDI file into a Numula `Score`:
 ```python
 import numula.read_midifile
 
-ns = numula.read_midifile.read_midifile(filename, ticks_per_beat=960, use_velocity=True)
+numula.read_midifile.read_midifile(
+    filename: str,
+    ticks_per_beat: int = 960, use_velocity: bool = True
+) -> Score
 ```
 
 This reads the MIDI file and converts pairs of note_on and note_off MIDI events into `Note` objects.

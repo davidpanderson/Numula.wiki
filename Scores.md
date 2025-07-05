@@ -12,7 +12,7 @@ Note(
     dur: float,
     pitch: int,
     vol: float,
-    tags: list[str]=[]
+    tags: list[str] = []
 )
 ```
 Creates a `Note` object.  Parameters:
@@ -37,7 +37,7 @@ creates them for you.
 
 Represents a set of notes, pedal applications, and measures.
 ```python
-Score(tempo: float=60)
+Score(tempo: float = 60)
 ```
 Creates a `Score`.
 `tempo` is in beats per minute.
@@ -87,7 +87,11 @@ Score.advance_time(dt: float)
 Add `dt` to the current time.
 `dt` may be positive or negative.
 ```python
-Score.insert_score(score: Score, t: float=0, tag: str='')
+Score.insert_score(
+    score: Score,
+    t: float = 0,
+    tag: str = ''
+)
 ```
 Merge another `Score` into this one, starting at time `t`.
 The other score's notes, pedals, and measure boundaries
@@ -96,14 +100,20 @@ with `t` added to their start times.
 If `tag` is specified, tag the added notes.
 
 ```python
-Score.append_score(score: Score, tag='')
+Score.append_score(
+    score: Score,
+    tag = ''
+)
 ```
 
 Append the given `Score` to this one.
 If `tag` is specified, tag the added notes.
 
 ```python
-Score.append_scores(scores: list[Score], tag='')
+Score.append_scores(
+    scores: list[Score],
+    tag = ''
+)
 ```
 
 Insert the given scores into this `Score`,
@@ -117,7 +127,10 @@ Score.tag(tag: str)
 Add the given tag to all notes in the score.
 
 ```python
-Score.trim(t0: float, t1: float)
+Score.trim(
+    t0: float,
+    t1: float
+)
 ```
 Trim the score to the time range [t0...t1].
 
@@ -130,7 +143,11 @@ prints the score's notes,pedals, and measure boundaries in human-readable form.
 
 Represents a measure (i.e. a metric unit).
 ```python
-Measure(t, dur: float, type: str)
+Measure(
+    t: float,
+    dur: float,
+    type: str
+)
 ```
  * `t`: start time of the measure
  * `dur`: duration of the measure
@@ -148,7 +165,10 @@ Score.insert_measure(m: Measure)
 Add a `Measure` object to a `Score`.
 
 ```python
-Score.append_measure(duration: float, type: str)
+Score.append_measure(
+    duration: float,
+    type: str
+)
 ```
 Append a measure of the given duration and type to a `Score`.
 
@@ -157,8 +177,14 @@ They provide a framework for nuance based on position in the measure.
 For example, if you've added Measures to a score
 you can do things like:
 ```python
-Score.vol_adjust(0.9, lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3])
-Score.vol_adjust(0.8, lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3])
+Score.vol_adjust(
+    0.9,
+    lambda n: n.measure_type=='4/4' and n.measure_offset in [1, 2, 3]
+)
+Score.vol_adjust(
+    0.8,
+    lambda n: n.measure_type=='4/4' and n.measure_offset not in [0, 1, 2, 3]
+)
 ```
 attenuates the volume of notes in 4/4 measures based on their position:
 

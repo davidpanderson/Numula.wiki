@@ -56,10 +56,18 @@ on for 1 beat, then off for 4 beats.
 You can apply this PFT as a
 [virtual sustain pedal](Pedal-control#virtual-sustain-pedal) using
 ```python
-ns.vsustain_pft(pft: PFT, t0: float, selector: Selector=None)
+Score.vsustain_pft(
+    pft: PFT,
+    t0: float,
+    selector: Selector = None
+)
 ```
 or as a MIDI pedal (soft, sostenuto, or sustain) using
 
 ```python
-ns.pedal_pft(pft: PFT, type: int = PEDAL_SUSTAIN, t0: float)
+Score.pedal_pft(
+    pft: PFT,
+    type: int = PEDAL_SUSTAIN,
+    t0: float
+)
 ```

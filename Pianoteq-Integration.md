@@ -52,7 +52,12 @@ pianoteq.play_score_aux(ns, preset=None)
 To render a MIDI file to a .WAV file:
 
 ```python
-pianoteq.midi_to_wav(ifile, ofile, mono=False, preset=None)
+pianoteq.midi_to_wav(
+    ifile: str,
+    ofile: str,
+    mono: bool = False,
+    preset: bool = None
+)
 ```
 
 The WAV file will have
@@ -67,10 +72,10 @@ bass to the left and treble to the right.
 Numula provides an API for controlling a Pianoteq server
 programmatically using network RPCs:
 ```
-pianoteq.loadMidiFile(filename)
+pianoteq.loadMidiFile(filename: str)
 pianoteq.midiPlay()
-pianoteq.midiSeek(seconds)
+pianoteq.midiSeek(seconds: float)
 pianoteq.midiStop()
 pianoteq.midiPause()
-pianoteq.LoadPreset(name)
+pianoteq.LoadPreset(name: str)
 ```

@@ -21,8 +21,8 @@ Linear(
     y0: float,
     y1: float,
     dt: float,
-    closed_start=True,
-    closed_end=False
+    closed_start = True,
+    closed_end = False
 )
 ```
 that defines a segment varying linearly from `y0` to `y1` over a time interval `dt`.
@@ -45,7 +45,7 @@ For example,
 
 ```python
 [
-    Linear(1, 2, 4/4, closed_end=True),
+    Linear(1, 2, 4/4, closed_end = True),
     Linear(3, 4, 4/4)
 ]
 ```
@@ -80,8 +80,8 @@ ExpCurve(
     y0: float,
     y1: float,
     dt: float,
-    closed_start=True,
-    closed_end=False
+    closed_start = True,
+    closed_end = False
 )
 ```
 

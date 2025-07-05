@@ -1,4 +1,5 @@
-Many of the nuance functions let you select a set of notes using a "selector" function:
+Many of the nuance functions let you select a set of notes
+using a "selector" function:
 a boolean-valued function taking a `Note` argument.
 
 Selectors have the type
@@ -33,11 +34,11 @@ Given a `Score` `ns`,
 you could change the performed duration of these notes to .3 seconds by calling
 
 ```python
-ns.perf_dur_abs(.3, top_eighths)
+Score.perf_dur_abs(.3, top_eighths)
 ```
 
 For brevity, you can selectors as lambda functions:
 
 ```python
-ns.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+Score.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
 ```

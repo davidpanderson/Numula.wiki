@@ -101,7 +101,10 @@ To apply a volume PFT to a `Score`:
 
 ```python
 Score.vol_adjust_pft(
-    pft: PFT, t0: float=0, selector: Selector=None, mode=VOL_MULT
+    pft: PFT,
+    t0: float=0,
+    selector: Selector = None,
+    mode: int = VOL_MULT
 )
 ```
 
@@ -128,7 +131,11 @@ then f to p over another measure.
 To adjust the volume of a set of notes:
 
 ```python
-Score.vol_adjust(factor: float, selector: Selector=None, mode=VOL_MULT)
+Score.vol_adjust(
+    factor: float,
+    selector: Selector = None,
+    mode: int = VOL_MULT
+)
 ```
 
 where `factor` is a adjustment factor
@@ -146,7 +153,9 @@ In some cases you might want the scale factor to depend on the note.
 
 ```python
 Score.vol_adjust_func(
-    func: NoteToFloat, selector: Selector=None, mode=VOL_MULT
+    func: NoteToFloat,
+    selector: Selector = None,
+    mode: int = VOL_MULT
 )
 ```
 
@@ -166,7 +175,10 @@ ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ## Globally scaling volume
 
 ```python
-Score.vol_scale(v0: float, v1: float)
+Score.vol_scale(
+    v0: float,
+    v1: float
+)
 ```
 Linearly scale the volume of all notes so that
 [0, 1] is mapped to [v0, v1].
@@ -196,8 +208,17 @@ and not others.
 ## Random volume perturbation
 
 ```python
-Score.v_random_uniform(min: float, max: float, selector: Selector=None):
-Score.v_random_normal(stddev: float, max_sigma: float, selector: Selector=None):
+Score.v_random_uniform(
+    min: float,
+    max: float,
+    selector: Selector = None
+)
+
+Score.v_random_normal(
+    stddev: float,
+    max_sigma: float,
+    selector: Selector = None
+)
 ```
 
 These functions scale the volumes of selected notes by a random amount.

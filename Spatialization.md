@@ -27,39 +27,39 @@ show_info(fname)
 Print the parameters (frame rate, sample size, etc.) of the given .wav file.
 
 ```python
-n = nframes(fname)
+nframes(fname: str) -> int
 ```
 Return the number of frames in a WAV file.
 
 ```python
-graph_wav(fname, nframes)
+graph_wav(fname: str, nframes: int)
 ```
 Draw a graph of the first N frames of the given .wav file.
 
 ```python
-samples = read_wav(fname)
+samples = read_wav(fname: str)
 ```
 Read the given .wav file into memory.
 Audio signals are stored in memory as lists of floating-point sample pairs.
 Each sample pair is called a 'frame'.
 
 ```python
-write_wav(fname, samples)
+write_wav(fname: str, samples)
 ```
 Write the samples to the given file.
 
 ```python
-zero_signal_ns(nsamples)
+zero_signal_ns(nsamples: int)
 ```
 Return a zero signal with the given number of samples.
 
 ```python
-zero_signal_t(nsecs, framerate)
+zero_signal_t(nsecs: float, framerate: int)
 ```
 Return a zero signal with the given duration.
 
 ```python
-scale(samples, gain)
+scale(samples, gain: float)
 ```
 Multiply the samples by the given value.
 ```python

@@ -7,35 +7,34 @@ For example, you might have a volume PFT like
 ```python
 sh_vol('p 1/2 f 1/2 p')
 ```
-in which the parameters are
+where the parameters are
 
 * volume levels `p` and `f`,
-which are shorthand for floating-point numbers, namely .67 and 1.33.
+which are floating-point numbers, namely .67 and 1.33.
 * `1/2`, the durations of the crescendo and diminuendo.
 
-The process of adjusting a parameter and hearing the result
-involves the following steps:
+Adjusting a parameter and hearing the result involves the following steps:
 
-* Bring the source code window to the front.
-* Delete the old value.
+* Find the source code window and bring it to the front.
+* Find the old parameter.
 * Enter the new value.
 * Press Ctrl-s to save the file.
 * Press Fn-F5 to run the program.
 * Click on the Pianoteq timeline to go to the desired starting point.
 
 This cycle is cumbersome;
-it involves numerous keystrokes, mouse movements, and mouse clicks.
+it involves lots of keystrokes, mouse movements, and mouse clicks.
 
 To streamline this process, Numula offers a system called
-Interactive Parameter Adjustment (IPA)
-that shortens the cycle to:
+Interactive Parameter Adjustment (IPA),
+which shortens the cycle to:
 
 * Press the up or down arrow keys to change the parameter value.
 * Press Space to hear the relevant segment of the piece,
 with the new parameters.
 
 Ideally, Numula would have a GUI 
-and you'd be able to edit nuance using visual things like sliders.
+and you'd be able to edit nuance visually;
 IPA is a keyboard-only alternative.
 
 ## IPA-enabling a Numula program
@@ -49,13 +48,13 @@ from numula.ipa import *
 Decide what parameters you might want to adjust,
 and make them into variables.
 In the example given above,
-you could make all the parameters variable:
+you could make all the parameters adjustable:
 
 ```python
 sh_vol(f'{v1} {i1} {v2} {i2} {v3}')
 ```
 
-You declare these as follows:
+Declare these parameters as follows:
 ```python
 var('v1', IPA_VOL_MULT, p)
 var('v2', IPA_VOL_MULT, f)
@@ -64,7 +63,8 @@ var('i1', IPA_DT_SCORE, '1/2')
 var('i2', IPA_DT_SCORE, '1/2')
 ```
 
-IPA supports several variable types:
+This tells IPA the name, type, and initial value of each variable.
+IPA supports several types:
 
 
 | IPA type | data type | purpose | default step size | range |
@@ -76,7 +76,15 @@ IPA supports several variable types:
 | IPA_DT_SEC | float | real time interval | .01 | -10..10 |
 | IPA_TOGGLE | layer/section control:<br>on: enable, show vars<br>off: disable, hide vars<br>hide: enable, hide vars| - | - |
 
-The program must define a function `main()`
+After declaring the adjustable variables, do
+
+```python
+from numula.ipa import *
+```
+again.
+This lets you access the variables.
+
+Your program must define a function `main()`
 that returns a Nebula `Score` object.
 The program should do other things - such as playing the score -
 only if invoked as a script; e.g.
@@ -86,14 +94,14 @@ if __name__ == '__main__':
     numula.pianoteq.play_score(main())
 ```
 
-This way the IPA-enabled program works both when run both standalone and
+This way the IPA-enabled program works when run both standalone and
 under IPA.
 
 ## Running a program under IPA
 
 When you run an IPA-enabled program under IPA,
-you can adjust variable values using the up and down arrow keys,
-and hear the results immediately.
+you can adjust variable using the up and down arrow keys,
+and hear the results immediately by pressing the space bar.
 
 To run the program `test_ipa.py` under IPA,
 cd into the `test/` directory and type
@@ -103,7 +111,7 @@ python ../numula/dipa.py test_ipa
 ```
 
 Note: on Windows, `dipa.py` doesn't work in IDLE,
-because of how IDLE handles keyboard input.
+because of how it handles keyboard input.
 Instead, you must run it from either cmd or PowerShell.
 (Tip: if you shift-right-click on a folder,
 you'll get a menu item to open PowerShell in that folder.)
@@ -127,7 +135,7 @@ of playback when space is pressed.
 Initially start time is 0 and duration is 1 (i.e. 4 beats).
 * `show` (Toggle): if 'on', the score is printed in text form on playback.
 
-You can issue the following command lines (followed by Enter):
+You can issue the following commands (followed by Enter):
 
 ```
 :<i>

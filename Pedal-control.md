@@ -35,8 +35,10 @@ from numula.nscore import *
 
 p = PedalSeg(
     dur: float,
-    level0 = 1, level1 = 1,
-    closed_start = True, closed_end = True
+    level0: float = 1,
+    level1: float = 1,
+    closed_start: bool = True,
+    closed_end: bool = True
 )
 ```
 Parameters:
@@ -46,12 +48,15 @@ Parameters:
  * `level0`, `level1`: the levels of pedal depression (0 to 1) at the start and end of the interval.  The level varies linearly between these.
  * `closed_start`: the pedal is applied before notes at the start time.
  * `closed_end`: the pedal is lifted after notes at the end time.
- * `pedal_type`: the pedal type.
 
 A "pedal PFT" is a list of these segments.
 To apply a PFT for MIDI pedal to a `Score` starting at a given time:
 ```python
-Score.pedal_pft(pft: PFT, type: int = PEDAL_SUSTAIN, t0: float=0)
+Score.pedal_pft(
+    pft: PFT,
+    type: int = PEDAL_SUSTAIN,
+    t0: float=0
+)
 ```
 
 These PFTs can be created using a
@@ -61,7 +66,11 @@ You can also add a single `PedalSeg` to a `Score`
 at a given time:
 
 ```python
-Score.insert_pedal(pedal: PedalSeg, type: int = PEDAL_SUSTAIN, t0: float)
+Score.insert_pedal(
+    pedal: PedalSeg,
+    type: int = PEDAL_SUSTAIN,
+    t0: float
+)
 ```
 
 If P0 and P1 are adjacent `PedalSeg` objects
@@ -88,7 +97,11 @@ For example, a virtual pedal might apply to the LH but not the RH.
 To use a virtual sustain pedal:
 
 ```python
-Score.sustain(t0: float, t1: float, selector: Selector=None)
+Score.sustain(
+    t0: float,
+    t1: float,
+    selector: Selector = None
+)
 ```
 
 For each selected note starting at `t0` or later:
@@ -102,7 +115,11 @@ When such a PFT is used to control the virtual sustain pedal,
 `pedal_type` is ignored and `level` is 0 or 1.
 To apply such a PFT to a `Score`:
 ```python
-Score.vsustain_pft(pft: PFT, t0: float=0, selector:Selector=None)
+Score.vsustain_pft(
+    pft: PFT,
+    t0: float = 0,
+    selector:Selector = None
+)
 ```
 `t0` is the score start time, and `selector` specifies which notes are affected
 by the virtual pedal.
