@@ -200,7 +200,8 @@ The offsets are typically small (.05 - 0.2 or so).
 
 `VOL_SET`: the adjustment factor is divided by two
 (so that you can use the same `pppp` - `ffff` range
-as `VOL_MULT` and assigned to the note volume.
+as `VOL_MULT`)
+and then is assigned to the note volume.
 If the adjustment factor is negative, the note volume is not changed;
 this lets you define PFTs that set note volumes during some time periods
 and not others.
