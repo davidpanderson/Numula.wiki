@@ -114,7 +114,7 @@ i.e. the factor X for note N is the value of PFT at (N.time - t0).
 For example:
 
 ```python
-ns.vol_adjust_pft(
+Score.vol_adjust_pft(
     [
         Linear(pp, ff, 4/4),
         Linear(f, p, 4/4, closed_start=False)
@@ -145,8 +145,8 @@ For example, the following "voices" to the top and bottom:
 it scales middle notes by .7 and bottom notes by .9.
 
 ```python
-ns.vol_adjust(.7, lambda n: 'top' not in n.tags and 'bottom' not in n.tags)
-ns.vol_adjust(.9, lambda n: 'bottom' in n.tags)
+score.vol_adjust(.7, lambda n: 'top' not in n.tags and 'bottom' not in n.tags)
+score.vol_adjust(.9, lambda n: 'bottom' in n.tags)
 ```
 
 In some cases you might want the scale factor to depend on the note.
@@ -167,9 +167,9 @@ takes a `Note` argument and returns an adjustment factor.
 The following de-emphasizes the weak beats of 4/4 measures:
 
 ```python
-ns.vol_adjust(.9, lambda n: n.measure_offset == 2)
-ns.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
-ns.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
+score.vol_adjust(.9, lambda n: n.measure_offset == 2)
+score.vol_adjust(.8, lambda n: n.measure_offset in [1,3])
+score.vol_adjust(.7, lambda n: n.measure_offset not in [0,1,2,3])
 ```
 
 ## Globally scaling volume

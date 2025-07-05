@@ -110,17 +110,17 @@ An example is in
 [poly_pan.py](https://raw.githubusercontent.com/davidpanderson/Numula/main/poly_pan.py).
 Some excerpts:
 ```python
-ns = Score()
-ns.insert_ns(v0, tag='v0')
-ns.insert_ns(v1, tag='v1')
-ns.insert_ns(v2, tag='v2')
-ns.done()
+s = Score()
+s.insert_ns(v0, tag='v0')
+s.insert_ns(v1, tag='v1')
+s.insert_ns(v2, tag='v2')
+s.done()
 ```
 Create the Score, tagging the three voices.
 ```python
 max_nframes = 1
 for i in range(3):
-    ns.write_midi('data/v%d.mid'%i, lambda n: 'v%d'%i in n.tags)
+    s.write_midi('data/v%d.mid'%i, lambda n: 'v%d'%i in n.tags)
     pianoteq.midi_to_wav('data/v%d.mid'%i, 'data/v%d.wav'%i)
     nf = spatialize.nframes('data/v%d.wav'%i)
     if nf > max_nframes:
@@ -147,7 +147,7 @@ Make the output buffer.
 
 ```python
 for i in range(3):
-    pos_array = ns.get_pos_array(pos_pft[i], 44100)
+    pos_array = s.get_pos_array(pos_pft[i], 44100)
     spatialize.pan_signal(
         spatialize.read_wav('data/v%d.wav'%i),
         44100, .1,
