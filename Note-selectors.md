@@ -37,7 +37,7 @@ you could change the performed duration of these notes to .3 seconds by calling
 Score.perf_dur_abs(.3, top_eighths)
 ```
 
-For brevity, you can selectors as lambda functions:
+For brevity, selectors can be specified as lambda functions:
 
 ```python
 Score.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)

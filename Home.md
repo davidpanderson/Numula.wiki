@@ -4,7 +4,7 @@ Numula* is a Python library for making computer-rendered music with
 [nuance](http://continuum-hypothesis.com/nuance.php):
 complex variations in dynamics, timing, articulation and pedaling,
 as are typical in human performance.
-It lets you create music like you hear in concert halls, not in video games.
+Numula lets you create music like you hear in concert halls, not in video games.
 
 Numula can be used in several ways:
 * To render existing compositions
@@ -28,7 +28,7 @@ It doesn't currently handle multiple instruments or MIDI channels
 
 ## Examples
 
-Piano pieces rendered with Numula, using Pianoteq to generate the audio):
+Piano pieces rendered with Numula, using Pianoteq to generate the audio:
 * Robert Helps:
    * Hommage a Faure: [Listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py)
    * Hommage a Rachmaninoff: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)

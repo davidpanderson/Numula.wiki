@@ -21,10 +21,13 @@ you can play a `Score` using:
 ```python
 import numula.pianoteq as pianoteq
 
-pianoteq.play_score(ns, preset=None)
+pianoteq.play_score(ns, preset=None, version=None)
 ```
 If `preset` is present, it specifies a Pianoteq [preset](https://github.com/davidpanderson/Numula/blob/main/pianoteq_presets.txt)
- (e.g., "NY Steinway Model D").
+ (e.g., "NY Steinway Model D", or "My Presets/NY Steinway Model D modified").
+
+If `version` is present, it specifies a Pianoteq version (e.g. 8 or 9),
+in case you have multiple versions installed.
 
 Most of the Numula examples work this way.
 
