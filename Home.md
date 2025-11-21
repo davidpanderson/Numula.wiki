@@ -16,8 +16,8 @@ You can specify the scores using a powerful textual notation.
 The output of a Numula program is a MIDI file that you can play
 with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
 
-Numula has [[spatialization]] features that let you use Pianoteq to create .WAV files,
-then process these files
+Numula has [[spatialization]] features that let you create .WAV files,
+then process these files to
 position and move voices independently in the stereo soundfield.
 
 Numula is oriented towards keyboard music:
