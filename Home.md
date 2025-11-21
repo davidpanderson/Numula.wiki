@@ -59,7 +59,7 @@ The adjustments are specified separately from the score
 (analogous to CSS and HTML).
 They can be expressed either in Python or in a compact textual shorthand.
 Numula's nuance features are based on a model called
-[MNS](http://continuum-hypothesis.com/nuance_mns.php).
+[MNM](http://continuum-hypothesis.com/nuance_mnm.php).
 
 ## Prerequisites
 
