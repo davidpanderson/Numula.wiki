@@ -194,8 +194,9 @@ Score.roll(
 ```
 
 `offsets` is a list of time offsets.
-These offsets are added to the performance start times of selected notes that start at score time `t`.
-Note durations are modified so that their end times remain the same.
+These offsets are added to the performance start times
+of selected notes that start at score time `t`.
+Note durations are modified so that end times remain the same.
 
 If `is_up` is true, offsets are applied from bottom pitch upwards;
 otherwise from top pitch downward.
@@ -206,8 +207,18 @@ You can use the NumPy `linspace()` function to generate evenly-spaced lists, e.g
 import numpy as np
 score.roll(t, np.linspace(-.5, .1, 6))
 ```
-
 does a roll with 6 offsets ranging from -.5 to .1.
+
+For more interesting and realistic rolls, you can use
+```
+roller(
+    n: int,             # how many notes
+    t0, t1: float,      # offsets of first and last notes
+    ratio: float = 1,   # ratio of each interval to previous one
+                        # e.g. .5 makes the roll speed up as it goes
+    m0=0: float, m1=0: float    # increment initial, final interval by these
+): list[float]
+```
 
 Rolling a chord may cause it to collide with adjacent notes.
 You can prevent this with `pause_before()` or `pause_after()`.
