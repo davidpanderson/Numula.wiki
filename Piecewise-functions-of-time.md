@@ -125,3 +125,7 @@ Curvature zero (linear):
 [Tempo](https://continuum-hypothesis.com/numula/exp_tempo_-5.wav) &middot;
 [Volume](https://continuum-hypothesis.com/numula/exp_vol_-5.wav)
 
+This function (if you're curious) is
+```
+f(t) = y0 + (y1-y0)(1-exp(Ct/dt))/(1-exp(C))
+```
