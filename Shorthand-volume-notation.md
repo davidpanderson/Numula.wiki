@@ -122,7 +122,14 @@ It's equivalent to
 `sh_accents()` returns a PFT that you can apply to a score
 using `vol_adjust_pft()`.
 
-The default mode is `VOL_MULT`:
-a `f` accent multiplies the volume by 1.33;
+The default mode is `VOL_MULT`.
+A `f` accent multiplies the volume by 1.33;
 it doesn't set the volume to 1.33.
-You can also use `VOL_ADD` or `VOL_SET`.
+
+You can also use the `VOL_ADD` mode.
+For example,
+```python
+pft = sh_accents('.1 2/4 .1', mode=VOL_ADD)
+ns.vol_adjust_pft(pft, mode=VOL_ADD)
+```
+adds .1 to the volume of notes on the 1st and 3rd beats.
