@@ -191,3 +191,145 @@ attenuates the volume of notes in 4/4 measures based on their position:
  * The downbeat is not attenuated
  * The 2nd, 3rd, and 4th beats are attenuated by .9
  * Other notes are attenuated by .8
+
+# Ornaments
+
+It's possible to express an ornament
+(trill, mordent, turn, etc.) directly, as a list of notes.
+However, it's useful to have ornament constructs that
+* are compact (you don't have to list all the notes in a trill)
+* make it clear that it's an ornament
+* do the timing calculations for you
+* generate tags
+so that you can add nuance (timing, volume, articulation)
+to specific ornaments, or ornaments of a particular type.
+
+## Initial ornaments
+
+Numula supports a class of ornaments that we call 'initial ornaments'.
+These consist of a sequence of 'ornament notes'
+optionally followed by a 'main note', with the restrictions that:
+
+* the ornament notes have equal score duration;
+* the ornament involves 3 pitches:
+the pitch of the main note, and 'upper' and 'lower' pitches,
+typically a half or whole step from the main pitch.
+
+There are two timing options:
+
+* 'before': the ornament notes are before the nominal start time
+of the main note.
+* 'after': the ornament notes begin at the nominal start time
+of the main note.
+The main note sounds after the ornament notes;
+its duration is reduced accordingly.
+If the duration of the ornament exceeds the nominal
+duration of the main note, the main note does not sound.
+
+Not all ornaments are initial; for example:
+* the rhythm changes, e.g. a triplet at the end of a trill;
+* the ornament (e.g. a turn) is in the middle of the main note.
+
+## Ornament patterns
+
+An 'ornament pattern' is a sequence of main/upper/lower pitches
+possibly with a repeating part.
+We use a textual notation where
+the lower, main, and upper notes are represented by 0, 1, and 2,
+and the repeating part is enclosed in ().
+
+Some example:
+(note: the terminology for ornament patterns is inconsistent
+see https://en.wikipedia.org/wiki/Ornament_(music)).
+
+Ornaments followed by the main note:
+
+trill
+```
+(21)2
+(12)
+```
+trill with turn
+```
+(21)0
+(12)10
+```
+lower mordent
+```
+(10)
+```
+upper mordent
+```
+(12)
+```
+mordent with turn
+```
+(21)0
+```
+upward mordent
+```
+0(12)
+```
+downward _mordent
+```
+210(12)
+```
+
+ornaments that end with the main note:
+turn
+```
+2101
+12101
+```
+upward mordent with turn
+```
+01(21)01
+```
+downward mordent with turn
+```
+2101(21)01
+```
+## Python API
+
+To add an ornament to a `Score`:
+```
+score.append_ornament(
+    pattern:str, pitches:list[int], nreps:int, before:bool,
+    orn_dur:float, total_dur:float, tags:list[str]
+)
+```
+`pattern`: the ornament pattern.
+
+`pitches`: the pitches corresponding to 0, 1, and 2 in the pattern.
+
+`nreps`: the number of repetitions of the pattern's repeated part.
+
+`before`: whether the ornament is before or after the beat.
+
+`orn_dur`: the duration of the ornament notes.
+
+`total_dur`: the duration of the ornament notes plus the main note.
+
+`tags`: the list of tags.
+This might include a unique ID for the ornament and/or
+a name for a group of ornaments.
+
+`append_ornament()` adds notes to the score.
+Each note is tagged with
+
+* `lower`, `main`, or `upper`
+* the ornament's tags
+
+It also makes an 'ornament record' and adds it to a list in the score.
+The record `r` contains:
+```
+r.t0: the start time
+r.dur: the duration
+r.pattern: the pattern
+r.tags
+```
+
+## Shorthand notation
+
+Scores with ornaments can be expressed using
+[[shorthand score notation]] rather than the Python API.
