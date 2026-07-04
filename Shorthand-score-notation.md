@@ -169,6 +169,27 @@ They will continue to sound (at least) until the time of the `-p`.
 This applies only to notes in this `sh_score()` call.
 The construct cannot be nested.
 
+## Ornaments
+
+You can express an [initial ornament](Scores#ornaments)
+using the `orn` construct:
+```
+orn[pattern pitch0 pitch1 pitch2 dur reps=N tag=x tag=y...]
+```
+For example,
+```
+1/4 b orn[0(10) c b 1/16 reps=2 tag=a tag=b] d
+```
+produces
+```
+1/4 b 1/64 c b c b 3/16 c 1/4 d
+```
+with tags 'a' and 'b' on the ornament notes.
+
+Notes:
+* you don't need to supply a third pitch if the pattern contains only 0 and 1.
+* you don't need to supply `reps=` if there are repetitions in the pattern.
+
 # Entering long scores
 
 Entering long scores can be tedious and error-prone.

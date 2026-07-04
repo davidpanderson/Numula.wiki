@@ -194,7 +194,7 @@ attenuates the volume of notes in 4/4 measures based on their position:
 
 # Ornaments
 
-It's possible to express an ornament
+You can express an ornament
 (trill, mordent, turn, etc.) directly, as a list of notes.
 However, it's useful to have ornament constructs that
 * are compact (you don't have to list all the notes in a trill)
@@ -327,6 +327,26 @@ r.t0: the start time
 r.dur: the duration
 r.pattern: the pattern
 r.tags
+```
+
+## Adding nuance to ornaments
+
+It's easy to add nuance to ornaments.
+Suppose, for example, that in all ornaments tagged 'foo',
+you want ornament notes to speed up by a factor of two during the ornament,
+without changing its overall duration.
+You could do this as follows:
+
+```
+for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
+    pft = sh_tempo('40 1/1 80')
+    pft.normalize_dur()
+    ns.tempo_adjust_pft(
+        pft,
+        x.t0,
+        lambda n: 'foo' in n.tags,
+        normalize = True
+    )
 ```
 
 ## Shorthand notation
