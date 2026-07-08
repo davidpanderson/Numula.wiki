@@ -67,13 +67,14 @@ a .1-second pause, and another measure with no change.
 
 ## Time shifts
 
-A performer can bring out a note by playing it slightly before or after its notated time;
+A performer can bring out a note by playing it slightly before or after
+its notated time;
 this is called an 'agogic accent'.
 Numula lets you notate such shifts as follows:
 
 ```python
 s = sh_shift('.2 2/4 .1 2/4')
-ns.time_shift_pft(s, selector=lambda n: 'melody' in n.tags)
+ns.start_adjust_pft(s, selector=lambda n: 'melody' in n.tags)
 ```
 This specifies a pattern in which the note on the downbeat is delayed by .2 sec
 and the note on the 3rd beat is delayed by .1 sec.

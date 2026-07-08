@@ -176,6 +176,24 @@ using the `orn` construct:
 ```
 orn[pattern pitch0 pitch1 pitch2 dur reps=N tag=x tag=y...]
 ```
+Parameters:
+
+`pattern`: the ornament pattern
+
+`pitch0 pitch1 pitch2`: the pitches corresponding to 0/1/2 in the pattern.
+You don't need to supply a third pitch if the pattern contains only 0 and 1.
+You can specity `-` as pitch0 if the pattern contains only 1 and 2.
+
+`dur`: the total duration of the ornament notes.
+
+`reps`: if the pattern has a repeated part,
+the number of repetitions.  Default 1.
+
+`tag=x`: tags to be added to the ornament notes.
+
+`slur=yes|no`: whether the tag `slur` is added to the ornament notes.
+Default yes.
+
 For example,
 ```
 1/4 b orn[0(10) c b 1/16 reps=2 tag=a tag=b] d
@@ -185,10 +203,6 @@ produces
 1/4 b 1/64 c b c b 3/16 c 1/4 d
 ```
 with tags 'a' and 'b' on the ornament notes.
-
-Notes:
-* you don't need to supply a third pitch if the pattern contains only 0 and 1.
-* you don't need to supply `reps=` if there are repetitions in the pattern.
 
 # Entering long scores
 

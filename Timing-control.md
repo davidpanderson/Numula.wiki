@@ -172,16 +172,6 @@ Insert gaps of those durations before those times.
 This is the same as a sequence of `pause_before(... connect=False)` calls,
 but it's more efficient because the score is traversed just once.
 
-## Time shifts
-
-You can move notes earlier or later in time according to the value of a PFT
-usings:
-
-```python
-Score.time_shift_pft(pft: PFT, selector: Selector=None)
-```
-where `selector` is a selector function.
-
 ## Rolled chords
 
 ```python
@@ -265,6 +255,11 @@ For each note satisfying the selector,
 the given function is called with that note,
 and the result is added to the note's start time.
 
+```python
+Score.start_adjust_pft(pft: PFT, selector: Selector=None)
+```
+Move notes earlier or later in performance time according to the value of a PFT.
+
 ## Random time perturbation
 
 ```python
@@ -293,29 +288,28 @@ Offsets with sigma > max_sigma are not used.
 
 If you use [textual notation](Textual-score-notation) to specify a score,
 each note's duration is the time until the next note.
-In other words, the default is perfect legato.
-You can add articulation - staccato, portamento, etc. -
+In other words, the default articulation is perfect legato.
+You can change the articulation - staccato, portamento, etc. -
 by adjusting note durations, in either score or performance time.
 
-### Adjusting the durations of selected notes by a constant factor
-
-The following functions let you change note durations:
+### Adjusting the performance-time durations of selected notes
 
 ```python
 Score.perf_dur_abs(
     dur: float,
     selector: Selector = None
 )
+```
+Set the performance duration of the selected notes to the given value.
+
+```python
 Score.perf_dur_rel(
     factor: float,
     selector: Selector = None
 )
 ```
 
-`perf_dur_abs()` sets the duration of the selected notes to the given value;
-`pref_dur_rel()` multiplies the duration by the given factor.
-
-### Adjusting the durations of selected notes by a function
+Multiply the performance duration of the selected notes by the given factor.
 
 ```python
 Score.perf_dur_func(
@@ -324,12 +318,8 @@ Score.perf_dur_func(
 )
 ```
 
-This calls the given function to compute
-the duration based on note attributes.
-
-### Adjusting the durations of selected notes with a PFT
-
-You can adjust the articulation of a set of notes using a PFT.
+Call the given function to compute
+the performance duration based on note attributes.
 
 ```python
 Score.perf_dur_pft(
@@ -339,6 +329,7 @@ Score.perf_dur_pft(
     rel: bool = True
 )
 ```
+Adjust the performance duration of selected notes using a PFT.
 
 * `pft` is a PFT that describes time-varying articulation according to `rel`
 * `t0`: the score time when the adjustment begins
@@ -359,24 +350,32 @@ Score.perf_dur_pft(
 varies the articulation of right-hand notes linearly from
 staccato to legato over a 4/4 measure, starting at the beginning of the score.
 
-### Adjusting the score-time durations of selected notes
+```python
+Score.slur(slur_tag:str, selector:Selector, ratio:float)
+```
+Scan the selected notes.
+If a note N is tagged as slurred, and so is the following note M,
+multiply N's performance duration by the given ratio
+(i.e., if ratio>1, so that it overlaps M).
 
-The above primitives adjust performance time.
-You can adjust note durations in score time using:
+### Adjusting the score-time durations of selected notes
 
 ```python
 Score.score_dur_abs(
     dur: float,
     selector: Selector = None
 )
+```
+sets the score duration of the selected notes to the given value.
+
+```python
 Score.score_dur_rel(
     factor: float,
     selector: Selector = None
 )
 ```
 
-`score_dur_abs()` sets the duration of the selected notes to the given value;
-`score_dur_rel()` multiplies the duration by the given factor.
+multiplies the score duration by the given factor.
 
 ```python
 Score.score_dur_func(
@@ -385,8 +384,7 @@ Score.score_dur_func(
 )
 ```
 
-This calls the given function to compute
-the duration based on note attributes.
+Calls the given function to compute the duration based on note attributes.
 For example:
 
 ```python
@@ -396,8 +394,6 @@ Score.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
 shortens all notes longer than an eighth by a sixteenth;
 i.e. it leaves a small gap until the next note.
 
-### Setting note score-time durations with a repeating pattern
-
 ```python
 Score.dur_pattern(
     dur_array: list[float],
@@ -405,6 +401,6 @@ Score.dur_pattern(
     t1: float
 )
 ```
-sets the duration of notes with score times in [t0, t1)
+sets the score duration of notes with score times in [t0, t1)
 to the values in `dur_array`,
 cycling through these values indefinitely.
