@@ -220,36 +220,44 @@ roller(
 ): list[float]
 ```
 
-Rolling a chord may cause it to collide with adjacent notes.
+Rolling a chord may cause it to overlap adjacent notes.
 You can prevent this with `pause_before()` or `pause_after()`.
 
-## General timing functions
+## Adjusting note start times
+
+These functions change the start times of notes.
+The end time is not changed.
 
 ```python
-Score.t_adjust_list(
-    offsets: list[float],
-    selector: Selector
+Score.start_adjust(
+    offset: float,
+    selector: Selector,
+    is_perf: bool = True
 )
 ```
 
-`offsets` is a list of time offsets (seconds).
+The given time offset is added to the start times of all notes
+satisfying the selector.
+If `is_perf` is set, the adjustment is in performance time;
+otherwise it's in score time.
+
+```python
+Score.start_adjust_list(
+    offsets: list[float],
+    selector: Selector,
+    is_perf: bool = True
+)
+```
+
+`offsets` is a list of time offsets.
 They are added to the start times of notes satisfying the selector,
 in time order.
 
 ```python
-Score.t_adjust_notes(
-    offset: float,
-    selector: Selector
-)
-```
-
-The given time offset (seconds) is added to the start times of all notes
-satisfying the selector.
-
-```python
-Score.t_adjust_func(
+Score.start_adjust_func(
     func: NoteToFloat,
-    selector: Selector
+    selector: Selector,
+    is_perf: bool = True
 ):
 ```
 

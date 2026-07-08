@@ -198,7 +198,6 @@ You can express an ornament
 (trill, mordent, turn, etc.) directly, as a list of notes.
 However, it's useful to have ornament constructs that
 * are compact (you don't have to list all the notes in a trill)
-* make it clear that it's an ornament
 * do the timing calculations for you
 * generate tags
 so that you can add nuance (timing, volume, articulation)
@@ -206,8 +205,8 @@ to specific ornaments, or ornaments of a particular type.
 
 ## Initial ornaments
 
-Numula supports a class of ornaments that we call 'initial ornaments'.
-These consist of a sequence of 'ornament notes'
+Numula supports a class of ornaments called 'initial ornaments'
+that consist of a sequence of 'ornament notes'
 optionally followed by a 'main note', with the restrictions that:
 
 * the ornament notes have equal score duration;
@@ -226,7 +225,7 @@ its duration is reduced accordingly.
 If the duration of the ornament exceeds the nominal
 duration of the main note, the main note does not sound.
 
-Not all ornaments are initial; for example:
+An ornament is not initial if, for example,
 * the rhythm changes, e.g. a triplet at the end of a trill;
 * the ornament (e.g. a turn) is in the middle of the main note.
 
@@ -244,49 +243,41 @@ see https://en.wikipedia.org/wiki/Ornament_(music)).
 
 Ornaments followed by the main note:
 
-trill
 ```
+trill
 (21)2
 (12)
-```
+
 trill with turn
-```
 (21)0
 (12)10
-```
+
 lower mordent
-```
 (10)
-```
+
 upper mordent
-```
 (12)
-```
+
 mordent with turn
-```
 (21)0
-```
+
 upward mordent
-```
 0(12)
-```
+
 downward _mordent
-```
 210(12)
 ```
 
-ornaments that end with the main note:
-turn
+Ornaments that end with the main note:
 ```
+turn
 2101
 12101
-```
+
 upward mordent with turn
-```
 01(21)01
-```
+
 downward mordent with turn
-```
 2101(21)01
 ```
 ## Python API
@@ -340,7 +331,7 @@ You could do this as follows:
 ```
 for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
     pft = sh_tempo('40 1/1 80')
-    pft.normalize_dur()
+    pft.normalize_dur(x.dur)
     ns.tempo_adjust_pft(
         pft,
         x.t0,
@@ -349,7 +340,6 @@ for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
     )
 ```
 
-## Shorthand notation
+## Shorthand notation of ornaments
 
-Scores with ornaments can be expressed using
-[[shorthand score notation]] rather than the Python API.
+Numula's [[shorthand score notation]] lets you express ornaments.
