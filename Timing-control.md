@@ -1,19 +1,21 @@
 ## Time coordinate systems
 
-"Score time" is the coordinate system in which note durations
+Numula uses two time coordinate systems:
+
+* **Score time** is the system in which note times and durations
 are originally specified.
 The unit is a 4-beat measure; e.g., 1/4 (0.25) is a quarter note.
 
-"Performance time" is the system in which notes are performed.
+* **Performance time** is the system in which notes are performed.
 The unit is seconds; i.e. real time.
 
 Each note has a start time and duration (sounding time) in each system:
 
 ```python
-n.time             # score time
-n.dur
-n.perf_time        # performance time
-n.perf_dur
+n.time              # score start time
+n.dur               # score duration
+n.perf_time         # performance start time
+n.perf_dur          # performance duration
 ```
 
 Numula supports three classes of timing adjustment, with different musical uses.
@@ -24,27 +26,34 @@ which can vary linearly or exponentially.
 The tempo function can include pauses before and/or after particular times.
 Tempo functions are represented as PFTs.
 
-* **Articulation control**:
+* **Adjusting note durations**:
 Note durations (in either score time or performance time)
 can be scaled or set to particular values,
 to express legato, portamento, and staccato.
 You can do this in various ways,
-including continuous variation of articulation using a PFT.
+including continuous variation using a PFT.
 
-* **Time shifting**.
-Notes can be shifted - moved earlier or later - in performance time.
-Generally the duration is changed so that the end time of the note remains fixed.
+* **Adjusting note starts**.
+Notes can be shifted - moved earlier or later - in score or performance time.
+Generally the duration is changed
+so that the end time of the note remains fixed.
 Other notes are not changed.
 There are various functions for doing this.
 For example, you can "roll" a chord with specified shifts for each chord note.
-You can specify, using a PFT, a pattern of shifts for creating
-"agogic accents" in which melody notes are played slightly after accompaniment notes.
+You can specify, using a PFT, a pattern of "agogic accents"
+in which melody notes are played slightly after accompaniment notes.
 
 These adjustments can be layered.
 For example, you could use several layers of tempo adjustment,
 followed by time shifting.
-The only constraint is that adjustments to score time
-must precede adjustments to performance time.
+
+However, the adjustments must be applied in the following order:
+
+* First, adjustments of score times (start and/or duration).
+
+* Second, tempo control.
+
+* Third, adjustments of performance times (start and/or duration).
 
 In most cases these adjustments can be described by
 [shorthand notations](Shorthand-timing-notation).
