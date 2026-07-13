@@ -45,33 +45,42 @@ For example, you can "roll" a chord with specified shifts for each chord note.
 You can specify, using a PFT, a pattern of "agogic accents"
 in which melody notes are played slightly after accompaniment notes.
 
-These adjustments can be layered.
-For example, you could use several layers of tempo adjustment,
-followed by time shifting.
-
-However, the adjustments must be applied in the following order:
-
-* First, adjustments of score times (start and/or duration).
-
-* Second, tempo control.
-
-* Third, adjustments of performance times (start and/or duration).
-
 In most cases these adjustments can be described by
 [shorthand notations](Shorthand-timing-notation).
 Use these in preference to the lower-level interfaces described here.
 
+Adjustments can be layered.
+For example, you might use several layers of tempo control,
+followed by note start adjustments.
+
+The adjustments must be applied in the following order:
+
+1. Adjustments of score times (start and/or duration).
+
+2. Tempo control.
+
+3. Adjustments of performance times (start and/or duration).
+
 ## Tempo control
 
 You can vary the tempo of some or all notes in a `Score` using a PFT.
-The value of the PFT is a multiplicative factor that can be thought of as beats per minute.
+The value of the PFT has three possible 'modes':
+
+* `TIME_PSEUDO_TEMPO`: larger values mean faster.
+60 means no change; 120 means twice as fast, 30 means half as fast.
+This is the default mode.
+* `TIME_TEMPO`: similar semantics, but computed in different
+and less efficient way.
+* `TIME_INVERSE_TEMPO`: the PFT value is performance time
+per unit score time; larger is slower.
+
 The PFT segments are typically `Linear` or `ExpCurve`.
 An additional PFT primitive is available:
 
 ```python
 from numula.nuance import *
 
-Delta(
+Pause(
     dt: float,
     after: bool = False
 )
@@ -80,7 +89,6 @@ Delta(
 This inserts a pause of `dt` seconds at the current PFT time.
 If `after` is True, the pause occurs after notes that begin at this time;
 otherwise, before.
-
 
 To adjust the tempo of a set of notes:
 
@@ -100,18 +108,10 @@ to the selected notes.
 If no selector is given, the adjustment is also applied to pedal events during
 the domain of the PFT.
 
-The value of the PFT is in units of beats per minute.
-
-This is typically used to set the overall (time-varying) tempo of a piece.
-Additional fluctuations can be layered on top of this.
 If "normalize" is True, the adjustment is scaled so that the adjusted notes
-synch up with other notes at the end of the period.
+synch up with other notes at the end.
 This can be used, for example, to apply rubato to right hand notes
 without modifying the left hand.
-
-The same units (beats per minute) are used in specifying these
-additional fluctuations, but their meaning is different:
-120 means speed up by a factor of two, 30 means slow down by a factor of two.
 
 Example:
 
@@ -143,9 +143,10 @@ while not changing the LH.
 The source code is [here](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py);
 the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3).
 
-## Pauses
+### Pauses
 
-To add individual pauses:
+You can add pauses using a PFT with `Pause` primitives, as described above.
+Alternatively, you can add individual pauses:
 
 ```python
 Score.pause_before(
@@ -191,42 +192,43 @@ The end time is not changed.
 ```python
 Score.start_adjust(
     offset: float,
-    selector: Selector,
+    selector: Selector = None,
     is_perf: bool = True
 )
 ```
 
-The given time offset is added to the start times of all notes
-satisfying the selector.
+The given time offset is added to the start times of the selected notes.
 If `is_perf` is set, the adjustment is in performance time;
 otherwise it's in score time.
 
 ```python
 Score.start_adjust_list(
     offsets: list[float],
-    selector: Selector,
+    selector: Selector = None,
     is_perf: bool = True
 )
 ```
 
 `offsets` is a list of time offsets.
-They are added to the start times of notes satisfying the selector,
+They are added to the start times of selected notes,
 in time order.
 
 ```python
 Score.start_adjust_func(
     func: NoteToFloat,
-    selector: Selector,
+    selector: Selector = None,
     is_perf: bool = True
 ):
 ```
 
-For each note satisfying the selector,
-the given function is called with that note,
+For each selected note, the given function is called with that note,
 and the result is added to the note's start time.
 
 ```python
-Score.start_adjust_pft(pft: PFT, selector: Selector=None)
+Score.start_adjust_pft(
+    pft: PFT,
+    selector: Selector=None
+)
 ```
 Move notes earlier or later in performance time according to the value of a PFT.
 
@@ -272,7 +274,7 @@ roller(
 Rolling a chord may cause it to overlap adjacent notes.
 You can prevent this with `pause_before()` or `pause_after()`.
 
-### Random time perturbation
+### Random start time perturbation
 
 ```python
 Score.t_random_uniform(
