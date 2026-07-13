@@ -18,7 +18,9 @@ n.perf_time         # performance start time
 n.perf_dur          # performance duration
 ```
 
-Numula supports three classes of timing adjustment, with different musical uses.
+## Types of timing adjustment
+
+Numula supports three types of timing adjustment, with different musical uses.
 
 * **Tempo control**: the performance times of note starts and ends are
 changed according to a 'tempo function,
@@ -59,7 +61,7 @@ In most cases these adjustments can be described by
 [shorthand notations](Shorthand-timing-notation).
 Use these in preference to the lower-level interfaces described here.
 
-## Adjusting tempo with a PFT
+## Tempo control
 
 You can vary the tempo of some or all notes in a `Score` using a PFT.
 The value of the PFT is a multiplicative factor that can be thought of as beats per minute.
@@ -85,10 +87,10 @@ To adjust the tempo of a set of notes:
 ```python
 Score.tempo_adjust_pft(
     pft: PFT,
-    t0: float,
+    t0: float = 0,
     selector: Selector = None,
     normalize: bool = False,
-    bpm: bool = True
+    mode: int = TIME_PSEUDO_TEMPO
 )
 ```
 
@@ -181,47 +183,6 @@ Insert gaps of those durations before those times.
 This is the same as a sequence of `pause_before(... connect=False)` calls,
 but it's more efficient because the score is traversed just once.
 
-## Rolled chords
-
-```python
-Score.roll(
-    t: float,
-    offsets: list[float],
-    is_up: bool = True,
-    selector: Selector = None
-)
-```
-
-`offsets` is a list of time offsets.
-These offsets are added to the performance start times
-of selected notes that start at score time `t`.
-Note durations are modified so that end times remain the same.
-
-If `is_up` is true, offsets are applied from bottom pitch upwards;
-otherwise from top pitch downward.
-
-You can use the NumPy `linspace()` function to generate evenly-spaced lists, e.g.
-
-```python
-import numpy as np
-score.roll(t, np.linspace(-.5, .1, 6))
-```
-does a roll with 6 offsets ranging from -.5 to .1.
-
-For more interesting and realistic rolls, you can use
-```
-roller(
-    n: int,             # how many notes
-    t0, t1: float,      # offsets of first and last notes
-    ratio: float = 1,   # ratio of each interval to previous one
-                        # e.g. .5 makes the roll speed up as it goes
-    m0=0: float, m1=0: float    # increment initial, final interval by these
-): list[float]
-```
-
-Rolling a chord may cause it to overlap adjacent notes.
-You can prevent this with `pause_before()` or `pause_after()`.
-
 ## Adjusting note start times
 
 These functions change the start times of notes.
@@ -269,7 +230,49 @@ Score.start_adjust_pft(pft: PFT, selector: Selector=None)
 ```
 Move notes earlier or later in performance time according to the value of a PFT.
 
-## Random time perturbation
+
+### Rolled chords
+
+```python
+Score.roll(
+    t: float,
+    offsets: list[float],
+    is_up: bool = True,
+    selector: Selector = None
+)
+```
+
+`offsets` is a list of time offsets.
+These offsets are added to the performance start times
+of selected notes that start at score time `t`.
+Note durations are modified so that end times remain the same.
+
+If `is_up` is true, offsets are applied from bottom pitch upwards;
+otherwise from top pitch downward.
+
+You can use the NumPy `linspace()` function to generate evenly-spaced lists, e.g.
+
+```python
+import numpy as np
+score.roll(t, np.linspace(-.5, .1, 6))
+```
+does a roll with 6 offsets ranging from -.5 to .1.
+
+For more interesting and realistic rolls, you can use
+```
+roller(
+    n: int,             # how many notes
+    t0, t1: float,      # offsets of first and last notes
+    ratio: float = 1,   # ratio of each interval to previous one
+                        # e.g. .5 makes the roll speed up as it goes
+    m0=0: float, m1=0: float    # increment initial, final interval by these
+): list[float]
+```
+
+Rolling a chord may cause it to overlap adjacent notes.
+You can prevent this with `pause_before()` or `pause_after()`.
+
+### Random time perturbation
 
 ```python
 Score.t_random_uniform(
@@ -293,7 +296,7 @@ the offset is chosen from a normal distribution with mean zero
 and the given standard deviation.
 Offsets with sigma > max_sigma are not used.
 
-## Articulation
+## Adjusting note durations
 
 If you use [textual notation](Textual-score-notation) to specify a score,
 each note's duration is the time until the next note.
