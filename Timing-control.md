@@ -148,6 +148,7 @@ the audio result is [here](https://continuum-hypothesis.com/numula/nocturne.mp3)
 You can add pauses using a PFT with `Pause` primitives, as described above.
 Alternatively, you can add individual pauses:
 
+---
 ```python
 Score.pause_before(
     t: float,
@@ -162,6 +163,7 @@ If `connect` is true,
 earlier notes that end at or after `t` are elongated;
 e.g. legato is preserved.
 
+---
 ```python
 Score.pause_after(
     t: float,
@@ -172,6 +174,7 @@ Score.pause_after(
 Add a pause of `dt` seconds after score time `t`.
 Notes that start at `t` are elongated.
 
+---
 ```python
 Score.pause_before_list(
     ts: list[float],
@@ -189,6 +192,7 @@ but it's more efficient because the score is traversed just once.
 These functions change the start times of notes.
 The end time is not changed.
 
+---
 ```python
 Score.start_adjust(
     offset: float,
@@ -201,6 +205,7 @@ The given time offset is added to the start times of the selected notes.
 If `is_perf` is set, the adjustment is in performance time;
 otherwise it's in score time.
 
+---
 ```python
 Score.start_adjust_list(
     offsets: list[float],
@@ -213,6 +218,7 @@ Score.start_adjust_list(
 They are added to the start times of selected notes,
 in time order.
 
+---
 ```python
 Score.start_adjust_func(
     func: NoteToFloat,
@@ -224,6 +230,7 @@ Score.start_adjust_func(
 For each selected note, the given function is called with that note,
 and the result is added to the note's start time.
 
+---
 ```python
 Score.start_adjust_pft(
     pft: PFT,
