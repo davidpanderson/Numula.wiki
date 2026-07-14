@@ -305,36 +305,49 @@ each note's duration is the time until the next note.
 In other words, the default articulation is perfect legato.
 You can change the articulation - staccato, portamento, etc. -
 by adjusting note durations, in either score or performance time.
-
-### Adjusting the performance-time durations of selected notes
-
+---
 ```python
-Score.perf_dur_abs(
+Score.adjust_dur_abs(
     dur: float,
-    selector: Selector = None
+    selector: Selector = None,
+    is_perf: bool = True
 )
 ```
-Set the performance duration of the selected notes to the given value.
+Set the duration (performance or score, depending on `is_perf`)
+of the selected notes to the given value.
 
+---
 ```python
-Score.perf_dur_rel(
+Score.adjust_dur_rel(
     factor: float,
-    selector: Selector = None
+    selector: Selector = None,
+    is_perf: bool = True
 )
 ```
 
-Multiply the performance duration of the selected notes by the given factor.
+Multiply the duration of the selected notes by the given factor.
 
+---
 ```python
-Score.perf_dur_func(
+Score.adjust_dur_func(
     func: NoteToFloat,
-    selector: Selector = None
+    selector: Selector = None,
+    is_perf: bool = True
 )
 ```
 
 Call the given function to compute
-the performance duration based on note attributes.
+the duration based on note attributes.
+For example:
 
+```python
+Score.adjust_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8, is_perf=False)
+```
+
+shortens all notes longer than an eighth by a sixteenth;
+i.e. it leaves a small gap until the next note.
+
+---
 ```python
 Score.perf_dur_pft(
     pft: PFT,
@@ -364,6 +377,7 @@ Score.perf_dur_pft(
 varies the articulation of right-hand notes linearly from
 staccato to legato over a 4/4 measure, starting at the beginning of the score.
 
+---
 ```python
 Score.slur(slur_tag:str, selector:Selector, ratio:float)
 ```
@@ -372,41 +386,7 @@ If a note N is tagged as slurred, and so is the following note M,
 multiply N's performance duration by the given ratio
 (i.e., if ratio>1, so that it overlaps M).
 
-### Adjusting the score-time durations of selected notes
-
-```python
-Score.score_dur_abs(
-    dur: float,
-    selector: Selector = None
-)
-```
-sets the score duration of the selected notes to the given value.
-
-```python
-Score.score_dur_rel(
-    factor: float,
-    selector: Selector = None
-)
-```
-
-multiplies the score duration by the given factor.
-
-```python
-Score.score_dur_func(
-    func: NoteToFloat,
-    selector: Selector = None
-)
-```
-
-Calls the given function to compute the duration based on note attributes.
-For example:
-
-```python
-Score.score_dur_func(lambda n: n.dur-1/16, lambda n: n.dur>1/8)
-```
-
-shortens all notes longer than an eighth by a sixteenth;
-i.e. it leaves a small gap until the next note.
+---
 
 ```python
 Score.dur_pattern(

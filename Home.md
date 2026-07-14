@@ -40,8 +40,8 @@ Piano pieces rendered with Numula, using Pianoteq to generate the audio:
 
 With Numula, you can:
 
-* Define variations in tempo and dynamics using linear and exponential primitives.
-* Insert pauses and shift notes forward or backwards in time.
+* Define variations in tempo and dynamics using linear and exponential functions.
+* Insert pauses, and shift notes forward or backwards in time.
 * Emphasize and de-emphasize notes.
 * Vary articulation.
 * Add random jitter to the timing or volume of notes.
@@ -72,7 +72,7 @@ pip install numpy
 pip install scipy
 pip install readchar
 ```
-Many of the examples assume you have Pianoteq,
+Some of the examples assume you have Pianoteq,
 but you can also generate MIDI files and play them by other means.
 
 ## Installing Numula
