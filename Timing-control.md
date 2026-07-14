@@ -359,7 +359,7 @@ i.e. it leaves a small gap until the next note.
 
 ---
 ```python
-Score.perf_dur_pft(
+Score.adjust_dur_pft(
     pft: PFT,
     t0: float,
     selector: Selector = None,
@@ -378,7 +378,7 @@ Adjust the performance duration of selected notes using a PFT.
 For example:
 
 ```python
-Score.perf_dur_pft(
+Score.adjust_dur_pft(
     [Linear(.1, 1.2, 4/4)],
     0, lambda n: 'rh' in n.tags
 )

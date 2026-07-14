@@ -342,4 +342,5 @@ for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
 
 ## Shorthand notation of ornaments
 
-Numula's [[shorthand score notation]] lets you express ornaments.
+Numula's [shorthand score notation](shorthand-score-notation#ornaments)
+lets you express ornaments compactly.

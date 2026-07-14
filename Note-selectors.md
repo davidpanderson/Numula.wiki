@@ -31,14 +31,14 @@ def top_eighths(note):
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
 Given a `Score` `ns`,
-you could change the performed duration of these notes to .3 seconds by calling
+you could change the performance duration of these notes to .3 seconds by calling
 
 ```python
-Score.perf_dur_abs(.3, top_eighths)
+Score.adjust_dur_abs(.3, top_eighths)
 ```
 
 For brevity, selectors can be specified as lambda functions:
 
 ```python
-Score.perf_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+Score.adjust_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
 ```

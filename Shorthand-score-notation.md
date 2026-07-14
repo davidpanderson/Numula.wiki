@@ -196,13 +196,13 @@ Default yes.
 
 For example,
 ```
-1/4 b orn[0(10) c b 1/16 reps=2 tag=a tag=b] d
+1/4 b orn[0(10) c b 1/16 reps=2 tag=foo tag=bar] d
 ```
 produces
 ```
 1/4 b 1/64 c b c b 3/16 c 1/4 d
 ```
-with tags 'a' and 'b' on the ornament notes.
+with tags 'foo' and 'bar' on the ornament notes.
 
 # Entering long scores
 
