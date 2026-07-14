@@ -305,7 +305,9 @@ each note's duration is the time until the next note.
 In other words, the default articulation is perfect legato.
 You can change the articulation - staccato, portamento, etc. -
 by adjusting note durations, in either score or performance time.
+
 ---
+
 ```python
 Score.adjust_dur_abs(
     dur: float,
@@ -313,6 +315,7 @@ Score.adjust_dur_abs(
     is_perf: bool = True
 )
 ```
+
 Set the duration (performance or score, depending on `is_perf`)
 of the selected notes to the given value.
 
@@ -353,7 +356,7 @@ Score.perf_dur_pft(
     pft: PFT,
     t0: float,
     selector: Selector = None,
-    rel: bool = True
+    is_rel: bool = True
 )
 ```
 Adjust the performance duration of selected notes using a PFT.
@@ -361,7 +364,7 @@ Adjust the performance duration of selected notes using a PFT.
 * `pft` is a PFT that describes time-varying articulation according to `rel`
 * `t0`: the score time when the adjustment begins
 * `selector`: an optional selector
-* `rel`: if True, the duration of a note at time T is multiplied
+* `is_rel`: if True, the duration of a note at time T is multiplied
   by the value of the PFT at T.
   If False, the duration is set to the value of the PFT.
 
