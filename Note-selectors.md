@@ -1,6 +1,6 @@
-Many of the nuance functions let you select a set of notes
-using a "selector" function:
-a boolean-valued function taking a `Note` argument.
+Many of the nuance functions let you select sets of notes
+using "selector" functions:
+boolean-valued functions taking a `Note` argument.
 
 Selectors have the type
 
@@ -31,14 +31,18 @@ def top_eighths(note):
 selects eighth notes that are topmost
 (i.e. the highest sounding note at their start time).
 Given a `Score` `ns`,
-you could change the performance duration of these notes to .3 seconds by calling
+you could then change the performance duration of these notes
+to .3 seconds by calling
 
 ```python
-Score.adjust_dur_abs(.3, top_eighths)
+ns.adjust_dur_abs(.3, top_eighths)
 ```
 
 For brevity, selectors can be specified as lambda functions:
 
 ```python
-Score.adjust_dur_abs(.3, lambda n: n.dur == 1/8 and 'top' in n.tags)
+ns.adjust_dur_abs(
+    .3,
+    lambda n: n.dur == 1/8 and 'top' in n.tags
+)
 ```

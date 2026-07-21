@@ -25,7 +25,8 @@ Linear(
     closed_end = False
 )
 ```
-that defines a segment varying linearly from `y0` to `y1` over a time interval `dt`.
+that defines a segment varying linearly from `y0` to `y1`
+over a time interval `dt`.
 
 PFTs can be used for a variety of purposes:
 
@@ -52,10 +53,10 @@ For example,
 
 specifies a function whose value at time 4/4
 (the start of the 2nd measure) is 2.
-Numula will complain if a PFT used for volume control
-has missing or inconsistent values at segment boundaries
-(it's OK if adjacent segments are both closed at their boundary
-as long as they have the same value there).
+Numula will complain if a PFT
+has missing or inconsistent values at segment boundaries.
+It's OK if adjacent segments are both closed at their shared endpoint
+as long as they have the same value there.
 
 
 The primitive
