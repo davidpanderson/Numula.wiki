@@ -197,103 +197,52 @@ attenuates the volume of notes in 4/4 measures based on their position:
 You can express an ornament
 (trill, mordent, turn, etc.) directly, as a list of notes.
 However, it's useful to have ornament constructs that
-* are compact (you don't have to list all the notes in a trill)
 * do the timing calculations for you
-* generate tags
-so that you can add nuance (timing, volume, articulation)
-to specific ornaments, or ornaments of a particular type.
+* generate tags so that you can add nuance (timing, volume, articulation)
+to specific ornaments, or to ornaments of a particular type.
 
 ## Initial ornaments
 
-Numula supports a class of ornaments called 'initial ornaments'
-that consist of a sequence of 'ornament notes'
-optionally followed by a 'main note', with the restrictions that:
+Numula supports a class of ornaments called 'initial ornaments'.
+Such ornaments are described by
 
-* the ornament notes have equal score duration;
-* the ornament involves 3 pitches:
-the pitch of the main note, and 'upper' and 'lower' pitches,
-typically a half or whole step from the main pitch.
+* a list of pitches P1...Pn
+* a start time T
+* a 'total duration' A
+* an 'ornament duration B <= A
+* a flag `before` indicating whether the ornament is before or after the beat.
 
-There are two timing options:
+The semantics are as follows:
 
-* 'before': the ornament notes are before the nominal start time
-of the main note.
-* 'after': the ornament notes begin at the nominal start time
-of the main note.
-The main note sounds after the ornament notes;
-its duration is reduced accordingly.
-If the duration of the ornament exceeds the nominal
-duration of the main note, the main note does not sound.
+If `before` is True, B must be strictly less than A.
+Notes with pitches P1...Pn-1 are played, uniformly spaced,
+in the interval from T-B to T.
+A note with pitch Pn is played at T, with duration A.
+
+If `before` is False and B < A,
+notes with pitches P1...Pn-1 are played, uniformly spaced,
+in the interval from T to T+B.
+A note with pitch Pn is played at T+B, with duration A-B.
+
+If `before` is False and B = A,
+notes with pitches P1...Pn are played, uniformly spaced,
+in the interval from T to T+B.
 
 An ornament is not initial if, for example,
 * the rhythm changes, e.g. a triplet at the end of a trill;
 * the ornament (e.g. a turn) is in the middle of the main note.
 
-## Ornament patterns
-
-An 'ornament pattern' is a sequence of main/upper/lower pitches
-possibly with a repeating part.
-We use a textual notation where
-the lower, main, and upper notes are represented by 0, 1, and 2,
-and the repeating part is enclosed in ().
-
-Some example:
-(note: the terminology for ornament patterns is inconsistent
-see https://en.wikipedia.org/wiki/Ornament_(music)).
-
-Ornaments followed by the main note:
-
-```
-trill
-(21)2
-(12)
-
-trill with turn
-(21)0
-(12)10
-
-lower mordent
-(10)
-
-upper mordent
-(12)
-
-mordent with turn
-(21)0
-
-upward mordent
-0(12)
-
-downward _mordent
-210(12)
-```
-
-Ornaments that end with the main note:
-```
-turn
-2101
-12101
-
-upward mordent with turn
-01(21)01
-
-downward mordent with turn
-2101(21)01
-```
 ## Python API
 
 To add an ornament to a `Score`:
 ```
 score.append_ornament(
-    pattern:str, pitches:list[int], nreps:int, before:bool,
+    pitches:list[int], before:bool,
     orn_dur:float, total_dur:float, tags:list[str]
 )
 ```
-`pattern`: the ornament pattern.
 
-`pitches`: the pitches corresponding to 0, 1, and 2 in the pattern.
-
-`nreps`: the number of repetitions of the pattern's repeated part.
+`pitches`: the pitches in time order.
 
 `before`: whether the ornament is before or after the beat.
 
@@ -306,17 +255,12 @@ This might include a unique ID for the ornament and/or
 a name for a group of ornaments.
 
 `append_ornament()` adds notes to the score.
-Each note is tagged with
-
-* `lower`, `main`, or `upper`
-* the ornament's tags
-
+Each note is tagged with the ornament's tags.
 It also makes an 'ornament record' and adds it to a list in the score.
 The record `r` contains:
 ```
 r.t0: the start time
 r.dur: the duration
-r.pattern: the pattern
 r.tags
 ```
 
@@ -331,10 +275,10 @@ You could do this as follows:
 ```
 for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
     pft = sh_tempo('40 1/1 80')
-    pft.normalize_dur(x.dur)
+    pft.normalize_dur(orn.dur)
     ns.tempo_adjust_pft(
         pft,
-        x.t0,
+        orn.t0,
         lambda n: 'foo' in n.tags,
         normalize = True
     )

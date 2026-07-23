@@ -174,20 +174,14 @@ The construct cannot be nested.
 You can express an [initial ornament](Scores#ornaments)
 using the `orn` construct:
 ```
-orn[pattern pitch0 pitch1 pitch2 dur reps=N tag=x tag=y...]
+orn[pitch1 ... pitchn dur tag=x tag=y...]
 ```
 Parameters:
 
-`pattern`: the ornament pattern
-
-`pitch0 pitch1 pitch2`: the pitches corresponding to 0/1/2 in the pattern.
-You don't need to supply a third pitch if the pattern contains only 0 and 1.
-You can specity `-` as pitch0 if the pattern contains only 1 and 2.
+`pitch1 ... pitchn`: the sequence of pitches.
+You can express repetition with the `*n ... *` construct.
 
 `dur`: the total duration of the ornament notes.
-
-`reps`: if the pattern has a repeated part,
-the number of repetitions.  Default 1.
 
 `tag=x`: tags to be added to the ornament notes.
 
@@ -196,7 +190,7 @@ Default yes.
 
 For example,
 ```
-1/4 b orn[0(10) c b 1/16 reps=2 tag=foo tag=bar] d
+1/4 b orn[b *2 c b * c 1/16 tag=foo tag=bar] d
 ```
 produces
 ```
