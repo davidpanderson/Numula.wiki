@@ -14,7 +14,7 @@ You can specify the scores using a powerful textual notation.
 * To create compositions that are partly or entirely algorithmic.
 
 The output of a Numula program is a MIDI file that you can play
-with a software synthesizer such as [Pianoteq](https://www.modartt.com/).
+with a synthesizer; I use [Pianoteq](https://www.modartt.com/).
 
 Numula has [[spatialization]] features that let you create .WAV files,
 then process these files to
@@ -53,7 +53,7 @@ or subsets of notes selected on the basis of time, pitch,
 chord position, offset within a measure,
 or "tags" that you can associate with notes.
 For example, you can accentuate a particular fugue voice,
-or to define a rubato that's applied only to the right hand.
+or define a rubato that's applied only to the right hand.
 
 The adjustments are specified separately from the score
 (analogous to CSS and HTML).
@@ -99,22 +99,21 @@ Note: there's a Numula package on PyPi, but don't use it; it's not maintained.
 
 ## Running the examples
 
-Works on Windows; should work on other platforms.
+The following works on Windows, and should work on other platforms.
 
 * Install Numula as described above.
 * Install the current version of Pianoteq.
 * Run Idle (the Python GUI).
-* In Idle, open 'numula/examples/pianoteq_server.py' and run it by pressing Fn-F5.  A Pianoteq window should open.
-* Open one of the examples, say 'numula/examples/wasserklavier.py' and run it using Fn-F5.  It should play.
+* In Idle, open `numula/examples/pianoteq_server.py` and run it by pressing Fn-F5.  A Pianoteq window should open.
+* Open one of the examples, say `numula/examples/wasserklavier.py` and run it using Fn-F5.  It should play.
 
 ## Bugs and feature requests
 
-If you find a bug in Numula please create an issue in this repo.
+If you find a bug in Numula, please create an issue in this repo.
 
 Each time I make a new piece with Numula, I need new features.
 You'll probably find this too.
-If so, please create an issue explaining what you need,
-and I'll try to provide it.
+If so, please create an issue explaining what you need, and I'll try to provide it.
 
 ## Notes
 

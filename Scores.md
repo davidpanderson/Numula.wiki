@@ -194,11 +194,11 @@ attenuates the volume of notes in 4/4 measures based on their position:
 
 # Ornaments
 
-You can express an ornament
+You could express an ornament
 (trill, mordent, turn, etc.) directly, as a list of notes.
-However, it's useful to have ornament constructs that
-* do the timing calculations for you
-* generate tags so that you can add nuance (timing, volume, articulation)
+However, it's useful to have an ornament construct that
+* does the timing calculations for you
+* generates tags so that you can add nuance (timing, volume, articulation)
 to specific ornaments, or to ornaments of a particular type.
 
 ## Initial ornaments
@@ -217,7 +217,7 @@ The semantics are as follows:
 If `before` is True, B must be strictly less than A.
 Notes with pitches P1...Pn-1 are played, uniformly spaced,
 in the interval from T-B to T.
-A note with pitch Pn is played at T, with duration A.
+A note with pitch Pn and duration A is played at T.
 
 If `before` is False and B < A,
 notes with pitches P1...Pn-1 are played, uniformly spaced,
@@ -244,13 +244,13 @@ score.append_ornament(
 
 `pitches`: the pitches in time order.
 
-`before`: whether the ornament is before or after the beat.
+`before`: whether the ornament is before the beat.
 
 `orn_dur`: the duration of the ornament notes.
 
 `total_dur`: the duration of the ornament notes plus the main note.
 
-`tags`: the list of tags.
+`tags`: a list of tags.
 This might include a unique ID for the ornament and/or
 a name for a group of ornaments.
 
@@ -260,22 +260,23 @@ It also makes an 'ornament record' and adds it to a list in the score.
 The record `r` contains:
 ```
 r.t0: the start time
-r.dur: the duration
+r.orn_dur: the duration of the ornament notes
+r.total_dur: the total duration
 r.tags
 ```
 
 ## Adding nuance to ornaments
 
-It's easy to add nuance to ornaments.
+You can add nuance (timing, volume) to ornaments.
 Suppose, for example, that in all ornaments tagged 'foo',
 you want ornament notes to speed up by a factor of two during the ornament,
-without changing its overall duration.
+without changing its duration.
 You could do this as follows:
 
 ```
 for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
     pft = sh_tempo('40 1/1 80')
-    pft.normalize_dur(orn.dur)
+    pft.scale_dur(orn.orn_dur)
     ns.tempo_adjust_pft(
         pft,
         orn.t0,
@@ -283,6 +284,12 @@ for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
         normalize = True
     )
 ```
+Note that:
+
+* the duration of the PFT (1 measure) is scaled to
+the duration of each ornament;
+* the tempo adjustment is normalized
+so that the duration of the ornament is not changed.
 
 ## Shorthand notation of ornaments
 

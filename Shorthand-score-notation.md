@@ -181,7 +181,7 @@ Parameters:
 `pitch1 ... pitchn`: the sequence of pitches.
 You can express repetition with the `*n ... *` construct.
 
-`dur`: the total duration of the ornament notes.
+`dur`: the total score-time duration of the ornament notes.
 
 `tag=x`: tags to be added to the ornament notes.
 
