@@ -203,24 +203,24 @@ with tags 'foo' and 'bar' on the ornament notes.
 Entering long scores can be tedious and error-prone.
 Some tips:
 
-* Break the piece up vertically in a systematic way,
+* Break the piece up horizontally in a systematic way,
 and encode each part in a different `sh_score()` call.
 For a piano piece this might be the left and right hands.
-If there's a little non-sequential stuff,
+If there's some non-sequential stuff,
 use `_` (move backward in time) to represent it.
-If there's a lot (e.g. multiple fugue voices per hand)
+If there's a lot of non-sequential stuff (e.g. multiple fugue voices per hand)
 use multiple `sh_score()` calls.
 
 * Use frequent comments marking the measures, e.g. `|100` for measure 100.
 This will make it easier to find problem notes.
 
-* Break the piece up horizontally into sections,
+* Break the piece up into sections,
 with each section in different `sh_score()` calls.
 This is especially useful if there are repeats.
 
 * As you enter the notes in each section,
 stop frequently to listen to what you have so far.
-It's a lot easier to debug this way.
+It's easier to debug this way.
 
-See[Beethoven op. 57](https://github.com/davidpanderson/Numula/wiki/Example:-appassionata)
+See [Beethoven op. 57](https://github.com/davidpanderson/Numula/wiki/Example:-appassionata)
 for examples.
