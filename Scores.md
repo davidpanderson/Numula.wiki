@@ -194,9 +194,9 @@ attenuates the volume of notes in 4/4 measures based on their position:
 
 # Ornaments
 
-You could express an ornament
-(trill, mordent, turn, etc.) directly, as a list of notes.
-However, it's useful to have an ornament construct that
+You could express ornaments
+(trills, mordents, turns, etc.) directly, as lists of notes.
+However, it's useful to have an 'ornament' construct that
 * does the timing calculations for you
 * generates tags so that you can add nuance (timing, volume, articulation)
 to specific ornaments, or to ornaments of a particular type.
@@ -210,9 +210,10 @@ Such ornaments are described by
 * a start time T
 * a 'total duration' A
 * an 'ornament duration B <= A
-* a flag `before` indicating whether the ornament is before or after the beat.
+* a flag `before` indicating whether the ornament
+is before or after the start time.
 
-The semantics are as follows:
+The timing semantics are as follows:
 
 If `before` is True, B must be strictly less than A.
 Notes with pitches P1...Pn-1 are played, uniformly spaced,
@@ -227,6 +228,10 @@ A note with pitch Pn is played at T+B, with duration A-B.
 If `before` is False and B = A,
 notes with pitches P1...Pn are played, uniformly spaced,
 in the interval from T to T+B.
+
+In the first two cases, the first n-1 notes are called
+'ornament notes' but the last note is not.
+In the last case, all notes are ornament notes.
 
 An ornament is not initial if, for example,
 * the rhythm changes, e.g. a triplet at the end of a trill;
@@ -250,18 +255,19 @@ score.append_ornament(
 
 `total_dur`: the duration of the ornament notes plus the main note.
 
-`tags`: a list of tags.
+`tags`: a list of tags associated with the ornament.
 This might include a unique ID for the ornament and/or
 a name for a group of ornaments.
 
 `append_ornament()` adds notes to the score.
 Each note is tagged with the ornament's tags.
-It also makes an 'ornament record' and adds it to a list in the score.
-The record `r` contains:
+It also makes an 'ornament object' and adds it to a list in the score.
+The object `r` contains:
 ```
 r.t0: the start time
 r.orn_dur: the duration of the ornament notes
 r.total_dur: the total duration
+r.notes: the ornament notes
 r.tags
 ```
 
@@ -280,7 +286,7 @@ for orn in filter(lambda x: 'foo' in x.tags, ns.ornaments):
     ns.tempo_adjust_pft(
         pft,
         orn.t0,
-        lambda n: 'foo' in n.tags,
+        lambda n: n in orn.notes,
         normalize = True
     )
 ```

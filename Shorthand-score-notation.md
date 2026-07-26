@@ -174,19 +174,17 @@ The construct cannot be nested.
 You can express an [initial ornament](Scores#ornaments)
 using the `orn` construct:
 ```
-orn[pitch1 ... pitchn dur tag=x tag=y...]
+orn[pitch_1 ... pitch_n dur tag=x ...]
 ```
 Parameters:
 
-`pitch1 ... pitchn`: the sequence of pitches.
+`pitch_1 ... pitch_n`: the sequence of pitches
+(as relative or absolute names; see above).
 You can express repetition with the `*n ... *` construct.
 
 `dur`: the total score-time duration of the ornament notes.
 
-`tag=x`: tags to be added to the ornament notes.
-
-`slur=yes|no`: whether the tag `slur` is added to the ornament notes.
-Default yes.
+`tag=x`: tags to be added to the ornament.
 
 For example,
 ```
