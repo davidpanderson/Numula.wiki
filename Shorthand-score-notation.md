@@ -14,7 +14,7 @@ returns a `Score` specified by the given string.
 
 For example,
 ```python
-sh_score('1/4 c5 d e')
+sh_score('1/4 c4 d e')
 ```
 returns a `Score` object consisting of quarter-note middle C, D and E.
 
@@ -84,16 +84,17 @@ the notes will keep going up, which is probably not what you want.
 
 ## Notes: absolute pitch
 ```
-c5 or c5+
+c4 or c4+
 ```
 Generate a note with the given pitch,
-specified by the pitch class (a..g), the octave (5 is the octave that starts at middle C)
+specified by the pitch class (a..g), the octave
+(4 is the octave that starts at middle C)
 and optional accidentals as above.
 
 ## Set the current pitch
 
 ```
-#c5
+#c4
 ```
 Set the current pitch to the given value (middle C in this case).
 Don't generate anything.

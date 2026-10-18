@@ -20,7 +20,7 @@ you can write
 ns = sh_score('c d 1/2 e')
 ```
 These produce identical `Score` objects:
-quarter note C5 and D5, followed by half note E5.
+quarter note C4 and D4, followed by half note E4.
 
 Numula provides shorthand notations for:
 
@@ -70,7 +70,7 @@ It can have expressions, function calls, etc. as well as variables.
 
 You can also use substitution to reduce typing, e.g.
 ```python
-cmaj = '[c5 e g]'
+cmaj = '[c4 e g]'
 ns = sh_score(
     f'{cmaj} f e {cmaj} a b {cmaj}'
 )
