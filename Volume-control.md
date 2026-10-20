@@ -4,33 +4,54 @@
 from numula.vol_names import *
 ```
 
-In Numula, the volume (loudness) of a note is represented by floating point 0..1 (soft to loud).
+In Numula, the volume (loudness) of a note
+is represented by floating point 0..1 (soft to loud).
 This is mapped linearly to MIDI 2..127
 (on Pianoteq, 1 doesn't sound for some reason).
+The default initial volume of notes is 0.5.
+
+### Volume adjustment modes
 
 There are three "modes" of volume adjustment.
 In each case there is an adjustment factor X,
 which may vary continuously over time.
 
-`VOL_MULT`: the note volume is multiplied by X,
-which typically is in [0, 2].
+`VOL_MULT`: the note volume is multiplied by X, which is in [0, 2].
 This maps the default volume 0.5 to the full range [0, 1].
-Adjustments that use this mode can be applied in any order.
+This is mathematically nice:
+transformations using this mode can be applied in any order
+with the same result.
+However, a given transformation has less perceived
+effect when applied to soft notes compared to loud notes.
+
+`VOL_SCALE`:
+This is like `VOL_MULT`, but with an attempt to have
+a given transformation have similar perceived effect
+for either soft or loud notes.
+X is in the range [0, 2].
+If X>1, the result is V + (2-V)*(X-1),
+where V is the original note volume.
+If X<1, the result is V + V*(X-1).
 
 `VOL_ADD`: X is added to the note volume.
-X is typically around .1 or .2.
+X is typically around [-0.1, 0.1].
 This is useful for bringing out melody notes when the overall volume is low.
-This can be combined with multiplicative adjustment, but the order matters.
 
 `VOL_SET`: the note volume is set to X/2.  X is in [0, 2].
-(The division by 2 means that you use the same scale as for `VOL_MULT`).
+(The division by 2 means
+that you can use the same `pppp` - `ffff` range as `VOL_MULT`).
+If the adjustment factor is negative, the note volume is not changed;
+this lets you define PFTs that set note volumes during some time periods
+and not others.
 
-Multiple adjustments can result in levels > 1;
-if this happens, a warning message is shown
-and the volume is set to 1.
+Multiple adjustments can result in levels outside [0, 1].
+If this happens, a warning message is shown
+and the volume is truncated to [0, 1].
 
-The default volume of a note is 0.5.
-The following constants are intended for use as multiplicative factors;
+### Volume constants
+
+The following constants are intended for describing volumes.
+When used with VOL_MULT,
 they map the default value to the full 0..1 range.
 You can change them if you like (see below).
 
@@ -184,27 +205,6 @@ Linearly scale the volume of all notes so that
 [0, 1] is mapped to [v0, v1].
 This can be useful if your synthesizer has a limited
 range of useful velocities.
-
-## Other adjustment modes
-
-The examples above use the `VOL_MULT` mode:
-volumes are multiplied by a scale factor in [0, 2].
-
-You can also use two other modes:
-
-`VOL_ADD`: the adjustment factor is added to note volumes.
-This can be used to to emphasize or de-emphasize individual notes.
-You might find it more useful that `VOL_MULT` at low volume levels,
-where the effects of multiplication may be hard to hear.
-The offsets are typically small (.05 - 0.2 or so).
-
-`VOL_SET`: the adjustment factor is divided by two
-(so that you can use the same `pppp` - `ffff` range
-as `VOL_MULT`)
-and then is assigned to the note volume.
-If the adjustment factor is negative, the note volume is not changed;
-this lets you define PFTs that set note volumes during some time periods
-and not others.
 
 ## Random volume perturbation
 
