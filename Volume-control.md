@@ -5,29 +5,38 @@ from numula.vol_names import *
 ```
 
 In Numula, the volume (loudness) of a note
-is represented by floating point 0..1 (soft to loud).
-This is mapped linearly to MIDI 2..127
-(on Pianoteq, 1 doesn't sound for some reason).
-The default initial volume of notes is 0.5.
+is represented by floating point 0..1 (softest to loudest).
+This is mapped linearly to MIDI 0..127
+The default initial volume of notes is 0.5, or MIDI 64.
+
+The mapping from MIDI velocity to perceived loudness is not necessarily linear.
+It can vary with amplification level,
+speakers, room acoustics, and other factors.
+It can differ widely between synthesizers,
+or between patches on a given synthesizer.
+Some, like Pianoteq, let you edit the mapping.
+
+The bottom line is that, in specifying volume nuance,
+you need to target a particular configuration of
+synthesis and listening environment.
 
 ### Volume adjustment modes
 
-There are three "modes" of volume adjustment.
+Numula provides four "modes" of volume adjustment.
 In each case there is an adjustment factor X,
 which may vary continuously over time.
 
 `VOL_MULT`: the note volume is multiplied by X, which is in [0, 2].
 This maps the default volume 0.5 to the full range [0, 1].
-This is mathematically nice:
+This is mathematically handy:
 transformations using this mode can be applied in any order
 with the same result.
-However, a given transformation has less perceived
+However, a given transformation typically has less perceived
 effect when applied to soft notes compared to loud notes.
 
 `VOL_SCALE`:
-This is like `VOL_MULT`, but with an attempt to have
-a given transformation have similar perceived effect
-for either soft or loud notes.
+This is like `VOL_MULT`, but with an attempt to give
+transformations similar perceived effects for either soft or loud notes.
 X is in the range [0, 2].
 If X>1, the result is V + (2-V)*(X-1),
 where V is the original note volume.
@@ -53,7 +62,7 @@ and the volume is truncated to [0, 1].
 The following constants are intended for describing volumes.
 When used with VOL_MULT,
 they map the default value to the full 0..1 range.
-You can change them if you like (see below).
+You can redefine them if you like (see below).
 
 ```python
 pppp    = .05
@@ -90,10 +99,10 @@ Volume control typically involves multiple "layers" of adjustment:
 
 * The first layer does long-term volume change,
 mapping note volumes from their initial value of .5
-to the [0, 1] range.
+to the [0, 1] range, typically using a `VOL_MULT` transformation.
 
 * Subsequent layers adjust the volume on shorter time scales,
-either by multiplication or addition.
+either by multiplication, scaling, or addition.
 For example, a multiplicative adjustment by
 `mf` adds a slight accent and `mp` a slight attenuation,
 regardless of the note's current volume.
@@ -123,7 +132,7 @@ To apply a volume PFT to a `Score`:
 ```python
 Score.vol_adjust_pft(
     pft: PFT,
-    t0: float=0,
+    t0: float = 0,
     selector: Selector = None,
     mode: int = VOL_MULT
 )
@@ -180,7 +189,7 @@ Score.vol_adjust_func(
 )
 ```
 
-In this case `func` is a function (possibly a lambda function) that
+In this case `func` is a function (typically a lambda function) that
 takes a `Note` argument and returns an adjustment factor.
 
 ### Example: metric emphasis
@@ -201,10 +210,8 @@ Score.vol_scale(
     v1: float
 )
 ```
-Linearly scale the volume of all notes so that
-[0, 1] is mapped to [v0, v1].
-This can be useful if your synthesizer has a limited
-range of useful velocities.
+Linearly scale the volume of all notes so that [0, 1] is mapped to [v0, v1].
+This can be useful if your synthesizer has a limited range of useful velocities.
 
 ## Random volume perturbation
 
