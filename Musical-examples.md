@@ -1,5 +1,5 @@
-The audio files were generated using [Pianoteq](https://www.modartt.com)
-with the Steinway Classical D voice.
+The audio in these examples
+was generated using [Pianoteq](https://www.modartt.com).
 In the versions without nuance, all notes have MIDI velocity 64.
 
 | Composer | Work | Year | With nuance | Without nuance | Source code |

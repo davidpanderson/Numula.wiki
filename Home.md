@@ -23,18 +23,13 @@ position and move voices independently in the stereo soundfield.
 Numula is oriented towards keyboard music:
 it controls the timing and volume of notes,
 but not (for example) the attack parameters or variation within a note.
-It doesn't currently handle multiple instruments or MIDI channels
-(if you want this, let me know).
+It doesn't currently handle multiple instruments or MIDI channels;
+if you want such features, let me know (create an issue).
 
 ## Examples
 
-Piano pieces rendered with Numula, using Pianoteq to generate the audio:
-* Robert Helps:
-   * Hommage a Faure: [Listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py)
-   * Hommage a Rachmaninoff: [Listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py)
-   * Hommage a Ravel: [Listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/helps_ravel.py)
-* Luciano Berio: "wasserklavier": [Listen](https://continuum-hypothesis.com/numula/wasserklavier9.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/wasserklavier.py) |[Notes](wiki/Example:-wasserklavier)
-* Beethoven: Opus 57 mvt. 3 (Appassionata): [Listen](https://continuum-hypothesis.com/numula/op57.mp3) | [Source](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [Notes](wiki/Example:-appassionata)
+I've used Numula to create (nuanced renditions of several
+piano pieces)(musical-examples).
 
 ## Describing nuance
 
