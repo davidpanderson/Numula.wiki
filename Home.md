@@ -26,10 +26,10 @@ but not (for example) the attack parameters or variation within a note.
 It doesn't currently handle multiple instruments or MIDI channels;
 if you want such features, let me know (create an issue).
 
-## Examples
+## Musical examples
 
-I've used Numula to create (nuanced renditions of several
-piano pieces)(musical-examples).
+I've used Numula to create [nuanced renditions of several
+piano pieces](musical-examples).
 
 ## Describing nuance
 
@@ -58,7 +58,7 @@ Numula's nuance features are based on a model called
 
 ## Prerequisites
 
-Install Python 3.12 or later.
+Install Python 3.12 or later on a Windows, Linux or Mac computer.
 
 Install some modules:
 ```
