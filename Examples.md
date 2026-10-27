@@ -1,7 +1,11 @@
 The audio in these examples
 was generated using [Pianoteq](https://www.modartt.com).
 
-In the versions without nuance, all notes have MIDI velocity 64.
+For comparison, we include versions without nuance.
+These do not reflect the composer's nuance markings,
+such as crescendo signs and 'ritardando'; such markings are imprecise.
+In these versions, all notes have MIDI velocity 64 and the tempo
+is similar to that of the nuanced version.
 
 | Composer | Work | Year | With nuance | Without nuance | Source code | Comments |
 | --- | --- | --- | --- | --- | --- | --- |
