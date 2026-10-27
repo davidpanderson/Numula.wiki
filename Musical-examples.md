@@ -46,7 +46,7 @@ without having to regain the physical ability to play it.
 
 * [The score](http://continuum-hypothesis.com/numula/berio_six_encores-pages-6-7.pdf).
 
-The Numula version uses the 'Bösendorfer VC Warm' preset.
+The Numula version uses Pianoteq's 'Bösendorfer VC Classical Recording' preset.
 
 A couple of human performances:
 
@@ -82,7 +82,7 @@ and I can't play the last one at all.
 
 ## Homage a Faure
 
-I used the 'HB Steinway D Classical Recording' preset.
+This uses Pianoteq's 'HB Steinway D Classical Recording' preset.
 
 New features:
 
@@ -99,7 +99,7 @@ but I could have done more.
 
 ## Homage a Rachmaninoff
 
-I used the 'HB Steinway D Classical Recording' preset.
+This uses Pianoteq's 'HB Steinway D Classical Recording' preset.
 
 New features:
 
@@ -107,7 +107,7 @@ New features:
 
 ## Homage a Ravel
 
-I used the 'HB Steinway D Classical' preset,
+This uses Pianoteq's 'HB Steinway D Classical' preset,
 which has a more ethereal sound than the Recording variant.
 
 I used measure markers extensively.
