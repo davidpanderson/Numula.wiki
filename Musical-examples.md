@@ -12,30 +12,124 @@ In the versions without nuance, all notes have MIDI velocity 64.
 | Chopin | Prelude no. 5| 1838-1839 | [listen](https://continuum-hypothesis.com/numula/chopin_prelude.mp3) | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/chopin_preludenpy) | |
 | Chopin | Nocturne op. 9 no. 1 (excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
 
-# wasserklavier
-
-"wasserklavier" from Six Encores by Luciano Berio.
+# wasserklavier, from Six Encores by Luciano Berio.
 
 * [The score](http://continuum-hypothesis.com/numula/berio_six_encores-pages-6-7.pdf).
+
+The Numula version uses the 'Bösendorfer VC Warm' preset.
 
 A couple of human performances:
 
 * [By me](http://continuum-hypothesis.com/piano/berio_wasser.mp3)
 * [By Hélène Grimaud](https://www.youtube.com/watch?v=rm7K-8eai1Y)
 
-Notes:
+This was the first piece I rendered with Numula.
+I added a versatile feature for rolling chords.
+It doesn't use features (like measure numbers) that I added later.
 
-* The score has 6 lines, so for clarity I divided things into functions accordingly.
-I tagged notes with "line1", "line2" etc. so that I could select them in nuance selector functions.
-* The music divides pretty cleanly into left and right hands parts,
+The music divides pretty cleanly into left and right hands parts,
 each of which is mostly sequential (i.e. has no overlapping notes).
-I tagged the RH notes with "rh"
+The score has 6 lines, and I divided things into functions accordingly;
+`rh5()` is the 5th line of the right hand.
+I tagged notes with `line1`, `line2` etc. so that I could select them in nuance selector functions.
+I tagged the RH notes with `rh`
 so that I could roll RH and LH notes separately.
-* I emphasize top notes (those tagged "top") fairly strongly: 1.2.
+
+I emphasize top notes (those tagged "top") fairly strongly: 1.2.
 The synthesizer I'm using (Pianoteq) seems to play lower notes louder.
-* I tagged a few notes with "more" and "less",
+I tagged a few notes with "more" and "less",
 and adjusted their volume accordingly.
-* I added a normally-distributed time offset with stddev .015 sec
+
+I added a normally-distributed time offset with stddev .015 sec
 to give it a human feel.
-This makes a surprisingly big difference.
-* I didn't use pedal, either sustain or soft, but I probably should.
+
+I didn't use pedal, either sustain or soft, but I probably should.
+
+# Three Homages by Robert Helps
+
+I love these pieces, but I can barely play the first two,
+and I can't play the last one at all.
+
+## Homage a Faure
+
+I used the 'HB Steinway D Classical Recording' preset.
+
+New features:
+
+* Rhythm pattern notation, e.g. `<1/2 1/4 1/4>`.
+* The ability to change measure durations mid-piece.
+* Overlapping notes in score shorthand.
+
+The piece breaks into 3 parts (soprano, alto, tenor) fairly well.
+I use a bass part for the leftover notes.
+
+Helps says to play this with lots of rubato and a wide dynamic range.
+My rendition has a fair amount of both,
+but I could have done more.
+
+## Homage a Rachmaninoff
+
+I used the 'HB Steinway D Classical Recording' preset.
+
+New features:
+
+* Virtual sustain pedals: I use them in the lower voices but not the soprano.
+
+## Homage a Ravel
+
+I used the 'HB Steinway D Classical' preset,
+which has a more ethereal sound than the Recording variant.
+
+I used measure markers extensively.
+This was so useful for detecting timing errors
+that I went back and added it to the other pieces.
+
+# 3rd movement (Allegro ma non troppo) from the piano sonata op. 57 (Appassionata) by Beethoven.
+
+[The score](https://www.mutopiaproject.org/ftp/BeethovenLv/O57/LVB_Sonate_57_3/LVB_Sonate_57_3-a4.pdf).
+
+When I was a freshman at Wesleyan (in 1973) I was obsessed with this piece.
+I could play it, but not the way I wanted it to sound.
+Wesleyan had a computer music lab, and it occurred to me that I could
+use computers to play it how I wanted.
+
+Well, that wasn't possible using analog synths.
+But cheap MIDI synths appeared (Yamaha FB-01)
+and that led me to develop FORMULA,
+which had the ability to express nuance.
+But the synth didn't sound remotely like a piano,
+and I wouldn't wish Forth on my worst enemy.
+
+Time went by, Python and Pianoteq appeared, I developed Numula,
+and I returned to my original goal of making a virtual performance
+of the Appassionata.
+Accomplishing this was extremely satisfying.
+
+Virtual performance can have two general goals:
+
+1. Musical effect: conveying particular moods, feelings, and emotions.
+2. Trying to sound like a human performance.
+
+My goal in this rendition is 1);
+I want to convey awe, mystery, and excitement.
+2) is a non-goal.
+If the sound I want requires something physically impossible, so be it.
+
+However, there's overlap between 1) and 2).
+Ritardandi and pauses at phrase endings are useful
+for 1) because they convey the structure and logic of the piece;
+they may also be necessary for 2)
+because of physical limitations of hands and fingers.
+If notes rush on without any pause, it sounds mechanical and facile;
+the ear is very good at detecting this.
+
+* The first 20 measures seem to me like a transition, not part of the movement.  So I skipped them.
+
+* The development and recapitulation are repeated, with first and second endings on the repeat.
+I divided the piece into sections to avoid duplicate text.
+
+* The exposition and and recapitulation have mostly the same structure.  I factored the nuance specifications so that I could use the same ones for each part.
+
+* Almost everything (score and nuance) are encoded using shorthand notations; in fact I developed these notations to make it feasible to do this piece.
+
+* The nuance specifications are structured as described [here](Numula-tips).
