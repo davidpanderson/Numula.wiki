@@ -10,7 +10,7 @@ In the versions without nuance, all notes have MIDI velocity 64.
 | Robert Helps | Hommage à Ravel | 1972 | [listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3)| [listen](https://continuum-hypothesis.com/numula/helps_ravel_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/helps_ravel.py) | [view](https://github.com/davidpanderson/Numula/wiki/Musical-examples#homage-a-ravel) |
 | Beethoven| Sonata op. 57, 3rd mvt.| 1804-1805 | [listen](https://continuum-hypothesis.com/numula/op57.mp3) | [listen](https://continuum-hypothesis.com/numula/op57_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [view](https://github.com/davidpanderson/Numula/wiki/Musical-examples#piano-sonata-op-57-by-beethoven-appassionata-3rd-mvt)|
 | Chopin | Prelude no. 8| 1838-1839 | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_8.mp3) | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_8_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/chopin_prelude_8.py) | [view](https://github.com/davidpanderson/Numula/wiki/Musical-examples#prelude-no-8-by-chopin) |
-| Chopin | Nocturne op. 9 no. 1 (excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
+| Chopin | Nocturne op. 9 no. 1 (short excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
 
 # Background and goals
 
