@@ -12,12 +12,11 @@ In the versions without nuance, all notes have MIDI velocity 64.
 | Chopin | Prelude no. 5| 1838-1839 | [listen](https://continuum-hypothesis.com/numula/chopin_prelude.mp3) | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/chopin_preludenpy) | |
 | Chopin | Nocturne op. 9 no. 1 (excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
 
-# Wasserklavier
+# wasserklavier
 
 "wasserklavier" from Six Encores by Luciano Berio.
 
 * [The score](http://continuum-hypothesis.com/numula/berio_six_encores-pages-6-7.pdf).
-* Numula renditions [with nuance](http://continuum-hypothesis.com/numula/wasserklavier.mp3) and [without nuance](http://continuum-hypothesis.com/numula/wasserklavier_plain.mp3)
 
 A couple of human performances:
 
