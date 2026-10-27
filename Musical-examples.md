@@ -12,6 +12,36 @@ In the versions without nuance, all notes have MIDI velocity 64.
 | Chopin | Prelude no. 5| 1838-1839 | [listen](https://continuum-hypothesis.com/numula/chopin_prelude.mp3) | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/chopin_preludenpy) | |
 | Chopin | Nocturne op. 9 no. 1 (excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
 
+# Background and goals
+
+As a freshman at Wesleyan (in 1973) I was obsessed with the
+Appassionata, a difficult piano piece by Beethoven.
+I could play it, but not the way I wanted it to sound.
+Wesleyan had a computer music lab, and it occurred to me that I could
+use computers to play it how I wanted -
+what we now call 'virtual performance'.
+
+That wasn't possible using analog synths.
+Cheap MIDI synths appeared (e.g. Yamaha FB-01)
+but they didn't sound remotely like a piano.
+
+Time went by, and Python and Pianoteq appeared.
+I developed Numula and used it to make virtual performance
+of the Appassionata and other pieces.
+
+I chose the pieces because a) I love them
+and b) they span a range of styles, and
+require a range of capabilities in Numula.
+But they are by no means comprehensive.
+Every piece I've worked on has required extensions to Numula.
+I'm currently working on some Bach pieces, which needed
+features for describing ornaments.
+
+I don't view any of these renditions as perfect or complete.
+The nice thing about virtual performance is that
+I can return to a piece after some interval and resume working on it
+without having to regain the physical ability to play it.
+
 # wasserklavier, from Six Encores by Luciano Berio.
 
 * [The score](http://continuum-hypothesis.com/numula/berio_six_encores-pages-6-7.pdf).
@@ -86,42 +116,10 @@ that I went back and added it to the other pieces.
 
 # 3rd movement (Allegro ma non troppo) from the piano sonata op. 57 (Appassionata) by Beethoven.
 
-[The score](https://www.mutopiaproject.org/ftp/BeethovenLv/O57/LVB_Sonate_57_3/LVB_Sonate_57_3-a4.pdf).
-
-When I was a freshman at Wesleyan (in 1973) I was obsessed with this piece.
-I could play it, but not the way I wanted it to sound.
-Wesleyan had a computer music lab, and it occurred to me that I could
-use computers to play it how I wanted.
-
-Well, that wasn't possible using analog synths.
-But cheap MIDI synths appeared (Yamaha FB-01)
-and that led me to develop FORMULA,
-which had the ability to express nuance.
-But the synth didn't sound remotely like a piano,
-and I wouldn't wish Forth on my worst enemy.
-
-Time went by, Python and Pianoteq appeared, I developed Numula,
-and I returned to my original goal of making a virtual performance
-of the Appassionata.
 Accomplishing this was extremely satisfying.
 
-Virtual performance can have two general goals:
+[The score](https://www.mutopiaproject.org/ftp/BeethovenLv/O57/LVB_Sonate_57_3/LVB_Sonate_57_3-a4.pdf).
 
-1. Musical effect: conveying particular moods, feelings, and emotions.
-2. Trying to sound like a human performance.
-
-My goal in this rendition is 1);
-I want to convey awe, mystery, and excitement.
-2) is a non-goal.
-If the sound I want requires something physically impossible, so be it.
-
-However, there's overlap between 1) and 2).
-Ritardandi and pauses at phrase endings are useful
-for 1) because they convey the structure and logic of the piece;
-they may also be necessary for 2)
-because of physical limitations of hands and fingers.
-If notes rush on without any pause, it sounds mechanical and facile;
-the ear is very good at detecting this.
 
 * The first 20 measures seem to me like a transition, not part of the movement.  So I skipped them.
 
