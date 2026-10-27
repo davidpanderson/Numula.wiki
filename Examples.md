@@ -135,3 +135,23 @@ in fact I developed these notations to make it feasible to do this piece.
 * The nuance specifications are structured as described [here](Numula-tips).
 
 # Prelude no. 8 by Chopin
+
+This uses Pianoteq's 'NY Steinway D Classical Recording' preset.
+
+Of all the examples, this was the hardest to develop convincing nuance for.
+Take the first beat in the RH:
+what are the relative volumes of the 8 notes?
+Rich Kraft describes this as a sort of 8-dimensional optimization problem.
+
+I spent a lot of time on the first two measures,
+trying countless combinations of timing and volume parameters.
+I developed Numula's 'Interactive Parameter Adjustment' (IPA)
+feature to facilitate this,
+though in the end I didn't use it much.
+
+After flailing for a while,
+I realized that I didn't have a clear mental model of what I wanted.
+So I made graphs showing how emotional dimensions - like the 'anxiety level' -
+change over time.
+This helped a lot.
+
