@@ -1,7 +1,7 @@
 The audio in these examples
 was generated using [Pianoteq](https://www.modartt.com).
 
-For comparison, we include versions without nuance.
+For comparison, I include versions without nuance.
 These do not reflect the composer's nuance markings,
 such as crescendo signs and 'ritardando'; such markings are imprecise.
 In these versions, all notes have MIDI velocity 64 and the tempo
@@ -25,17 +25,17 @@ I could play it, but not the way I wanted it to sound.
 Wesleyan had a computer music lab, and it occurred to me that I could
 use computers to play it how I wanted -
 what we now call 'virtual performance'.
-That wasn't possible using the analog synths at hand.
+But that wasn't possible using the analog synths at hand.
 Cheap MIDI synths appeared later (e.g. Yamaha FB-01)
 but they didn't sound remotely like pianos.
 Time went by, and Python and Pianoteq appeared.
 Using them, I developed Numula and created virtual performance
 of the Appassionata and other pieces.
 
-I chose these pieces because a) I love them
+I chose this set of pieces because a) I love them
 and b) they span a range of musical styles, and hence
 require a range of capabilities from Numula.
-But they are by no means comprehensive.
+But the set is by no means comprehensive.
 Every piece I've worked on has required extending Numula.
 I'm currently working on some Bach pieces, which need
 features for describing ornaments.
