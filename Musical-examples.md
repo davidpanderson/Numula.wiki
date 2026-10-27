@@ -24,7 +24,7 @@ That wasn't possible using the analog synths at hand.
 Cheap MIDI synths appeared later (e.g. Yamaha FB-01)
 but they didn't sound remotely like pianos.
 Time went by, and Python and Pianoteq appeared.
-I developed Numula and used it to make virtual performance
+Using them, I developed Numula and created virtual performance
 of the Appassionata and other pieces.
 
 I chose these pieces because a) I love them
@@ -35,7 +35,7 @@ Every piece I've worked on has required extending Numula.
 I'm currently working on some Bach pieces, which need
 features for describing ornaments.
 
-I don't view these renditions as perfect or complete.
+I don't view the renditions as perfect or complete.
 One nice thing about virtual performance is that
 I can return to a piece after time has passed,
 and resume working on it
