@@ -1,5 +1,5 @@
 [Home](Home)
-* [[Musical examples]]
+* [[Examples]]
 * [Shorthand notations](Shorthand-notations)
 * [Scores](Scores)
     *  [Shorthand notation](Shorthand-score-notation)

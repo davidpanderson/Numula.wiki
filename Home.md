@@ -29,7 +29,7 @@ if you want such features, let me know (create an issue).
 ## Musical examples
 
 I've used Numula to create [nuanced renditions of several
-piano pieces](musical-examples).
+piano pieces](Examples).
 
 ## Describing nuance
 
