@@ -9,9 +9,9 @@ In the versions without nuance, all notes have MIDI velocity 64.
 | Robert Helps | Hommage à Fauré | 1972 | [listen](https://continuum-hypothesis.com/numula/helps_faure.mp3) | [listen](https://continuum-hypothesis.com/numula/helps_faure_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/helps_faure.py) | [view](https://github.com/davidpanderson/Numula/wiki/Examples#homage-a-faure) |
 | Robert Helps | Hommage à Rachmaninoff | 1972 | [listen](https://continuum-hypothesis.com/numula/helps_rach.mp3) | [listen](https://continuum-hypothesis.com/numula/helps_rach_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/helps_rach.py) | [view](https://github.com/davidpanderson/Numula/wiki/Examples#homage-a-rachmaninoff) |
 | Robert Helps | Hommage à Ravel | 1972 | [listen](https://continuum-hypothesis.com/numula/helps_ravel.mp3)| [listen](https://continuum-hypothesis.com/numula/helps_ravel_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/helps_ravel.py) | [view](https://github.com/davidpanderson/Numula/wiki/Examples#homage-a-ravel) |
-| Beethoven| Sonata Opus 57, 3rd mvt.| 1804-1805 | [listen](https://continuum-hypothesis.com/numula/op57.mp3) | [listen](https://continuum-hypothesis.com/numula/op57_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [view](https://github.com/davidpanderson/Numula/wiki/Examples#piano-sonata-op-57-by-beethoven-appassionata-3rd-mvt)|
+| Beethoven| Sonata op. 57, 3rd mvt.| 1804-1805 | [listen](https://continuum-hypothesis.com/numula/op57.mp3) | [listen](https://continuum-hypothesis.com/numula/op57_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/op57.py) | [view](https://github.com/davidpanderson/Numula/wiki/Examples#piano-sonata-op-57-by-beethoven-appassionata-3rd-mvt)|
 | Chopin | Prelude no. 8| 1838-1839 | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_8.mp3) | [listen](https://continuum-hypothesis.com/numula/chopin_prelude_8_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/chopin_prelude_8.py) | [view](https://github.com/davidpanderson/Numula/wiki/Examples#prelude-no-8-by-chopin) |
-| Chopin | Nocturne op. 9 no. 1 (excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
+| Chopin | Nocturne op. 9 no. 1 (short excerpt)| 1831-1832 | [listen](https://continuum-hypothesis.com/numula/nocturne.mp3) | [listen](https://continuum-hypothesis.com/numula/nocturne_plain.mp3) | [view](https://github.com/davidpanderson/Numula/blob/main/examples/nocturne.py) | |
 
 # Background and goals
 
@@ -21,13 +21,11 @@ I could play it, but not the way I wanted it to sound.
 Wesleyan had a computer music lab, and it occurred to me that I could
 use computers to play it how I wanted -
 what we now call 'virtual performance'.
-
 That wasn't possible using the analog synths at hand.
 Cheap MIDI synths appeared later (e.g. Yamaha FB-01)
 but they didn't sound remotely like pianos.
-
 Time went by, and Python and Pianoteq appeared.
-I developed Numula and used it to make virtual performance
+Using them, I developed Numula and created virtual performance
 of the Appassionata and other pieces.
 
 I chose these pieces because a) I love them
@@ -38,7 +36,7 @@ Every piece I've worked on has required extending Numula.
 I'm currently working on some Bach pieces, which need
 features for describing ornaments.
 
-I don't view any of these renditions as perfect or complete.
+I don't view the renditions as perfect or complete.
 One nice thing about virtual performance is that
 I can return to a piece after time has passed,
 and resume working on it
